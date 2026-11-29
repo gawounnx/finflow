@@ -4,15 +4,63 @@
 
 앱, 금융용어·뉴스 파이프라인, Airflow DAG와 배포 설정은 [FinFlow 앱 안내](../finflow/README.md)에 정리돼 있습니다. 아래 구조는 코드 기준입니다. 2026-11-26에 앱과 뉴스 Job을 Cloud Run에서 실행한 기록과 검증 범위는 [검증 기록](../README.md#검증)을 참고합니다.
 
-## 데이터 경로
+## 전체 흐름
 
-| 경로 | 처리 | 저장·소비 |
+루트 README 요약도를 단계와 리소스 단위로 펼친 상세도입니다. 단계 순서는 [금융용어 파이프라인](../finflow/scripts/terms/README.md), [뉴스 파이프라인](../finflow/scripts/pipelines/run_news_pipeline.py), [질문 처리](../finflow/src/rag.py) 코드를 따릅니다.
+
+```mermaid
+flowchart TD
+    subgraph TERMS["① 금융용어 색인 생성 · 로컬 수동 실행"]
+        direction TB
+        T1["한국은행 PDF<br/>2026 경제금융용어 800선"] --> T2["추출 → 파싱 → 정제"]
+        T2 --> T3["청킹<br/>BigQuery 조회 또는 정제 JSON"]
+        T3 --> T4["임베딩"]
+        T4 --> T5[("ChromaDB financial_terms<br/>기본 경로 data/terms/chroma")]
+    end
+
+    subgraph NEWS["② 뉴스 정기 갱신 · 운영"]
+        direction TB
+        N0["Cloud Scheduler finflow-news-daily<br/>매일 08·12·18시 KST"] --> N1["Cloud Run Job finflow-news-job"]
+        N1 --> N2["기존 GCS 스냅샷 내려받기<br/>financial_terms 포함"]
+        N2 --> N3["네이버 뉴스 API 수집·검증"]
+        N3 --> N4["GCS 원본 JSON 업로드"]
+        N4 --> N5["BigQuery 적재<br/>이미 있는 article_id 제외"]
+        N5 --> N6["BigQuery에서 읽어 청킹<br/>최근 7일, 실행당 최대 2,000건"]
+        N6 --> N7["임베딩"]
+        N7 --> N8["ChromaDB financial_news 갱신<br/>최근 7일 보관, financial_terms는 그대로"]
+        N8 --> SNAP[("GCS 스냅샷 latest.tar.gz<br/>두 컬렉션을 함께 묶음")]
+    end
+
+    subgraph ASK["③ 사용자 질문 처리 · Cloud Run 앱 finflow-app"]
+        direction TB
+        LOCAL[("앱 로컬 ChromaDB<br/>financial_terms · financial_news")]
+        Q0["사용자 질문"] --> Q1["Gemini 질문 분석<br/>용어 검색어·뉴스 검색어 생성"]
+        Q1 --> Q2["금융용어 키워드·벡터 검색"]
+        Q2 --> Q3["Gemini 용어 재정렬"]
+        Q3 --> Q4["뉴스 하이브리드 검색<br/>키워드·벡터, 최근 의도 시 최신 가산점"]
+        Q4 --> Q5["Gemini 답변 생성"]
+        Q5 --> Q6["Streamlit 화면<br/>답변 + 용어 근거 + 뉴스 출처"]
+        LOCAL -. 읽기 .-> Q2
+        LOCAL -. 읽기 .-> Q4
+    end
+
+    T5 -. "서비스 DB 반영·스냅샷 업로드는 수동<br/>자동화·검증 안 됨" .-> SNAP
+    SNAP -- "화면 요청 시 새 세대 확인<br/>직전 확인 후 5분이 지났을 때만<br/>검증 후 교체" --> LOCAL
+```
+
+- **① 금융용어 색인:** 로컬에서 수동으로 실행합니다. 기본 출력은 서비스 DB(`data/chroma`)와 분리된 `data/terms/chroma`입니다. 서비스 DB 반영과 스냅샷 업로드 절차는 자동화하지 않았고 검증하지도 않았습니다.
+- **② 뉴스 갱신:** 운영 경로는 Cloud Scheduler → Cloud Run Job 하나입니다. Job은 기존 스냅샷을 내려받아 `financial_terms`는 그대로 두고 `financial_news`만 갱신한 뒤 스냅샷(`finflow/vectorstore/chroma/latest.tar.gz`)을 다시 올립니다.
+- **③ 질문 처리:** 금융용어 검색과 재정렬이 끝난 뒤 뉴스 검색을 실행합니다. 두 검색은 병렬로 실행되지 않습니다. 스냅샷 확인 시점은 [배포와 데이터 수명](#배포와-데이터-수명)을 참고합니다.
+- **Airflow DAG(`finflow/dags/`):** 부트캠프에서 오케스트레이션을 익히려고 만든 별도 실행 경로입니다. 수집 → 검증 → GCS → BigQuery까지만 실행하고 ChromaDB와 스냅샷은 갱신하지 않습니다. DAG 자체 스케줄은 매시간(`0 * * * *`)이지만 Airflow를 직접 띄웠을 때만 동작하며, Cloud Run 이미지 빌드에서도 제외됩니다.
+
+## 저장소별 데이터
+
+| 데이터 | 저장 위치 | 사용 |
 |---|---|---|
-| 금융용어 | 한국은행 PDF 추출·파싱·정제 → 청킹·임베딩. [금융용어 파이프라인](../finflow/scripts/terms/README.md) | BigQuery 용어 테이블 / ChromaDB financial_terms / RAG |
-| 주식 시세 | API 응답의 필수 필드·건수·숫자 검증 → 수치 변환 | GCS 원본 / BigQuery stock_prices (현재 앱에는 미연결) |
-| 금융 뉴스 | 네이버 검색 API → 기사 검증·중복 제거 → BigQuery에서 읽어 청킹·임베딩 | 날짜별 GCS 원본 / BigQuery financial_news / ChromaDB financial_news |
-| 질문 | 질문 분석 → 금융용어 벡터 검색·재정렬 → 뉴스 하이브리드(키워드·벡터·최신성) 검색 → Gemini 답변 | Streamlit 답변·용어 근거·뉴스 출처 표시 |
-| 벡터 스냅샷 | `data/chroma` 전체(두 컬렉션)를 tar.gz로 묶음 | GCS `finflow/vectorstore/chroma/latest.tar.gz` |
+| 금융용어 | BigQuery 용어 테이블(적재 스크립트 기본값은 dry-run), ChromaDB `financial_terms` | 금융용어 검색 |
+| 금융 뉴스 | 날짜별 GCS 원본 JSON, BigQuery `financial_news`, ChromaDB `financial_news`(최근 7일) | 뉴스 검색 |
+| 벡터 스냅샷 | GCS `latest.tar.gz`(`data/chroma` 전체, 두 컬렉션) | 앱과 뉴스 Job이 공유 |
+| 주식 시세 | GCS 원본 / BigQuery `stock_prices` | [실험 코드](../finflow/experiments/stock_pipeline/), 현재 앱에는 미연결 |
 
 초기 코드의 데이터셋은 `data_sample`, 후속 뉴스·배포 기록에는 `finflow`가 등장합니다. 이름만 바꾸어 동일 테이블이 존재한다고 가정하지 않고 실제 데이터셋·리전을 확인해야 합니다.
 
@@ -27,7 +75,6 @@
 | Airflow | 수집·검증·업로드·적재 단계 관찰 | 별도 Python 환경·scheduler 운영 부담 | 단일 파이프라인 스크립트 + 스케줄러 |
 | Cloud Run 앱·Job | 상시 서버 관리 없이 시연·배치 분리 | cold start, 메모리, 외부 API 비용·권한 관리 | 로컬 시연과 수동 수집 |
 
-공개 코드에는 두 실행 경로가 모두 있습니다. Airflow DAG(`finflow/dags/`)는 수집 → 검증 → GCS → BigQuery까지 실행합니다. Cloud Run Job용 파이프라인(`finflow/scripts/pipelines/run_news_pipeline.py`)은 여기에 더해 청킹, 임베딩, ChromaDB 적재, 스냅샷 업로드까지 실행합니다. 수집과 적재 단계가 겹치므로, 실제 운영 주체와 스케줄을 정해 단순화해야 합니다.
 
 ## 배포와 데이터 수명
 
@@ -35,7 +82,15 @@
 - **이미지에 포함:** 빌드 전에 스냅샷을 내려받아 `data/chroma`를 이미지에 넣습니다.
 - **런타임 로드:** `FINFLOW_BUCKET` 또는 `CHROMA_SNAPSHOT_OBJECT`를 설정하면 앱이 GCS 스냅샷을 사용합니다. 앱 화면 실행 시 최신 스냅샷을 확인합니다. 첫 확인은 즉시 수행하고, 이후에는 직전 확인으로부터 5분이 지난 경우에만 다시 확인합니다. 백그라운드에서 주기적으로 확인하는 방식은 아닙니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 적용합니다.
 
-과거 빌드 실패 원인이었던 `COPY data/chroma`는 `data/chroma/.gitkeep`과 `.dockerignore` 수정으로 보완했습니다. 다만 실제 빌드와 Cloud Run 동작은 다시 확인하지 않았습니다. Gemini 키는 Secret Manager 같은 런타임 주입을 전제로 합니다. Cloud Run의 로컬 변경은 영구 저장으로 간주하지 않습니다.
+과거 빌드 실패 원인이었던 `COPY data/chroma`는 `data/chroma/.gitkeep`과 `.dockerignore` 수정으로 보완했습니다. 2026-11-28 `cda098a` 배포에서 확인한 범위는 다음과 같습니다. [배포 기록](../finflow/docs/deployments/2026-11-28-cda098a/README.md)
+
+- **빌드:** 깨끗한 체크아웃에서 `finflow/cloudbuild.app.yaml`로 앱 이미지를 빌드했고, Cloud Build가 성공했습니다.
+- **데이터 공급:** 위 두 방식 중 런타임 로드만 썼습니다. 이미지에는 빈 ChromaDB 디렉터리만 들어 있고, 앱이 기존 GCS 스냅샷을 내려받습니다. 배포하는 동안 스냅샷 세대가 바뀌지 않아, 새 세대로 교체되는 동작은 이 배포에서 관찰하지 않았습니다.
+- **Cloud Run 동작:** 트래픽 0%인 태그 URL에서 화면과 질문 2건의 답변·근거를 확인한 뒤 트래픽을 전환했습니다. 전환 후 운영 URL에서는 화면과 health 응답만 확인했고 질문은 제출하지 않았습니다.
+- **비밀 값:** Gemini 키는 Secret Manager 참조(`GEMINI_API_KEY`)로 주입하며, 배포 전후 설정이 같았습니다.
+- **확인하지 않은 것:** 롤백 명령, 이미지에 스냅샷을 넣는 방식, 금융용어 색인을 운영 스냅샷에 수동으로 반영하는 절차는 확인하지 않았습니다. 이 배포에서는 운영 색인 재생성과 BigQuery 적재를 실행하지 않았습니다.
+
+Cloud Run의 로컬 변경은 영구 저장으로 간주하지 않습니다.
 
 ## 남은 설계 판단
 
