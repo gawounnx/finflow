@@ -65,7 +65,7 @@ python scripts/pipelines/run_news_pipeline.py
 
 필요한 것: `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, GCS·BigQuery 권한(ADC).
 
-배포 환경에서는 Cloud Scheduler가 매시간 Cloud Run Job(`finflow-news-job`)으로 이 파이프라인을 실행합니다. Airflow DAG(`dags/`)는 로컬 오케스트레이션 예시이며 1~4단계만 포함합니다.
+배포 환경에서는 Cloud Scheduler `finflow-news-daily`가 매일 08·12·18시(KST)에 Cloud Run Job(`finflow-news-job`)으로 이 파이프라인을 실행합니다. Airflow DAG(`dags/`)는 운영과 별개인 로컬 오케스트레이션 예시입니다. 1~4단계만 포함하고, DAG 자체 스케줄은 매시간(`0 * * * *`)이지만 Airflow를 직접 띄웠을 때만 동작합니다. Cloud Run 이미지에는 포함되지 않습니다.
 
 **검색용 뉴스는 최근 7일만 유지합니다.**
 - 청킹(5단계)
