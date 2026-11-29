@@ -11,7 +11,7 @@
 ## 구조
 
 ```mermaid
-flowchart LR
+flowchart TD
     T["금융용어 색인<br/>수동 생성"] -. 수동 반영 .-> S[("GCS 스냅샷")]
     N["뉴스 색인<br/>정기 자동 갱신"] -- 자동 업로드 --> S
     S -- 앱에 적용 --> D[("앱 ChromaDB<br/>용어 · 뉴스")]

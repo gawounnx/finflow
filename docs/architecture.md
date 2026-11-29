@@ -49,7 +49,7 @@ flowchart TD
 ```
 
 - **① 금융용어 색인:** 로컬에서 수동으로 실행합니다. 기본 출력은 서비스 DB(`data/chroma`)와 분리된 `data/terms/chroma`입니다. 서비스 DB 반영과 스냅샷 업로드 절차는 자동화하지 않았고 검증하지도 않았습니다.
-- **② 뉴스 갱신:** 운영 경로는 Cloud Scheduler → Cloud Run Job 하나입니다. Job은 기존 스냅샷을 내려받아 `financial_terms`는 그대로 두고 `financial_news`만 갱신한 뒤 스냅샷을 다시 올립니다.
+- **② 뉴스 갱신:** 운영 경로는 Cloud Scheduler → Cloud Run Job 하나입니다. Job은 기존 스냅샷을 내려받아 `financial_terms`는 그대로 두고 `financial_news`만 갱신한 뒤 스냅샷(`finflow/vectorstore/chroma/latest.tar.gz`)을 다시 올립니다.
 - **③ 질문 처리:** 금융용어 검색과 재정렬이 끝난 뒤 뉴스 검색을 실행합니다. 두 검색은 병렬로 실행되지 않습니다. 스냅샷 확인 시점은 [배포와 데이터 수명](#배포와-데이터-수명)을 참고합니다.
 - **Airflow DAG(`finflow/dags/`):** 부트캠프에서 오케스트레이션을 익히려고 만든 별도 실행 경로입니다. 수집 → 검증 → GCS → BigQuery까지만 실행하고 ChromaDB와 스냅샷은 갱신하지 않습니다. DAG 자체 스케줄은 매시간(`0 * * * *`)이지만 Airflow를 직접 띄웠을 때만 동작하며, Cloud Run 이미지 빌드에서도 제외됩니다.
 
@@ -59,8 +59,8 @@ flowchart TD
 |---|---|---|
 | 금융용어 | BigQuery 용어 테이블(적재 스크립트 기본값은 dry-run), ChromaDB `financial_terms` | 금융용어 검색 |
 | 금융 뉴스 | 날짜별 GCS 원본 JSON, BigQuery `financial_news`, ChromaDB `financial_news`(최근 7일) | 뉴스 검색 |
-| 벡터 스냅샷 | GCS `finflow/vectorstore/chroma/latest.tar.gz`(`data/chroma` 전체, 두 컬렉션) | 앱과 뉴스 Job이 공유 |
-| 주식 시세 | GCS 원본 / BigQuery `stock_prices` | 실험 코드(`finflow/experiments/stock_pipeline/`), 현재 앱에는 미연결 |
+| 벡터 스냅샷 | GCS `latest.tar.gz`(`data/chroma` 전체, 두 컬렉션) | 앱과 뉴스 Job이 공유 |
+| 주식 시세 | GCS 원본 / BigQuery `stock_prices` | [실험 코드](../finflow/experiments/stock_pipeline/), 현재 앱에는 미연결 |
 
 초기 코드의 데이터셋은 `data_sample`, 후속 뉴스·배포 기록에는 `finflow`가 등장합니다. 이름만 바꾸어 동일 테이블이 존재한다고 가정하지 않고 실제 데이터셋·리전을 확인해야 합니다.
 
