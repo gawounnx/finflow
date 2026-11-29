@@ -116,7 +116,7 @@ streamlit run app_ui.py
 python scripts/start_streamlit.py
 ```
 
-`.env`의 `FINFLOW_BUCKET`과 `CHROMA_SNAPSHOT_OBJECT`가 모두 비어 있으면 로컬 `data/chroma/`를 씁니다. 하나라도 값이 있으면 GCS 스냅샷을 5분 간격으로 확인합니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 검색 경로를 교체합니다.
+`.env`의 `FINFLOW_BUCKET`과 `CHROMA_SNAPSHOT_OBJECT`가 모두 비어 있으면 로컬 `data/chroma/`를 씁니다. 하나라도 값이 있으면 GCS 스냅샷을 사용합니다. 앱 화면 실행 시 최신 스냅샷을 확인합니다. 첫 확인은 즉시 수행하고, 이후에는 직전 확인으로부터 5분이 지난 경우에만 다시 확인합니다. 백그라운드에서 주기적으로 확인하는 방식은 아닙니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 검색 경로를 교체합니다.
 
 ### Gemini 설정과 호출량
 
