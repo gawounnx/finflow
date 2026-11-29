@@ -1,0 +1,509 @@
+{
+  "build": {
+    "git_commit": "cda098aefeb2defd38b8d0e9b5665a32282b3047",
+    "config": "finflow/cloudbuild.app.yaml",
+    "id": "2c9e019b-ede3-4017-a0aa-55696640a61d",
+    "status": "SUCCESS",
+    "log_url": "https://console.cloud.google.com/cloud-build/builds/2c9e019b-ede3-4017-a0aa-55696640a61d?project=742422896041",
+    "started_at_utc": "2026-11-28T10:11:10.820235226Z",
+    "finished_at_utc": "2026-11-28T10:15:49.861672Z",
+    "image": "asia-northeast3-docker.pkg.dev/melodic-furnace-501500-g4/finflow/app@sha256:d802ccab39b5aa0b14839865a165197422486b2d905581d8a7e7fe1b79b0a2bf"
+  },
+  "cloud_run": {
+    "before": {
+      "recorded_at_kst": "2026-11-28T21:51:23+09:00",
+      "service": "finflow-app",
+      "project": "melodic-furnace-501500-g4",
+      "region": "asia-northeast3",
+      "url": "https://finflow-app-s4526ureta-du.a.run.app",
+      "traffic": [
+        {
+          "revisionName": "finflow-app-00010-buq",
+          "tag": "rc-38cc603",
+          "url": "https://rc-38cc603---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "revisionName": "finflow-app-00012-neg",
+          "tag": "rc-c47b8c6",
+          "url": "https://rc-c47b8c6---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "percent": 100,
+          "revisionName": "finflow-app-00014-kos",
+          "tag": "rc-a09b759",
+          "url": "https://rc-a09b759---finflow-app-s4526ureta-du.a.run.app"
+        }
+      ],
+      "latest_ready_revision": "finflow-app-00014-kos",
+      "latest_created_revision": "finflow-app-00014-kos",
+      "template_revision": "finflow-app-00014-kos",
+      "images": [
+        "asia-northeast3-docker.pkg.dev/melodic-furnace-501500-g4/finflow/app@sha256:53be6ad489b5aec8d6c869fcf54a60ae349cc0db6d9b7298619a52c40f67a11a"
+      ],
+      "configuration_fingerprints": {
+        "runtime_except_images": "6b079b277df1e1339d0babeb5921a3cfc0776ed6ed12cbc3a103fb41c204dd89",
+        "revision_annotations": "a568fb2cb60b5176df0bf8fa481e543686401629afe3bb5c2edd121e77c88a2d",
+        "revision_labels": "ea88ffc630a85ff678996805918195f23d7f81db3274d98cb10c5bf418e10e4f",
+        "service_annotations": "c13275b704a30cca887d182da80d839994f9c4ff1a149203ef128e5862763752",
+        "invoker_bindings": "f55bd80f34f26df983c544912da1d72017848c70c07d8a5e8b31ede0207609f0"
+      },
+      "settings": {
+        "service_account": "finflow-app@melodic-furnace-501500-g4.iam.gserviceaccount.com",
+        "container_concurrency": 160,
+        "request_timeout_seconds": 300,
+        "resources": {
+          "limits": {
+            "cpu": "2",
+            "memory": "2Gi"
+          }
+        },
+        "port": 8080,
+        "max_instances": "10",
+        "startup_cpu_boost": "true",
+        "env": [
+          {
+            "name": "FINFLOW_BUCKET",
+            "source": "literal"
+          },
+          {
+            "name": "CHROMA_SNAPSHOT_OBJECT",
+            "source": "literal"
+          },
+          {
+            "name": "GCP_PROJECT_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_DATASET_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_LOCATION",
+            "source": "literal"
+          },
+          {
+            "name": "GEMINI_API_KEY",
+            "source": "Secret Manager"
+          }
+        ],
+        "snapshot_source": "GCS object configured in FINFLOW_BUCKET and CHROMA_SNAPSHOT_OBJECT"
+      },
+      "snapshot": {
+        "generation": "1795856482992279",
+        "updated": "2026-11-28T09:01:23+0000",
+        "size": 21892056
+      }
+    },
+    "tagged": {
+      "recorded_at_kst": "2026-11-28T21:53:36+09:00",
+      "service": "finflow-app",
+      "project": "melodic-furnace-501500-g4",
+      "region": "asia-northeast3",
+      "url": "https://finflow-app-s4526ureta-du.a.run.app",
+      "traffic": [
+        {
+          "revisionName": "finflow-app-00010-buq",
+          "tag": "rc-38cc603",
+          "url": "https://rc-38cc603---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "revisionName": "finflow-app-00012-neg",
+          "tag": "rc-c47b8c6",
+          "url": "https://rc-c47b8c6---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "percent": 100,
+          "revisionName": "finflow-app-00014-kos",
+          "tag": "rc-a09b759",
+          "url": "https://rc-a09b759---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "revisionName": "finflow-app-cda098a",
+          "tag": "rc-cda098a",
+          "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app"
+        }
+      ],
+      "latest_ready_revision": "finflow-app-cda098a",
+      "latest_created_revision": "finflow-app-cda098a",
+      "template_revision": "finflow-app-cda098a",
+      "images": [
+        "asia-northeast3-docker.pkg.dev/melodic-furnace-501500-g4/finflow/app@sha256:d802ccab39b5aa0b14839865a165197422486b2d905581d8a7e7fe1b79b0a2bf"
+      ],
+      "configuration_fingerprints": {
+        "runtime_except_images": "6b079b277df1e1339d0babeb5921a3cfc0776ed6ed12cbc3a103fb41c204dd89",
+        "revision_annotations": "a568fb2cb60b5176df0bf8fa481e543686401629afe3bb5c2edd121e77c88a2d",
+        "revision_labels": "ea88ffc630a85ff678996805918195f23d7f81db3274d98cb10c5bf418e10e4f",
+        "service_annotations": "c13275b704a30cca887d182da80d839994f9c4ff1a149203ef128e5862763752",
+        "invoker_bindings": "f55bd80f34f26df983c544912da1d72017848c70c07d8a5e8b31ede0207609f0"
+      },
+      "settings": {
+        "service_account": "finflow-app@melodic-furnace-501500-g4.iam.gserviceaccount.com",
+        "container_concurrency": 160,
+        "request_timeout_seconds": 300,
+        "resources": {
+          "limits": {
+            "cpu": "2",
+            "memory": "2Gi"
+          }
+        },
+        "port": 8080,
+        "max_instances": "10",
+        "startup_cpu_boost": "true",
+        "env": [
+          {
+            "name": "FINFLOW_BUCKET",
+            "source": "literal"
+          },
+          {
+            "name": "CHROMA_SNAPSHOT_OBJECT",
+            "source": "literal"
+          },
+          {
+            "name": "GCP_PROJECT_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_DATASET_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_LOCATION",
+            "source": "literal"
+          },
+          {
+            "name": "GEMINI_API_KEY",
+            "source": "Secret Manager"
+          }
+        ],
+        "snapshot_source": "GCS object configured in FINFLOW_BUCKET and CHROMA_SNAPSHOT_OBJECT"
+      },
+      "snapshot": {
+        "generation": "1795856482992279",
+        "updated": "2026-11-28T09:01:23+0000",
+        "size": 21892056
+      },
+      "changed_configuration_fields": [],
+      "unchanged_operating_settings": true
+    },
+    "after": {
+      "recorded_at_kst": "2026-11-28T21:58:06+09:00",
+      "service": "finflow-app",
+      "project": "melodic-furnace-501500-g4",
+      "region": "asia-northeast3",
+      "url": "https://finflow-app-s4526ureta-du.a.run.app",
+      "traffic": [
+        {
+          "revisionName": "finflow-app-00010-buq",
+          "tag": "rc-38cc603",
+          "url": "https://rc-38cc603---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "revisionName": "finflow-app-00012-neg",
+          "tag": "rc-c47b8c6",
+          "url": "https://rc-c47b8c6---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "revisionName": "finflow-app-00014-kos",
+          "tag": "rc-a09b759",
+          "url": "https://rc-a09b759---finflow-app-s4526ureta-du.a.run.app"
+        },
+        {
+          "percent": 100,
+          "revisionName": "finflow-app-cda098a",
+          "tag": "rc-cda098a",
+          "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app"
+        }
+      ],
+      "latest_ready_revision": "finflow-app-cda098a",
+      "latest_created_revision": "finflow-app-cda098a",
+      "template_revision": "finflow-app-cda098a",
+      "images": [
+        "asia-northeast3-docker.pkg.dev/melodic-furnace-501500-g4/finflow/app@sha256:d802ccab39b5aa0b14839865a165197422486b2d905581d8a7e7fe1b79b0a2bf"
+      ],
+      "configuration_fingerprints": {
+        "runtime_except_images": "6b079b277df1e1339d0babeb5921a3cfc0776ed6ed12cbc3a103fb41c204dd89",
+        "revision_annotations": "a568fb2cb60b5176df0bf8fa481e543686401629afe3bb5c2edd121e77c88a2d",
+        "revision_labels": "ea88ffc630a85ff678996805918195f23d7f81db3274d98cb10c5bf418e10e4f",
+        "service_annotations": "c13275b704a30cca887d182da80d839994f9c4ff1a149203ef128e5862763752",
+        "invoker_bindings": "f55bd80f34f26df983c544912da1d72017848c70c07d8a5e8b31ede0207609f0"
+      },
+      "settings": {
+        "service_account": "finflow-app@melodic-furnace-501500-g4.iam.gserviceaccount.com",
+        "container_concurrency": 160,
+        "request_timeout_seconds": 300,
+        "resources": {
+          "limits": {
+            "cpu": "2",
+            "memory": "2Gi"
+          }
+        },
+        "port": 8080,
+        "max_instances": "10",
+        "startup_cpu_boost": "true",
+        "env": [
+          {
+            "name": "FINFLOW_BUCKET",
+            "source": "literal"
+          },
+          {
+            "name": "CHROMA_SNAPSHOT_OBJECT",
+            "source": "literal"
+          },
+          {
+            "name": "GCP_PROJECT_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_DATASET_ID",
+            "source": "literal"
+          },
+          {
+            "name": "BQ_LOCATION",
+            "source": "literal"
+          },
+          {
+            "name": "GEMINI_API_KEY",
+            "source": "Secret Manager"
+          }
+        ],
+        "snapshot_source": "GCS object configured in FINFLOW_BUCKET and CHROMA_SNAPSHOT_OBJECT"
+      },
+      "snapshot": {
+        "generation": "1795856482992279",
+        "updated": "2026-11-28T09:01:23+0000",
+        "size": 21892056
+      },
+      "changed_configuration_fields": [],
+      "unchanged_operating_settings": true
+    }
+  },
+  "tag_browser": [
+    {
+      "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app",
+      "mode": "tag",
+      "started_at": "2026-11-28T12:54:34.972Z",
+      "page": {
+        "title": "FinFlow",
+        "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app/",
+        "hero": "궁금한 금융 개념을 물어보세요",
+        "input": true,
+        "badge": "정기 갱신",
+        "status": "정기 갱신\n\n매일 08·12·18시에 새 뉴스를 반영해요\n\n최근 갱신\n2026.11.28 18:01\n다음 예정\n2026.11.29 08:00",
+        "errors": [],
+        "viewport": {
+          "width": 1440,
+          "contentWidth": 1440
+        },
+        "http_status": 200
+      },
+      "answers": [
+        {
+          "question": "기준금리가 뭐야?",
+          "label": "answered",
+          "started_at": "2026-11-28T12:55:08.341Z",
+          "submission_sent": true,
+          "answer": "기준금리는 우리나라의 중앙은행인 한국은행의 금융통화위원회에서 결정하는 기준이 되는 금리입니다. 한국은행과 일반 시중은행들이 서로 돈을 거래할 때 적용하는 금리로, 우리나라 모든 금융 거래의 기본 잣대 역할을 합니다.\n\n한국은행이 기준금리를 조정하면 시중 은행의 예금 및 대출 금리가 연쇄적으로 영향을 받습니다.\n예를 들어 기준금리가 오르면 은행의 대출 금리도 함께 올라 대출 이자 부담이 커지기 때문에, 가계는 소비를 줄이고 기업은 투자를 줄이게 됩니다. 반대로 기준금리가 내려가면 대출 이자가 낮아져 돈을 빌리기 쉬워지므로 기업 투자와 가계 소비가 늘어나는 방식으로 경제 전반에 영향을 미칩니다.\n\n기준금리는 한국은행의 최고 의사결정기구인 금융통화위원회에서 1년에 8번 회의를 열어 결정합니다. 실제로 2026년 11월 26일 금융통화위원회 회의에서는 기준금리를 기존 연 3.00%에서 3.25%로 0.25%포인트 인상하기도 했습니다.",
+          "terms": [
+            {
+              "rank": 1,
+              "title": "기준금리",
+              "cited": true,
+              "summary": "한국은행 금융통화위원회에서 결정하는 정책금리를 말한다. 한국은행과 금융기관간에 환매조건부채권매매(RP)와 대기성 여수신등의 자금거래를할때 기준으로 적용된다. 2008년 3월부터 한국은행은 정책금리의 실체를 종전의 ‘익일물 콜금리 목표’에서 ‘기준 금리(Base Rate)’로 변경하였다.…"
+            },
+            {
+              "rank": 2,
+              "title": "금융통화위원회",
+              "cited": true,
+              "summary": "금융통화위원회(Monetary Policy Board)는 통화신용정책수립및 한국은행 운영에관한최고 의사결정기구로서 7명의 위원으로 구성된다. 한국은행 총재와 부총재는 금융통 화위원회의 당연직 위원이되고, 총재는 의장을 겸임한다. 총재는 국무회의 심의와국회 인사청문을거쳐 대통령이 임명하고…"
+            },
+            {
+              "rank": 3,
+              "title": "통화정책·파급경로",
+              "cited": true,
+              "summary": "통화정책이 실물경제에 파급되는 경로에는 금리경로, 자산가격경로, 환율경로, 기대경로, 신용경로, 위험선호경로등이있다. 금리경로는 중앙은행이 정책금리를 인하하면 단기시 장금리와함께 장기시장금리, 은행 여수신금리도 하락하여 기업투자와 가계소비가늘어나고이는생산증대및물가 상승으로 이어진다. 자…"
+            }
+          ],
+          "news": [
+            {
+              "rank": 1,
+              "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+              "url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+              "summary": "뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해...",
+              "publication": "2026.11.22 14:30 · 통화정책 · segyebiz.com",
+              "cited": false
+            },
+            {
+              "rank": 2,
+              "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+              "url": "http://www.opinionnews.co.kr/news/articleView.html?idxno=147517",
+              "summary": "사진=연합뉴스 한국은행이 올해 마지막 금융통화위원회(금통위)에서 기준금리를 인상하며 긴축 기조를... 26일 한은 금통위는 통화정책방향 결정회의를 열고 기준금리를 기존 연 3.00%에서 3.25%로 0.25%포인트(p)...",
+              "publication": "2026.11.26 10:18 · 통화정책 · opinionnews.co.kr",
+              "cited": true
+            },
+            {
+              "rank": 3,
+              "title": "한은 금통위, 기준금리 연 3.25%로 0.25%p 인상…한 달 만에 긴축 재개",
+              "url": "https://www.delighti.co.kr/news/articleView.html?idxno=125673",
+              "summary": "신현송 한국은행 총재가 서울 중구 한국은행에서 열린 금융통화위원회 회의에서 의사봉을 두드리고 있다.... 한국은행 금융통화위원회(이하 금통위)는 26일 올해 마지막 통화정책방향 회의를 열고 현재 연 3.00%인...",
+              "publication": "2026.11.26 10:20 · 통화정책 · delighti.co.kr",
+              "cited": false
+            },
+            {
+              "rank": 4,
+              "title": "한은, 기준금리 인상 재개하나...美 PCE·성장률 관심 [한동훈의 위클리...",
+              "url": "https://www.sedaily.com/article/20117264?ref=naver",
+              "summary": "한은 금융통화위원회는 26일 올해 마지막 통화정책방향 회의를 열어 기준금리를 결정한다. 한은은 올해 7... 금융위원회는 가상자산위원회를 개최하고 디지털자산법 정부안을 공개할 예정이다. 관심이 높았던...",
+              "publication": "2026.11.22 06:00 · 통화정책 · sedaily.com",
+              "cited": false
+            },
+            {
+              "rank": 5,
+              "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+              "url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+              "summary": "반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도...",
+              "publication": "2026.11.22 11:30 · 외환 · srtimes.kr",
+              "cited": false
+            }
+          ],
+          "error": null,
+          "elapsed_ms": 43700
+        }
+      ],
+      "error": "Timed out: reset search"
+    },
+    {
+      "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app",
+      "mode": "tag-remaining",
+      "started_at": "2026-11-28T12:56:34.998Z",
+      "page": {
+        "title": "FinFlow",
+        "url": "https://rc-cda098a---finflow-app-s4526ureta-du.a.run.app/",
+        "hero": "궁금한 금융 개념을 물어보세요",
+        "input": true,
+        "badge": "정기 갱신",
+        "status": "정기 갱신\n\n매일 08·12·18시에 새 뉴스를 반영해요\n\n최근 갱신\n2026.11.28 18:01\n다음 예정\n2026.11.29 08:00",
+        "errors": [],
+        "viewport": {
+          "width": 1440,
+          "contentWidth": 1440
+        },
+        "http_status": 200
+      },
+      "answers": [
+        {
+          "question": "최근 한국은행 기준금리 결정 내용을 알려줘.",
+          "label": "answered",
+          "started_at": "2026-11-28T12:56:38.438Z",
+          "submission_sent": true,
+          "answer": "한국은행 금융통화위원회는 최근 회의에서 기준금리를 기존 연 3.00%에서 3.25%로 0.25%포인트 인상하기로 결정했습니다. 이번 조치는 물가 상승 압력 등을 고려해 석 달 만에 다시 금리를 올린 것입니다.\n\n기준금리는 한국의 중앙은행인 한국은행이 정하는 정책금리로, 시중은행들이 돈을 거래하거나 개인에게 대출을 해줄 때 바탕이 되는 가장 기초적인 금리입니다. 기준금리가 오르면 시중은행의 대출금리도 함께 올라가기 때문에, 주택담보대출이나 신용대출을 이용 중인 가계의 매달 내야 하는 이자 부담이 커지게 됩니다. 반면 은행에 돈을 맡길 때 받는 예금이나 적금 금리는 높아져 저축에는 유리해질 수 있습니다.",
+          "terms": [
+            {
+              "rank": 1,
+              "title": "기준금리",
+              "cited": true,
+              "summary": "한국은행 금융통화위원회에서 결정하는 정책금리를 말한다. 한국은행과 금융기관간에 환매조건부채권매매(RP)와 대기성 여수신등의 자금거래를할때 기준으로 적용된다. 2008년 3월부터 한국은행은 정책금리의 실체를 종전의 ‘익일물 콜금리 목표’에서 ‘기준 금리(Base Rate)’로 변경하였다.…"
+            },
+            {
+              "rank": 2,
+              "title": "금융통화위원회",
+              "cited": true,
+              "summary": "금융통화위원회(Monetary Policy Board)는 통화신용정책수립및 한국은행 운영에관한최고 의사결정기구로서 7명의 위원으로 구성된다. 한국은행 총재와 부총재는 금융통 화위원회의 당연직 위원이되고, 총재는 의장을 겸임한다. 총재는 국무회의 심의와국회 인사청문을거쳐 대통령이 임명하고…"
+            }
+          ],
+          "news": [
+            {
+              "rank": 1,
+              "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+              "url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+              "summary": "◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에...",
+              "publication": "2026.11.26 11:58 · 통화정책 · fins.co.kr",
+              "cited": true
+            },
+            {
+              "rank": 2,
+              "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+              "url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+              "summary": "한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고...",
+              "publication": "2026.11.26 10:20 · 채권 · newsroad.co.kr",
+              "cited": true
+            },
+            {
+              "rank": 3,
+              "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+              "url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+              "summary": "뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해...",
+              "publication": "2026.11.22 14:30 · 통화정책 · segyebiz.com",
+              "cited": false
+            },
+            {
+              "rank": 4,
+              "title": "주담대 7% 다시 넘나…기준금리 인상에 가계 이자 부담 가중",
+              "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733314",
+              "summary": "대출금리를 기존보다 3~5%포인트 낮추는 방식이다. 금융위원회는 내년 1분기 중 평균 연 10% 내외의 대출 상품을 출시하고 금융회사별 연체채권 관리실적 공개 등을 통해 자체 채무조정도 활성화할 방침이다.",
+              "publication": "2026.11.28 15:02 · 채권 · ebn.co.kr",
+              "cited": false
+            },
+            {
+              "rank": 5,
+              "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+              "url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+              "summary": "반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다....",
+              "publication": "2026.11.22 15:24 · 채권 · megaeconomy.co.kr",
+              "cited": false
+            }
+          ],
+          "error": null,
+          "elapsed_ms": 24322
+        }
+      ],
+      "finished_at": "2026-11-28T12:57:02.761Z"
+    }
+  ],
+  "public_browser": {
+    "url": "https://finflow-app-742422896041.asia-northeast3.run.app",
+    "mode": "public",
+    "started_at": "2026-11-28T12:58:06.048Z",
+    "page": {
+      "title": "FinFlow",
+      "url": "https://finflow-app-742422896041.asia-northeast3.run.app/",
+      "hero": "궁금한 금융 개념을 물어보세요",
+      "input": true,
+      "badge": "정기 갱신",
+      "status": "정기 갱신\n\n매일 08·12·18시에 새 뉴스를 반영해요\n\n최근 갱신\n2026.11.28 18:01\n다음 예정\n2026.11.29 08:00",
+      "errors": [],
+      "viewport": {
+        "width": 1440,
+        "contentWidth": 1440
+      },
+      "http_status": 200
+    },
+    "answers": [],
+    "finished_at": "2026-11-28T12:58:10.196Z"
+  },
+  "public_probe_request_logs": [
+    {
+      "httpRequest": {
+        "requestUrl": "https://finflow-app-s4526ureta-du.a.run.app/_stcore/health",
+        "status": 200
+      },
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-cda098a"
+        }
+      },
+      "timestamp": "2026-11-28T12:58:05.400198Z"
+    },
+    {
+      "httpRequest": {
+        "requestUrl": "https://finflow-app-742422896041.asia-northeast3.run.app/_stcore/health",
+        "status": 200
+      },
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-cda098a"
+        }
+      },
+      "timestamp": "2026-11-28T12:58:05.266031Z"
+    }
+  ]
+}
