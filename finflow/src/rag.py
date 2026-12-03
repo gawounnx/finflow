@@ -14,6 +14,7 @@ from .prompt import build_rag_prompt
 from .query_analyzer import analyze_user_query
 from .reranker import rerank_financial_terms
 from .retriever import search_financial_terms
+from .timing import StageTimer
 
 
 DEFAULT_TOP_K = 3
@@ -147,13 +148,33 @@ def ask_finflow(
     top_k: int = DEFAULT_TOP_K,
     news_top_k: int = 5,
 ) -> dict[str, Any]:
-    """질문을 분석하고 금융용어와 뉴스를 검색해 답변을 생성한다."""
+    """질문을 분석하고 금융용어와 뉴스를 검색해 답변을 생성한다.
+
+    결과의 timings_ms에 단계별 소요 시간(ms)을 담는다. 중간에 실패하면
+    그때까지의 시간을 예외의 timings_ms 속성에 붙여 다시 던진다.
+    """
+    timer = StageTimer()
+
+    try:
+        return _run_pipeline(query, top_k, news_top_k, timer)
+    except Exception as error:
+        error.timings_ms = timer.as_dict()  # type: ignore[attr-defined]
+        raise
+
+
+def _run_pipeline(
+    query: str,
+    top_k: int,
+    news_top_k: int,
+    timer: StageTimer,
+) -> dict[str, Any]:
     clean_query = validate_rag_input(
         query=query,
         top_k=top_k,
     )
 
-    query_analysis = analyze_user_query(clean_query)
+    with timer.stage("query_analysis"):
+        query_analysis = analyze_user_query(clean_query)
 
     financial_term_query = query_analysis[
         "financial_term_query"
@@ -189,47 +210,51 @@ def ask_finflow(
     search_result_groups: list[list[dict[str, Any]]] = []
     candidate_top_k = 10
 
-    for retrieval_query in unique_queries:
-        results = search_financial_terms(
-            query=retrieval_query,
+    with timer.stage("term_search"):
+        for retrieval_query in unique_queries:
+            results = search_financial_terms(
+                query=retrieval_query,
+                top_k=candidate_top_k,
+            )
+            search_result_groups.append(results)
+
+        candidate_results = merge_search_results(
+            result_groups=search_result_groups,
             top_k=candidate_top_k,
         )
-        search_result_groups.append(results)
 
-    candidate_results = merge_search_results(
-        result_groups=search_result_groups,
-        top_k=candidate_top_k,
-    )
-
-    rerank_result = rerank_financial_terms(
-        query=clean_query,
-        candidates=candidate_results,
-        top_k=top_k,
-    )
+    with timer.stage("term_rerank"):
+        rerank_result = rerank_financial_terms(
+            query=clean_query,
+            candidates=candidate_results,
+            top_k=top_k,
+        )
 
     search_results = rerank_result["results"]
 
     # 질문 분석이 검색어에서 "최근" 같은 표현을 빼더라도
     # 사용자 질문의 최신 소식 의도는 유지한다.
-    news_results = search_financial_news(
-        query=news_query,
-        top_k=news_top_k,
-        original_query=clean_query,
-        prefer_recent=(
-            has_recency_intent(clean_query)
-            or has_recency_intent(news_query)
-        ),
-    )
+    with timer.stage("news_search"):
+        news_results = search_financial_news(
+            query=news_query,
+            top_k=news_top_k,
+            original_query=clean_query,
+            prefer_recent=(
+                has_recency_intent(clean_query)
+                or has_recency_intent(news_query)
+            ),
+        )
 
-    prompt = build_rag_prompt(
-        query=clean_query,
-        search_results=search_results,
-        news_results=news_results,
-    )
+    with timer.stage("answer_generation"):
+        prompt = build_rag_prompt(
+            query=clean_query,
+            search_results=search_results,
+            news_results=news_results,
+        )
 
-    answer = generate_answer(
-        prompt=prompt,
-    )
+        answer = generate_answer(
+            prompt=prompt,
+        )
 
     sources = extract_sources(
         search_results=search_results,
@@ -252,4 +277,5 @@ def ask_finflow(
         "news_sources": news_sources,
         "retrieved_count": len(sources),
         "news_retrieved_count": len(news_sources),
+        "timings_ms": timer.as_dict(),
     }
