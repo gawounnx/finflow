@@ -75,7 +75,6 @@ flowchart TD
 | Airflow | 수집·검증·업로드·적재 단계 관찰 | 별도 Python 환경·scheduler 운영 부담 | 단일 파이프라인 스크립트 + 스케줄러 |
 | Cloud Run 앱·Job | 상시 서버 관리 없이 시연·배치 분리 | cold start, 메모리, 외부 API 비용·권한 관리 | 로컬 시연과 수동 수집 |
 
-
 ## 배포와 데이터 수명
 
 코드 기준 데이터 공급 방식은 두 가지입니다([finflow/README.md 4장](../finflow/README.md)).
@@ -98,4 +97,5 @@ Cloud Run의 로컬 변경은 영구 저장으로 간주하지 않습니다.
 - 뉴스 검색 결과는 프롬프트와 화면 출처에 함께 쓰임. 답변에서 용어 근거와 뉴스 근거를 구분해 보여 주는지 확인
 - 근거가 부족하면 답변을 보류하는 조건 정의
 - 벡터 데이터·모델·청킹 설정의 버전과 생성 일자 함께 기록
+- 뉴스 수집·적재 경로 정리: Airflow DAG(`finflow/dags/`)와 Cloud Run Job 파이프라인(`finflow/scripts/pipelines/run_news_pipeline.py`)이 모두 수집 → GCS → BigQuery를 실행함. 운영은 Cloud Run Job이 맡고 있으므로 DAG를 학습용으로 남길지, 같은 스크립트를 부르는 오케스트레이션으로 바꿀지, 없앨지 결정
 - FastAPI는 필요성이 확인되기 전까지 필수 구성으로 추가하지 않음
