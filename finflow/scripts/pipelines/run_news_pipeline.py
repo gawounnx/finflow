@@ -42,6 +42,11 @@ PIPELINE_SCRIPTS = [
     / "scripts"
     / "vectorstores"
     / "upload_chroma_snapshot.py",
+    # 업로드 뒤 점검만 한다. 첫 화면 뉴스 예시의 근거 기사가 기준보다 적으면 WARNING 로그.
+    PROJECT_ROOT
+    / "scripts"
+    / "checks"
+    / "check_suggestion_evidence.py",
 ]
 
 
