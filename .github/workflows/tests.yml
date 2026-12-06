@@ -1,0 +1,88 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: finflow
+
+env:
+  ANONYMIZED_TELEMETRY: "False"
+  # 기준값 비교 테스트가 모델이 없다고 건너뛰면 "통과"로 보이므로, CI에서는 실패로 처리한다.
+  FINFLOW_REQUIRE_EMBEDDING_MODEL: "1"
+
+jobs:
+  pytest:
+    name: pytest (앱·파이프라인 전체)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: finflow/requirements*.txt
+
+      - name: 의존성 설치
+        run: pip install -r requirements-dev.txt
+
+      - name: 고정 revision 임베딩 모델 캐시
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-${{ hashFiles('finflow/src/static_embedding.py') }}
+
+      - name: 고정 revision 임베딩 모델 내려받기 (약 16 MB)
+        run: python -c "from src.static_embedding import download_model; print(download_model('kekeappa/kor-static-embedding-128'))"
+
+      - name: pytest
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python -m pytest tests -rs
+
+  embedding-reference:
+    name: 임베딩 실시간 비교 (sentence-transformers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FINFLOW_REQUIRE_SENTENCE_TRANSFORMERS: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: finflow/requirements*.txt
+
+      - name: 의존성 설치 (CPU 전용 PyTorch 먼저)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements-embedding-reference.txt
+
+      - name: 고정 revision 임베딩 모델 캐시
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: hf-${{ hashFiles('finflow/src/static_embedding.py') }}
+
+      - name: 고정 revision 임베딩 모델 내려받기 (약 16 MB)
+        run: python -c "from src.static_embedding import download_model; print(download_model('kekeappa/kor-static-embedding-128'))"
+
+      - name: 기준값·실시간 비교 테스트
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python -m pytest tests/test_static_embedding.py -rs -v

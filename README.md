@@ -1,5 +1,7 @@
 # FinFlow — 금융 뉴스를 '용어 + 근거'로 읽게 돕는 RAG 서비스
 
+[![tests](https://github.com/gawounnx/finflow/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/gawounnx/finflow/actions/workflows/tests.yml)
+
 > 금융 입문자가 뉴스 속 낯선 용어를 물으면, 한국은행 공식 정의와 최근 7일 기사 근거를 함께 보여주는 개인 프로젝트입니다.
 > 데이터 수집부터 색인 갱신, 검색, 배포까지 직접 설계하고 운영했습니다.
 
