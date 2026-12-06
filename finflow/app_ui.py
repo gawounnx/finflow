@@ -28,7 +28,7 @@ from src.pipeline_status import (
     evaluate_pipeline,
     format_kst,
 )
-from src import startup_timing
+from src import request_timing, startup_timing
 from src.rag import ask_finflow
 from utils.event_logger import send_event
 
@@ -1124,6 +1124,16 @@ def render_search(status: NewsSnapshotStatus) -> None:
 
                 references = extract_references(result)
                 news_sources = extract_news_sources(result)
+                timings_ms = result.get("timings_ms") if isinstance(result, dict) else None
+
+                # 수집 서버가 없어도 Cloud Run 로그에서 단계별 시간을 볼 수 있게 한 줄로 남긴다.
+                request_timing.log_question_timings(
+                    "ok",
+                    timings_ms,
+                    question_length=len(cleaned_question),
+                    reference_count=len(references),
+                    news_count=len(news_sources),
+                )
 
                 send_event(
                     event_type="data_loaded",
@@ -1133,10 +1143,20 @@ def render_search(status: NewsSnapshotStatus) -> None:
                         "question_length": len(cleaned_question),
                         "reference_count": len(references),
                         "news_count": len(news_sources),
+                        **request_timing.timing_properties(timings_ms),
                     },
                 )
 
             except Exception as error:
+                # ask_finflow는 실패한 단계까지의 시간을 예외에 붙여 다시 던진다.
+                timings_ms = getattr(error, "timings_ms", None)
+                request_timing.log_question_timings(
+                    "error",
+                    timings_ms,
+                    question_length=len(cleaned_question),
+                    error_type=type(error).__name__,
+                )
+
                 send_event(
                     event_type="client_error",
                     session_id=st.session_state.session_id,
@@ -1145,6 +1165,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                         "question_length": len(cleaned_question),
                         "error_type": type(error).__name__,
                         "error_code": "llm_request_failed",
+                        **request_timing.timing_properties(timings_ms),
                     },
                 )
 
