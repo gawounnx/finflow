@@ -1,9 +1,14 @@
-"""FinFlow 사용자 행동 이벤트를 로그 수집 서버로 보낸다.
+"""FinFlow 사용자 행동 이벤트를 남긴다.
 
-send_event는 이벤트를 대기열에 넣고 바로 돌아온다. 전송은 백그라운드 스레드 하나가
-순서대로 맡으므로, 수집 서버가 느리거나 응답하지 않아도 화면 처리 시간이 늘지 않는다.
+1. 표준 출력에 JSON 한 줄(log_type=finflow_event)을 남긴다. Cloud Run이 이 줄을
+   구조화 로그(jsonPayload)로 모으고, 로그 싱크 finflow-app-events가 BigQuery
+   finflow_analytics 데이터셋으로 옮긴다. 수집 서버가 없어도 방문 기록이 쌓인다.
+   익명 세션 ID·이벤트 종류·질문 길이 같은 값만 남기고, 질문 원문·IP·User-Agent는 남기지 않는다.
+2. 로그 수집 서버로도 보낸다(#51). send_event는 이벤트를 대기열에 넣고 바로 돌아오고,
+   전송은 백그라운드 스레드 하나가 순서대로 맡으므로 화면 처리 시간이 늘지 않는다.
 """
 
+import json
 import os
 import queue
 import threading
@@ -21,6 +26,8 @@ LOG_COLLECTOR_URL = (
 # 넘치면 새 이벤트를 버린다. 분석용 이벤트라 화면 응답보다 우선하지 않는다.
 MAX_PENDING_EVENTS = 1000
 REQUEST_TIMEOUT_SECONDS = 2
+# 로그 싱크가 이 값으로 앱 이벤트 줄만 골라 BigQuery로 보낸다. 바꾸면 싱크 필터도 바꿔야 한다.
+EVENT_LOG_TYPE = "finflow_event"
 
 _pending: "queue.Queue[dict[str, Any]]" = queue.Queue(maxsize=MAX_PENDING_EVENTS)
 _worker: threading.Thread | None = None
@@ -78,13 +85,32 @@ def _ensure_worker() -> None:
             _worker.start()
 
 
+def log_event_line(payload: dict[str, Any], *, automated: bool = False) -> dict[str, Any]:
+    """이벤트를 Cloud Logging이 구조화 로그로 읽는 JSON 한 줄로 출력하고 그 내용을 반환한다."""
+    record = {
+        "log_type": EVENT_LOG_TYPE,
+        "message": f"[이벤트] {payload['event_type']}",
+        **payload,
+        "automated": automated,
+    }
+    print(json.dumps(record, ensure_ascii=False), flush=True)
+    return record
+
+
 def send_event(
     event_type: str,
     session_id: str,
     page: str = "finflow",
     properties: dict[str, Any] | None = None,
+    *,
+    automated: bool = False,
 ) -> bool:
-    """이벤트를 전송 대기열에 넣는다. 넣었으면 True, 대기열이 가득 차 버렸으면 False."""
+    """이벤트를 로그 한 줄로 남기고 수집 서버 전송 대기열에 넣는다.
+
+    automated는 헤드리스 브라우저 같은 자동화 접속이면 True다. 로그 줄에만 남겨
+    방문 집계에서 뺄 수 있게 하고, 수집 서버로 보내는 형식은 바꾸지 않는다.
+    대기열에 넣었으면 True, 대기열이 가득 차 버렸으면 False(로그 줄은 그래도 남는다).
+    """
 
     payload = {
         "event_type": event_type,
@@ -93,6 +119,8 @@ def send_event(
         "properties": properties or {},
         "occurred_at": datetime.now(timezone.utc).isoformat(),
     }
+
+    log_event_line(payload, automated=automated)
 
     try:
         _pending.put_nowait(payload)
