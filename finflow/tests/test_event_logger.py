@@ -1,0 +1,88 @@
+"""utils/event_logger.py 백그라운드 전송 테스트. 실제 수집 서버 호출 없음."""
+
+from __future__ import annotations
+
+import queue
+import time
+from types import SimpleNamespace
+
+import pytest
+
+import utils.event_logger as event_logger
+
+
+@pytest.fixture
+def fresh_sender(monkeypatch):
+    """테스트마다 빈 대기열과 새 전송 스레드를 쓴다."""
+    monkeypatch.setattr(event_logger, "_pending", queue.Queue(maxsize=event_logger.MAX_PENDING_EVENTS))
+    monkeypatch.setattr(event_logger, "_worker", None)
+    posted: list[dict] = []
+    return posted
+
+
+def fake_post(posted, delay=0.0, fail_first=False):
+    calls = {"n": 0}
+
+    def post(url, json, timeout):
+        calls["n"] += 1
+        if fail_first and calls["n"] == 1:
+            raise RuntimeError("예상 못 한 오류")
+        time.sleep(delay)
+        posted.append(json)
+        return SimpleNamespace(ok=True, status_code=200, text="ok")
+
+    return post
+
+
+def test_send_event_returns_without_waiting_for_collector(fresh_sender, monkeypatch):
+    monkeypatch.setattr(event_logger.requests, "post", fake_post(fresh_sender, delay=1.0))
+
+    started = time.perf_counter()
+    assert event_logger.send_event("record_search", "s1") is True
+    assert event_logger.send_event("data_loaded", "s1") is True
+    elapsed = time.perf_counter() - started
+
+    assert elapsed < 0.1
+    assert event_logger.flush(timeout=5)
+    assert [p["event_type"] for p in fresh_sender] == ["record_search", "data_loaded"]
+
+
+def test_payload_fields_are_kept(fresh_sender, monkeypatch):
+    monkeypatch.setattr(event_logger.requests, "post", fake_post(fresh_sender))
+
+    event_logger.send_event("page_view", "s1", page="finflow-home", properties={"app": "finflow"})
+    event_logger.flush(timeout=5)
+
+    payload = fresh_sender[0]
+    assert payload["session_id"] == "s1" and payload["page"] == "finflow-home"
+    assert payload["properties"] == {"app": "finflow"} and payload["occurred_at"]
+
+
+def test_sender_survives_unexpected_error(fresh_sender, monkeypatch):
+    monkeypatch.setattr(event_logger.requests, "post", fake_post(fresh_sender, fail_first=True))
+
+    event_logger.send_event("first", "s1")
+    event_logger.send_event("second", "s1")
+
+    assert event_logger.flush(timeout=5)
+    assert [p["event_type"] for p in fresh_sender] == ["second"]
+
+
+def test_full_queue_drops_new_events_without_blocking(fresh_sender, monkeypatch):
+    monkeypatch.setattr(event_logger, "_pending", queue.Queue(maxsize=2))
+    monkeypatch.setattr(event_logger, "_ensure_worker", lambda: None)  # 전송하지 않아 대기열이 찬다.
+
+    assert event_logger.send_event("a", "s1") is True
+    assert event_logger.send_event("b", "s1") is True
+    started = time.perf_counter()
+    assert event_logger.send_event("c", "s1") is False
+    assert time.perf_counter() - started < 0.1
+
+
+def test_flush_reports_timeout_when_collector_is_slow(fresh_sender, monkeypatch):
+    monkeypatch.setattr(event_logger.requests, "post", fake_post(fresh_sender, delay=0.5))
+
+    event_logger.send_event("slow", "s1")
+
+    assert event_logger.flush(timeout=0.05) is False
+    assert event_logger.flush(timeout=5) is True
