@@ -10,12 +10,20 @@ from __future__ import annotations
 
 import json
 import statistics
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+
+# 앱 검색과 같은 임베딩 계산(src/static_embedding.py)을 쓴다. 스크립트를 파일 경로로
+# 실행해도 src를 찾을 수 있게 프로젝트 루트를 경로에 넣는다.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.static_embedding import StaticEmbeddingModel, download_model  # noqa: E402
 
 import terms_config
 
@@ -122,21 +130,16 @@ def validate_chunks(
 
 def load_model(
     model_name: str,
-) -> SentenceTransformer:
-    """Sentence Transformer 모델을 불러온다."""
+) -> StaticEmbeddingModel:
+    """임베딩 모델을 불러온다(PyTorch 없이 계산)."""
     print("[정보] 임베딩 모델 로딩")
     print(f"- 모델: {model_name}")
 
-    model = SentenceTransformer(
-        model_name_or_path=model_name,
-        device="cpu",
-    )
-
-    return model
+    return StaticEmbeddingModel(download_model(model_name))
 
 
 def create_embeddings(
-    model: SentenceTransformer,
+    model: StaticEmbeddingModel,
     chunks: list[dict[str, Any]],
 ) -> np.ndarray:
     """청크 텍스트를 임베딩 벡터로 변환한다."""
@@ -148,7 +151,6 @@ def create_embeddings(
     print("[정보] 임베딩 생성 시작")
     print(f"- 청크 수: {len(texts):,}건")
     print(f"- 배치 크기: {BATCH_SIZE}")
-    print("- 실행 장치: CPU")
 
     embeddings = model.encode(
         sentences=texts,

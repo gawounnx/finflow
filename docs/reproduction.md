@@ -14,7 +14,6 @@
 cd finflow
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --index-url https://download.pytorch.org/whl/cpu torch
 pip install -r requirements-dev.txt
 cp .env.example .env                                     # GEMINI_API_KEY 등 값 채우기
 gcloud auth application-default login                    # GCS 스냅샷 접근 시

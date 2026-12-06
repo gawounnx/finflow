@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.static_embedding import load_static_embedding  # noqa: E402
 
 
 CHROMA_PATH = Path("data/chroma")
@@ -35,10 +41,7 @@ def search_news(
         name=COLLECTION_NAME
     )
 
-    model = SentenceTransformer(
-        model_name_or_path=MODEL_NAME,
-        device="cpu",
-    )
+    model = load_static_embedding(MODEL_NAME)
 
     query_embedding = model.encode(
         [clean_query],

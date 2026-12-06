@@ -4,12 +4,20 @@ from __future__ import annotations
 
 import json
 import statistics
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+
+# 앱 검색과 같은 임베딩 계산(src/static_embedding.py)을 쓴다. 스크립트를 파일 경로로
+# 실행해도 src를 찾을 수 있게 프로젝트 루트를 경로에 넣는다.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.static_embedding import StaticEmbeddingModel, download_model  # noqa: E402
 
 
 INPUT_PATH = Path(
@@ -113,19 +121,16 @@ def validate_chunks(
 
 def load_model(
     model_name: str,
-) -> SentenceTransformer:
+) -> StaticEmbeddingModel:
     """임베딩 모델을 불러온다."""
     print("[정보] 뉴스 임베딩 모델 로딩")
     print(f"- 모델: {model_name}")
 
-    return SentenceTransformer(
-        model_name_or_path=model_name,
-        device="cpu",
-    )
+    return StaticEmbeddingModel(download_model(model_name))
 
 
 def create_embeddings(
-    model: SentenceTransformer,
+    model: StaticEmbeddingModel,
     chunks: list[dict[str, Any]],
 ) -> np.ndarray:
     """뉴스 청크를 벡터로 변환한다."""

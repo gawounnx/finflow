@@ -8,11 +8,7 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 
 COPY requirements.txt .
 
-# CPU 전용 PyTorch
-RUN pip install --no-cache-dir \
-    --index-url https://download.pytorch.org/whl/cpu \
-    torch
-
+# 앱은 PyTorch를 쓰지 않는다. 질문 임베딩은 src/static_embedding.py가 numpy로 계산한다.
 RUN pip install --no-cache-dir \
     -r requirements.txt
 

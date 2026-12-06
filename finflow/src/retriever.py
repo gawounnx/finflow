@@ -8,7 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+
+from .static_embedding import StaticEmbeddingModel, load_static_embedding
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -126,15 +127,9 @@ def load_collection() -> Any:
 
 
 @lru_cache(maxsize=1)
-def load_embedding_model() -> SentenceTransformer:
-    """금융용어 저장 시 사용한 임베딩 모델을 불러온다."""
-    print("[정보] 임베딩 모델을 불러오는 중입니다.")
-    print(f"- 모델: {MODEL_NAME}")
-
-    return SentenceTransformer(
-        MODEL_NAME,
-        device="cpu",
-    )
+def load_embedding_model() -> StaticEmbeddingModel:
+    """금융용어 저장 시 사용한 임베딩 모델을 PyTorch 없이 불러온다."""
+    return load_static_embedding(MODEL_NAME)
 
 
 def create_query_embedding(

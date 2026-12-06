@@ -12,7 +12,8 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+
+from .static_embedding import StaticEmbeddingModel, load_static_embedding
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -538,12 +539,9 @@ def calculate_recency_score(
 
 
 @lru_cache(maxsize=1)
-def load_embedding_model() -> SentenceTransformer:
-    """뉴스 질문 임베딩 모델을 캐시해 불러온다."""
-    return SentenceTransformer(
-        model_name_or_path=MODEL_NAME,
-        device="cpu",
-    )
+def load_embedding_model() -> StaticEmbeddingModel:
+    """뉴스 질문 임베딩 모델을 PyTorch 없이 불러온다. 금융용어 검색과 같은 모델을 공유한다."""
+    return load_static_embedding(MODEL_NAME)
 
 
 def search_vector_candidates(

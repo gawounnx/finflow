@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from time import perf_counter
 
-# 새 인스턴스의 첫 실행에서는 아래 import(torch, sentence-transformers, chromadb)가
-# 무거워 첫 화면이 늦어진다. 걸린 시간을 src.startup_timing으로 남긴다.
+# 새 인스턴스의 첫 실행에서는 아래 import(chromadb, streamlit 등)가 첫 화면 시간의
+# 대부분을 차지한다. 걸린 시간을 src.startup_timing으로 남긴다.
 _SCRIPT_STARTED = perf_counter()
 
 import html
