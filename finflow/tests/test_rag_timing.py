@@ -2,6 +2,7 @@
 
 import json
 import time
+from pathlib import Path
 
 import pytest
 
@@ -206,3 +207,27 @@ def test_without_callbacks_result_has_no_marks(monkeypatch):
     timings = rag.ask_finflow("기준금리가 뭐야?")["timings_ms"]
 
     assert "sources_ready_at" not in timings and "answer_first_chunk_at" not in timings
+
+
+def test_on_stage_reports_each_stage_in_order(monkeypatch):
+    fake_pipeline(monkeypatch)
+    seen: list[str] = []
+
+    rag.ask_finflow("기준금리가 뭐야?", on_stage=seen.append)
+
+    assert seen == STAGES
+
+
+def test_app_has_progress_text_for_every_stage():
+    import ast
+
+    source = (Path(__file__).resolve().parents[1] / "app_ui.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    labels = next(
+        ast.literal_eval(node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and any(getattr(t, "id", None) == "STAGE_PROGRESS_TEXT" for t in node.targets)
+    )
+
+    assert set(labels) == set(STAGES)

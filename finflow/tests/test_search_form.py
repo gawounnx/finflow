@@ -39,8 +39,14 @@ class SearchSpy:
 
     sources_shown: list[tuple[list, list]] = field(default_factory=list)
 
-    def __call__(self, question: str, on_answer_chunk=None, on_sources=None) -> Any:
+    stages: list[str] = field(default_factory=list)
+
+    def __call__(self, question: str, on_answer_chunk=None, on_sources=None, on_stage=None) -> Any:
         self.calls.append(question)
+        for stage in ("query_analysis", "term_search", "term_rerank", "news_search", "answer_generation"):
+            if on_stage is not None:
+                self.stages.append(stage)
+                on_stage(stage)
         response = self.responses.get(
             question,
             {"answer": f"{question}에 대한 답변", "references": []},
@@ -229,3 +235,16 @@ def test_sources_are_shown_before_answer_then_replaced(search_app):
     assert "먼저 보여 드려요" not in text
     # '기준금리'는 근거 용어라 강조 표시가 들어가므로 나머지 부분으로 확인한다.
     assert text.count("오르면 대출 이자가 늘어납니다.") == 1
+
+
+def test_progress_text_is_cleared_after_answer(search_app):
+    at, spy, _ = search_app
+
+    at.text_input(key="search_question").input("환율 상승과 물가")
+    at.button(key="analyze_button").click()
+    at.run()
+
+    assert not at.exception
+    assert spy.stages[-1] == "answer_generation"
+    assert len(at.status) == 0  # 진행 표시는 완료 후 지운다.
+    assert "답변을 작성하고 있어요" not in page_text(at)

@@ -499,6 +499,16 @@ def extract_rerank_info(result: Any) -> dict[str, Any]:
     return rerank_info
 
 
+# ask_finflow의 처리 단계별 진행 문구.
+STAGE_PROGRESS_TEXT = {
+    "query_analysis": "질문을 이해하고 있어요",
+    "term_search": "관련 금융용어를 찾고 있어요",
+    "term_rerank": "질문에 맞는 금융용어를 고르고 있어요",
+    "news_search": "최근 뉴스를 찾고 있어요",
+    "answer_generation": "답변을 작성하고 있어요",
+}
+
+
 def set_suggested_question(question: str) -> None:
     """추천 질문을 다음 실행에서 입력창에 반영합니다."""
     st.session_state["pending_suggestion"] = question
@@ -1086,19 +1096,28 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 with early_sources.container():
                     render_sources_preview(sources, news)
 
+            # 처리 단계가 바뀔 때마다 진행 문구를 바꾼다.
+            progress = st.empty()
+
+            def show_stage(stage: str) -> None:
+                label = STAGE_PROGRESS_TEXT.get(stage)
+                if label:
+                    progress.status(label, state="running")
+
+            show_stage("query_analysis")
+
             try:
-                with st.spinner(
-                    "질문을 분석하고 금융 정보를 검색하고 있습니다."
-                ):
-                    try:
-                        result = ask_finflow(
-                            cleaned_question,
-                            on_answer_chunk=show_answer_so_far,
-                            on_sources=show_sources_first,
-                        )
-                    finally:
-                        streaming_answer.empty()
-                        early_sources.empty()
+                try:
+                    result = ask_finflow(
+                        cleaned_question,
+                        on_answer_chunk=show_answer_so_far,
+                        on_sources=show_sources_first,
+                        on_stage=show_stage,
+                    )
+                finally:
+                    progress.empty()
+                    streaming_answer.empty()
+                    early_sources.empty()
 
                 st.session_state.search_result = result
                 st.session_state.answered_question = cleaned_question

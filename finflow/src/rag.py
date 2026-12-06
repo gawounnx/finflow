@@ -153,6 +153,7 @@ def ask_finflow(
     news_top_k: int = 5,
     on_answer_chunk: Callable[[str], None] | None = None,
     on_sources: SourcesCallback | None = None,
+    on_stage: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """질문을 분석하고 금융용어와 뉴스를 검색해 답변을 생성한다.
 
@@ -166,8 +167,11 @@ def ask_finflow(
     on_sources를 주면 검색이 끝나고 답변 생성을 시작하기 직전에
     (금융용어 출처, 뉴스 출처)를 넘긴다. 반환값의 sources·news_sources와 같은 형태다.
     timings_ms의 sources_ready_at에 요청 시작부터 그 시점까지의 시간을 남긴다.
+
+    on_stage를 주면 각 단계(query_analysis, term_search, term_rerank,
+    news_search, answer_generation)에 들어갈 때 단계 이름을 넘긴다.
     """
-    timer = StageTimer()
+    timer = StageTimer(on_stage=on_stage)
 
     try:
         return _run_pipeline(
