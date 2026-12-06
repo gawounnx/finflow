@@ -5,5 +5,5 @@ google-cloud-bigquery
 chromadb==1.5.8
 sentence-transformers==5.6.1
 numpy==2.3.5
-streamlit
+streamlit==1.68.0
 google-genai==3.6.1
