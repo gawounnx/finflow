@@ -13,6 +13,7 @@ AppTest에는 키보드 입력이 없어 Enter 키 자체를 누를 수는 없�
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -21,6 +22,7 @@ from streamlit.testing.v1 import AppTest
 
 import src.llm as llm
 import src.rag as rag
+import src.request_timing as request_timing
 import utils.event_logger as event_logger
 from conftest import PROJECT_ROOT, make_chroma
 
@@ -248,3 +250,39 @@ def test_progress_text_is_cleared_after_answer(search_app):
     assert spy.stages[-1] == "answer_generation"
     assert len(at.status) == 0  # 진행 표시는 완료 후 지운다.
     assert "답변을 작성하고 있어요" not in page_text(at)
+
+
+def test_stage_timings_are_logged_and_sent_with_events(search_app, monkeypatch):
+    at, spy, _ = search_app
+    logged: list[tuple[str, dict, dict]] = []
+    sent: list[dict] = []
+    monkeypatch.setattr(
+        request_timing,
+        "log_question_timings",
+        lambda outcome, timings, **fields: logged.append((outcome, dict(timings or {}), fields)),
+    )
+    monkeypatch.setattr(event_logger, "send_event", lambda *a, **k: sent.append(k) or False)
+    timings = {"query_analysis": 800.0, "term_search": 30.0, "total": 5000.0}
+    spy.responses["금리"] = {"answer": "금리 답변", "references": [], "timings_ms": timings}
+    failure = RuntimeError("gemini down")
+    failure.timings_ms = {"query_analysis": 700.0, "total": 60100.0}
+    spy.responses["환율"] = failure
+
+    for question in ("금리", "환율"):
+        at.text_input(key="search_question").input(question)
+        at.button(key="analyze_button").click()
+        at.run()
+        assert not at.exception
+
+    assert logged[0] == ("ok", timings, {"question_length": 2, "reference_count": 0, "news_count": 0})
+    assert logged[1][0] == "error"
+    assert logged[1][1] == {"query_analysis": 700.0, "total": 60100.0}
+    assert logged[1][2]["error_type"] == "RuntimeError"
+    # 로그에 질문 원문은 남기지 않는다.
+    assert "금리" not in json.dumps(logged, ensure_ascii=False)
+
+    loaded = next(k for k in sent if k["event_type"] == "data_loaded")
+    assert loaded["properties"]["query_analysis_ms"] == 800.0
+    assert loaded["properties"]["total_ms"] == 5000.0
+    failed = next(k for k in sent if k["event_type"] == "client_error")
+    assert failed["properties"]["total_ms"] == 60100.0
