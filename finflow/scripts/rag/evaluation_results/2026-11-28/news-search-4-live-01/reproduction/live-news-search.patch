@@ -1,0 +1,211 @@
+diff --git a/finflow/src/news_retriever.py b/finflow/src/news_retriever.py
+index a4e02c4f4c49b721c1ef6734d371b33b9c142b84..1ed1f46dc0d520dd7c1a9b2f52e9aff5c6927228 100644
+--- a/finflow/src/news_retriever.py
++++ b/finflow/src/news_retriever.py
+@@ -4,10 +4,11 @@ from __future__ import annotations
+ 
+ import json
+ import re
+-from datetime import datetime, timezone
++from datetime import date, datetime, timedelta, timezone
+ from functools import lru_cache
+ from pathlib import Path
+ from typing import Any
++from zoneinfo import ZoneInfo
+ 
+ import chromadb
+ from sentence_transformers import SentenceTransformer
+@@ -28,6 +29,13 @@ MODEL_NAME = "kekeappa/kor-static-embedding-128"
+ 
+ VECTOR_CANDIDATE_COUNT = 30
+ 
++KOREA_TIME = ZoneInfo("Asia/Seoul")
++KOREAN_POLICY_ENTITY = re.compile(r"(?<![가-힣])(?:한국은행|한은|금통위|금융통화위원회)")
++RATE_DECISION_WORDS = ("결정", "발표", "인상", "인하", "동결")
++FORECAST_WORDS = ("전망", "예상", "예고", "가능성", "할까", "무게", "여부", "예정", "촉각")
++RATE_OUTCOME_WORDS = ("인상", "인하", "동결")
++EXCHANGE_RATE_MOVEMENTS = ("상승", "하락", "아래", "위로", "떨어", "내려", "올라", "반등", "보합", "마감")
++
+ STOPWORDS = {
+     "요즘",
+     "최근",
+@@ -527,6 +535,8 @@ def search_keyword_candidates(
+     articles: list[dict[str, Any]],
+     keywords: list[str],
+     candidate_count: int = 30,
++    *,
++    priority_article_ids: frozenset[str] = frozenset(),
+ ) -> list[dict[str, Any]]:
+     """JSON 뉴스에서 키워드 일치 후보를 찾는다."""
+     candidates: list[dict[str, Any]] = []
+@@ -537,7 +547,7 @@ def search_keyword_candidates(
+             keywords=keywords,
+         )
+ 
+-        if score <= 0:
++        if score <= 0 and str(article.get("article_id")) not in priority_article_ids:
+             continue
+ 
+         candidates.append(
+@@ -549,6 +559,7 @@ def search_keyword_candidates(
+ 
+     candidates.sort(
+         key=lambda item: (
++            str(item["article"].get("article_id")) in priority_article_ids,
+             item["keyword_score"],
+             parse_published_at(
+                 item["article"].get(
+@@ -562,10 +573,97 @@ def search_keyword_candidates(
+     return candidates[:candidate_count]
+ 
+ 
++def find_event_evidence(
++    articles: list[dict[str, Any]],
++    question: str,
++    search_days: int,
++) -> frozenset[str]:
++    """금통위 결정과 직후 환율 관측 질문에 직접 답하는 기사 ID를 찾는다."""
++    question_text = re.sub(r"[^가-힣0-9]", "", question)
++    if (
++        not KOREAN_POLICY_ENTITY.search(question)
++        or "금리" not in question_text
++        or not any(word in question_text for word in RATE_DECISION_WORDS)
++        or any(word in question_text for word in FORECAST_WORDS)
++    ):
++        return frozenset()
++
++    exchange_rate = "원달러" in question_text and "환율" in question_text
++    if not exchange_rate and ("기준금리" not in question_text or "환율" in question_text):
++        return frozenset()
++
++    requested_day = None
++    date_match = re.search(r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일", question)
++    if date_match:
++        try:
++            requested_day = date(*map(int, date_match.groups()))
++        except ValueError:
++            return frozenset()
++    else:
++        for word, offset in (("어제", -1), ("오늘", 0), ("내일", 1)):
++            if word in question_text:
++                requested_day = datetime.now(KOREA_TIME).date() + timedelta(days=offset)
++                break
++    if exchange_rate and (
++        any(word in question_text for word in ("직전", "결정전", "발표전"))
++        or (
++            requested_day is None
++            and not any(word in question_text for word in ("직후", "이후", "당시"))
++        )
++    ):
++        return frozenset()
++
++    matched_ids = set()
++    for article in articles:
++        article_id = article.get("article_id")
++        title = str(article.get("title", ""))
++        headline = re.split(r"[…⋯]|[.·]{2,}", title, maxsplit=1)[0]
++        compact_headline = re.sub(r"[^가-힣0-9]", "", headline)
++        if not article_id or any(word in compact_headline for word in FORECAST_WORDS):
++            continue
++        entity = KOREAN_POLICY_ENTITY.search(headline)
++        if not entity:
++            continue
++        if exchange_rate:
++            if (
++                "원달러환율" not in compact_headline
++                or not re.search(
++                    r"금리(?:결정|발표|인상|인하|동결)(?:직후|이후|에|여파)",
++                    compact_headline,
++                )
++                or not any(word in compact_headline for word in EXCHANGE_RATE_MOVEMENTS)
++            ):
++                continue
++        elif not re.search(
++            r"기준금리(?:를|는)?(?:연)?(?:\d+(?:로|에서)?)?(?:인상|인하|동결)",
++            re.sub(r"[^가-힣0-9]", "", headline[entity.end():]),
++        ):
++            continue
++        elif not (
++            re.search(r"\d+(?:\.\d+)?\s*%", headline)
++            or any(
++                f"{word}{ending}" in str(article.get("summary", ""))
++                for word in RATE_OUTCOME_WORDS
++                for ending in ("했다", "하였다", "하기로")
++            )
++        ):
++            continue
++
++        published_at = article.get("published_at")
++        if requested_day and parse_published_at(published_at).astimezone(KOREA_TIME).date() != requested_day:
++            continue
++        if is_excluded_article(title) or calculate_recency_score(published_at, search_days) < 0:
++            continue
++        matched_ids.add(str(article_id))
++    return frozenset(matched_ids)
++
++
+ def search_financial_news(
+     query: str,
+     top_k: int = 5,
+     news_path: str | Path = DEFAULT_NEWS_PATH,
++    *,
++    original_query: str | None = None,
+ ) -> list[dict[str, Any]]:
+     """금융뉴스를 하이브리드 방식으로 검색한다."""
+     clean_query = query.strip()
+@@ -597,6 +695,9 @@ def search_financial_news(
+     search_days = infer_search_days(
+         clean_query
+     )
++    priority_article_ids = find_event_evidence(
++        articles, original_query or clean_query, search_days
++    )
+ 
+     vector_candidates = search_vector_candidates(
+         query=clean_query,
+@@ -607,6 +708,7 @@ def search_financial_news(
+         articles=articles,
+         keywords=keywords,
+         candidate_count=VECTOR_CANDIDATE_COUNT,
++        priority_article_ids=priority_article_ids,
+     )
+ 
+     scored_articles: list[dict[str, Any]] = []
+@@ -848,7 +950,17 @@ def search_financial_news(
+         reverse=True,
+     )
+ 
+-    return scored_articles[:top_k]
++    # 직접 근거 두 건까지 먼저 보여주고, 나머지는 기존 점수순을 유지한다.
++    evidence = [
++        article for article in scored_articles
++        if article["article_id"] in priority_article_ids
++    ][:min(2, top_k)]
++    selected_ids = {article["article_id"] for article in evidence}
++    remaining = [
++        article for article in scored_articles
++        if article["article_id"] not in selected_ids
++    ]
++    return (evidence + remaining)[:top_k]
+ 
+ 
+ def format_news_context(
+@@ -896,4 +1008,4 @@ def format_news_context(
+ 
+         contexts.append(context)
+ 
+-    return "\n\n".join(contexts)
+\ No newline at end of file
++    return "\n\n".join(contexts)
+diff --git a/finflow/src/rag.py b/finflow/src/rag.py
+index 7c5c184d02641fcf79768748bedb6f754bf12649..efd142224e5f3bd7f8c538c3dd65f3f3b3b312b9 100644
+--- a/finflow/src/rag.py
++++ b/finflow/src/rag.py
+@@ -211,6 +211,7 @@ def ask_finflow(
+     news_results = search_financial_news(
+         query=news_query,
+         top_k=news_top_k,
++        original_query=clean_query,
+     )
+ 
+     prompt = build_rag_prompt(

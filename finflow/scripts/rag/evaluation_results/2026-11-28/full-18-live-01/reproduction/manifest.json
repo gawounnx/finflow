@@ -1,0 +1,64 @@
+{
+  "base_commit": "9e8dc0568683368bd26545d3957e10b404765008",
+  "cases_path": "cases.json",
+  "cases_sha256": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+  "data_generation": "1795834875310250",
+  "model_config": "gemini-flash-latest",
+  "response_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "frozen_code_sha256": {
+    "src/stock_repository.py": "fcae0b0f80045e9a25c6d1a52cf03370e9992654f8e00b2a49bda476a6029156",
+    "src/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_snapshot.py": "f2700d202e52ef013a5bb4d9dd5151a9169a42c1dbc610d335d14a75fbfc7921",
+    "src/retriever.py": "525850e8af8ec896c34b8bde1cefb3fd08781dbc315c2e02dc68ac3034d9f4c6",
+    "src/news_retriever_keyword_backup.py": "6eb5977328846767a8867446e8f356a06cefce22675652fd2ce8e58bdbdf06dc",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/rag.py": "8b7a8076194eb61a81c0a09c537ea48a9e105123b7d42affd5263386c2603be7",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/news_retriever.py": "5e6be243c8337bcefa068f6f269dfe9c04581e5dbae516a3218609edbe0dba8d",
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce"
+  },
+  "tracked_frozen_changes": [
+    "finflow/src/retriever.py",
+    "finflow/src/prompt.py"
+  ],
+  "added_frozen_files": [
+    "finflow/src/news_snapshot.py",
+    "finflow/scripts/rag/evaluate.py"
+  ],
+  "archived_files_sha256": {
+    "run_live.py": "dcbb38460af26f69b657ba3ea8329353ea6f7ec1949a7a5ad33fca33274150ac",
+    "generate_report.py": "b5ad7f59eb546cc3bff18747ce70112db0c0e0128f5b50fd9c68ac84bc6efcca",
+    "ai-review-notes.json": "0adb6602fd3895e980e7eac591e099070c73619841c2c76d359bb38abc18ce2e",
+    "frozen-code.patch": "90554e8f2419d56c83c7734dec4bfeb105854361919d2c3f3f25788c37fda3cf"
+  },
+  "original_run_files_sha256": {
+    "live-raw.json": "415a15a2a488b630f9c5b10ee014720799cbe8281d98ba2283068152bd926cf7",
+    "run-metadata.json": "ba7e9e035396a13fa9b5ca38778efa22bfb30b5809f7b2e27d7b805c2b9d62bc",
+    "summary.json": "5d7beddb7f0e102b4f1d6c7669eb4ef84dd23bae4238abbb5c2966db4bbb28cc",
+    "report.md": "5a16eda972f1d12544dd1e0e6727887672a1687577f228862fe769a5d12b1f41",
+    "cases.json": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+    "request-audit.json": "d8f7d2519f917553fd622d72498e24e965894697adc29991195629b70178a740"
+  },
+  "reconstruction_checks": {
+    "all_frozen_python_hashes_matched": true,
+    "report_and_summary_bit_identical": true
+  },
+  "annotation_origin": "ai-review-notes.json contains AI observations used to build the original report",
+  "user_confirmation": "User confirmed the 18-case live evaluation completion and its results. Case-level user review ratings were not provided.",
+  "published_redaction": {
+    "date": "2026-12-06",
+    "change": "공개 저장소에 올리며 run-metadata.json의 로컬 홈 경로 '/Users/<사용자>/'를 '~/'로 바꿨다. 다른 값은 그대로다.",
+    "files": {
+      "run-metadata.json": {
+        "original_sha256": "6bd4f477c5673b6fbaf5e9c8fea8ba100d3612bb671a54234eff27d6cd7d43c4",
+        "published_sha256": "ba7e9e035396a13fa9b5ca38778efa22bfb30b5809f7b2e27d7b805c2b9d62bc"
+      }
+    },
+    "report_reproduced_byte_for_byte_after_redaction": true
+  }
+}

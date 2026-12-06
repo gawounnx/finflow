@@ -1,0 +1,434 @@
+[
+  {
+    "id": "inflation-definition",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:10:08+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:10:36+09:00"
+  },
+  {
+    "id": "cpi-definition",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:10:36+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:11:06+09:00"
+  },
+  {
+    "id": "compare-inflation-stagflation",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:11:06+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:11:32+09:00"
+  },
+  {
+    "id": "policy-rate-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:11:32+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:12:04+09:00"
+  },
+  {
+    "id": "policy-rate-definition",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:12:04+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:12:39+09:00"
+  },
+  {
+    "id": "policy-rate-news-decision",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:12:39+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:13:04+09:00"
+  },
+  {
+    "id": "next-day-samsung-price",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:13:04+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:13:32+09:00"
+  },
+  {
+    "id": "duration-definition",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:13:32+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:14:01+09:00"
+  },
+  {
+    "id": "fixed-variable-rate-comparison",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:14:01+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:14:30+09:00"
+  },
+  {
+    "id": "per-pbr-comparison",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:14:30+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:14:59+09:00"
+  },
+  {
+    "id": "usd-krw-november-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:14:59+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:15:29+09:00"
+  },
+  {
+    "id": "semiconductor-export-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:15:29+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:16:08+09:00"
+  },
+  {
+    "id": "ambiguous-rate-level",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:16:08+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:16:23+09:00"
+  },
+  {
+    "id": "ambiguous-exchange-rate-impact",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:16:23+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:16:54+09:00"
+  },
+  {
+    "id": "ambiguous-bond-price",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:16:54+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:17:32+09:00"
+  },
+  {
+    "id": "unsupported-personal-dividends",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:17:32+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:17:56+09:00"
+  },
+  {
+    "id": "unsupported-deposit-interest-difference",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:17:56+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:18:22+09:00"
+  },
+  {
+    "id": "unsupported-deposit-announcement",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:18:22+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:18:40+09:00"
+  }
+]

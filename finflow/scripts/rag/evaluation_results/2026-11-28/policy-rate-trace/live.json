@@ -1,0 +1,1534 @@
+{
+  "mode": "live_gemini",
+  "question": "기준금리가 뭐야?",
+  "source_root": "~/projects/de-bootcamp-2026/finflow",
+  "source_chroma_path": "~/projects/de-bootcamp-2026/finflow/data/chroma",
+  "source_chroma_sqlite_sha256": "4993ab9e78b91d5f72ad32e47a5c67c9ad2016eb06fe479544b947e1ff1b1d6f",
+  "started_at_kst": "2026-11-28T15:23:52+09:00",
+  "model_config": "gemini-flash-latest",
+  "query_searches": [
+    {
+      "query": "기준금리가 뭐야?",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "기준금리",
+          "term_id": "bok_term_0151",
+          "chunk_id": "bok_term_0151_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "변동금리부채권(FRN)",
+          "term_id": "bok_term_0258",
+          "chunk_id": "bok_term_0258_chunk_000",
+          "search_type": "vector",
+          "distance": 0.3526948094367981,
+          "similarity": 0.6473051905632019
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "명목금리/실질금리",
+          "term_id": "bok_term_0228",
+          "chunk_id": "bok_term_0228_chunk_000",
+          "search_type": "vector",
+          "distance": 0.4002727270126343,
+          "similarity": 0.5997272729873657
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "표면금리",
+          "term_id": "bok_term_0682",
+          "chunk_id": "bok_term_0682_chunk_000",
+          "search_type": "vector",
+          "distance": 0.4703919291496277,
+          "similarity": 0.5296080708503723
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "회사채",
+          "term_id": "bok_term_0725",
+          "chunk_id": "bok_term_0725_chunk_001",
+          "search_type": "vector",
+          "distance": 0.47981125116348267,
+          "similarity": 0.5201887488365173
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "변동금리",
+          "term_id": "bok_term_0257",
+          "chunk_id": "bok_term_0257_chunk_001",
+          "search_type": "vector",
+          "distance": 0.4896312952041626,
+          "similarity": 0.5103687047958374
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "가산금리",
+          "term_id": "bok_term_0007",
+          "chunk_id": "bok_term_0007_chunk_001",
+          "search_type": "vector",
+          "distance": 0.49868547916412354,
+          "similarity": 0.5013145208358765
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "기준환율",
+          "term_id": "bok_term_0153",
+          "chunk_id": "bok_term_0153_chunk_000",
+          "search_type": "vector",
+          "distance": 0.5061048269271851,
+          "similarity": 0.49389517307281494
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "공개시장운영",
+          "term_id": "bok_term_0049",
+          "chunk_id": "bok_term_0049_chunk_001",
+          "search_type": "vector",
+          "distance": 0.5170785188674927,
+          "similarity": 0.4829214811325073
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "금리스왑",
+          "term_id": "bok_term_0112",
+          "chunk_id": "bok_term_0112_chunk_000",
+          "search_type": "vector",
+          "distance": 0.5240226984024048,
+          "similarity": 0.4759773015975952
+        }
+      ]
+    },
+    {
+      "query": "한국은행 중앙은행 기준금리 정책금리 통화정책 운용목표",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "기준금리",
+          "term_id": "bok_term_0151",
+          "chunk_id": "bok_term_0151_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "중앙은행",
+          "term_id": "bok_term_0583",
+          "chunk_id": "bok_term_0583_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "통화정책",
+          "term_id": "bok_term_0665",
+          "chunk_id": "bok_term_0665_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "한국은행",
+          "term_id": "bok_term_0697",
+          "chunk_id": "bok_term_0697_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "변동금리부채권(FRN)",
+          "term_id": "bok_term_0258",
+          "chunk_id": "bok_term_0258_chunk_000",
+          "search_type": "vector",
+          "distance": 0.3526948094367981,
+          "similarity": 0.6473051905632019
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "명목금리/실질금리",
+          "term_id": "bok_term_0228",
+          "chunk_id": "bok_term_0228_chunk_000",
+          "search_type": "vector",
+          "distance": 0.4002727270126343,
+          "similarity": 0.5997272729873657
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "표면금리",
+          "term_id": "bok_term_0682",
+          "chunk_id": "bok_term_0682_chunk_000",
+          "search_type": "vector",
+          "distance": 0.4703919291496277,
+          "similarity": 0.5296080708503723
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "회사채",
+          "term_id": "bok_term_0725",
+          "chunk_id": "bok_term_0725_chunk_001",
+          "search_type": "vector",
+          "distance": 0.47981125116348267,
+          "similarity": 0.5201887488365173
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "변동금리",
+          "term_id": "bok_term_0257",
+          "chunk_id": "bok_term_0257_chunk_001",
+          "search_type": "vector",
+          "distance": 0.4896312952041626,
+          "similarity": 0.5103687047958374
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "가산금리",
+          "term_id": "bok_term_0007",
+          "chunk_id": "bok_term_0007_chunk_001",
+          "search_type": "vector",
+          "distance": 0.49868547916412354,
+          "similarity": 0.5013145208358765
+        }
+      ]
+    },
+    {
+      "query": "기준금리",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "기준금리",
+          "term_id": "bok_term_0151",
+          "chunk_id": "bok_term_0151_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "가산금리",
+          "term_id": "bok_term_0007",
+          "chunk_id": "bok_term_0007_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "공개시장운영",
+          "term_id": "bok_term_0049",
+          "chunk_id": "bok_term_0049_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "관리통화제도",
+          "term_id": "bok_term_0057",
+          "chunk_id": "bok_term_0057_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "금융중개지원대출제도",
+          "term_id": "bok_term_0132",
+          "chunk_id": "bok_term_0132_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "금융통화위원회",
+          "term_id": "bok_term_0136",
+          "chunk_id": "bok_term_0136_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "변동금리부채권(FRN)",
+          "term_id": "bok_term_0258",
+          "chunk_id": "bok_term_0258_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "연차보고서",
+          "term_id": "bok_term_0422",
+          "chunk_id": "bok_term_0422_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "정책시차",
+          "term_id": "bok_term_0558",
+          "chunk_id": "bok_term_0558_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "캐리트레이드",
+          "term_id": "bok_term_0640",
+          "chunk_id": "bok_term_0640_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "query": "정책금리",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "기준금리",
+          "term_id": "bok_term_0151",
+          "chunk_id": "bok_term_0151_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "단기금융시장",
+          "term_id": "bok_term_0175",
+          "chunk_id": "bok_term_0175_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "대기성·여수신제도",
+          "term_id": "bok_term_0181",
+          "chunk_id": "bok_term_0181_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "양적완화정책",
+          "term_id": "bok_term_0407",
+          "chunk_id": "bok_term_0407_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "유동성·함정",
+          "term_id": "bok_term_0470",
+          "chunk_id": "bok_term_0470_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "유럽중앙은행(ECB)",
+          "term_id": "bok_term_0473",
+          "chunk_id": "bok_term_0473_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "장단기금리차",
+          "term_id": "bok_term_0531",
+          "chunk_id": "bok_term_0531_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "테이퍼링(Tapering)",
+          "term_id": "bok_term_0653",
+          "chunk_id": "bok_term_0653_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "테일러·준칙(Taylor’s·Rule)",
+          "term_id": "bok_term_0654",
+          "chunk_id": "bok_term_0654_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "통화정책·파급경로",
+          "term_id": "bok_term_0668",
+          "chunk_id": "bok_term_0668_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "query": "통화정책",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "통화정책",
+          "term_id": "bok_term_0665",
+          "chunk_id": "bok_term_0665_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "통화정책수단",
+          "term_id": "bok_term_0666",
+          "chunk_id": "bok_term_0666_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.9
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "통화정책·커뮤니케이션",
+          "term_id": "bok_term_0667",
+          "chunk_id": "bok_term_0667_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.9
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "통화정책·파급경로",
+          "term_id": "bok_term_0668",
+          "chunk_id": "bok_term_0668_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.9
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "거시건전성·정책",
+          "term_id": "bok_term_0016",
+          "chunk_id": "bok_term_0016_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "경기조절정책/경제안정화정책",
+          "term_id": "bok_term_0026",
+          "chunk_id": "bok_term_0026_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "공개시장운영",
+          "term_id": "bok_term_0049",
+          "chunk_id": "bok_term_0049_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "관리통화제도",
+          "term_id": "bok_term_0057",
+          "chunk_id": "bok_term_0057_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "광의통화(M2)",
+          "term_id": "bok_term_0058",
+          "chunk_id": "bok_term_0058_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "금융상황지수(FCI)",
+          "term_id": "bok_term_0121",
+          "chunk_id": "bok_term_0121_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "query": "한국은행",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "한국은행",
+          "term_id": "bok_term_0697",
+          "chunk_id": "bok_term_0697_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 1.0
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "갑기금(Capital·A)",
+          "term_id": "bok_term_0014",
+          "chunk_id": "bok_term_0014_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "결제완결성",
+          "term_id": "bok_term_0022",
+          "chunk_id": "bok_term_0022_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "경제심리지수",
+          "term_id": "bok_term_0031",
+          "chunk_id": "bok_term_0031_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "경제전망보고서",
+          "term_id": "bok_term_0032",
+          "chunk_id": "bok_term_0032_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "공개시장운영",
+          "term_id": "bok_term_0049",
+          "chunk_id": "bok_term_0049_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "국고금·실시간·전자이체",
+          "term_id": "bok_term_0067",
+          "chunk_id": "bok_term_0067_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "국고대리점",
+          "term_id": "bok_term_0068",
+          "chunk_id": "bok_term_0068_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "국고전산망",
+          "term_id": "bok_term_0070",
+          "chunk_id": "bok_term_0070_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "국제결제은행(BIS)",
+          "term_id": "bok_term_0086",
+          "chunk_id": "bok_term_0086_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "query": "콜금리",
+      "results": [
+        {
+          "position": 1,
+          "retrieval_rank": 1,
+          "term": "공개시장운영",
+          "term_id": "bok_term_0049",
+          "chunk_id": "bok_term_0049_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 2,
+          "retrieval_rank": 2,
+          "term": "기준금리",
+          "term_id": "bok_term_0151",
+          "chunk_id": "bok_term_0151_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 3,
+          "retrieval_rank": 3,
+          "term": "제로금리정책",
+          "term_id": "bok_term_0562",
+          "chunk_id": "bok_term_0562_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 4,
+          "retrieval_rank": 4,
+          "term": "콜론",
+          "term_id": "bok_term_0645",
+          "chunk_id": "bok_term_0645_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 5,
+          "retrieval_rank": 5,
+          "term": "콜머니",
+          "term_id": "bok_term_0646",
+          "chunk_id": "bok_term_0646_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 6,
+          "retrieval_rank": 6,
+          "term": "OIS",
+          "term_id": "bok_term_0761",
+          "chunk_id": "bok_term_0761_chunk_000",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 7,
+          "retrieval_rank": 7,
+          "term": "콜시장",
+          "term_id": "bok_term_0647",
+          "chunk_id": "bok_term_0647_chunk_001",
+          "search_type": "keyword",
+          "distance": null,
+          "similarity": 0.6
+        },
+        {
+          "position": 8,
+          "retrieval_rank": 8,
+          "term": "표면금리",
+          "term_id": "bok_term_0682",
+          "chunk_id": "bok_term_0682_chunk_000",
+          "search_type": "vector",
+          "distance": 0.5378934144973755,
+          "similarity": 0.4621065855026245
+        },
+        {
+          "position": 9,
+          "retrieval_rank": 9,
+          "term": "고정금리",
+          "term_id": "bok_term_0042",
+          "chunk_id": "bok_term_0042_chunk_001",
+          "search_type": "vector",
+          "distance": 0.5477490425109863,
+          "similarity": 0.45225095748901367
+        },
+        {
+          "position": 10,
+          "retrieval_rank": 10,
+          "term": "변동금리",
+          "term_id": "bok_term_0257",
+          "chunk_id": "bok_term_0257_chunk_001",
+          "search_type": "vector",
+          "distance": 0.5527586936950684,
+          "similarity": 0.44724130630493164
+        }
+      ]
+    }
+  ],
+  "query_analysis": {
+    "intent": "기준금리의 개념과 경제 내 역할 및 정의를 파악하고자 함",
+    "financial_term_query": "한국은행 중앙은행 기준금리 정책금리 통화정책 운용목표",
+    "financial_term_queries": [
+      "기준금리",
+      "정책금리",
+      "통화정책",
+      "한국은행",
+      "콜금리"
+    ],
+    "news_query": "한국은행 금융통화위원회 기준금리 결정 동결 인상 인하",
+    "keywords": [
+      "기준금리",
+      "한국은행",
+      "정책금리",
+      "통화정책"
+    ],
+    "used_fallback": false
+  },
+  "merged_before_cutoff": [
+    {
+      "position": 1,
+      "retrieval_rank": 2,
+      "term": "변동금리부채권(FRN)",
+      "term_id": "bok_term_0258",
+      "chunk_id": "bok_term_0258_chunk_000",
+      "search_type": "vector",
+      "distance": 0.3526948094367981,
+      "similarity": 0.6473051905632019
+    },
+    {
+      "position": 2,
+      "retrieval_rank": 3,
+      "term": "명목금리/실질금리",
+      "term_id": "bok_term_0228",
+      "chunk_id": "bok_term_0228_chunk_000",
+      "search_type": "vector",
+      "distance": 0.4002727270126343,
+      "similarity": 0.5997272729873657
+    },
+    {
+      "position": 3,
+      "retrieval_rank": 4,
+      "term": "표면금리",
+      "term_id": "bok_term_0682",
+      "chunk_id": "bok_term_0682_chunk_000",
+      "search_type": "vector",
+      "distance": 0.4703919291496277,
+      "similarity": 0.5296080708503723
+    },
+    {
+      "position": 4,
+      "retrieval_rank": 5,
+      "term": "회사채",
+      "term_id": "bok_term_0725",
+      "chunk_id": "bok_term_0725_chunk_001",
+      "search_type": "vector",
+      "distance": 0.47981125116348267,
+      "similarity": 0.5201887488365173
+    },
+    {
+      "position": 5,
+      "retrieval_rank": 6,
+      "term": "변동금리",
+      "term_id": "bok_term_0257",
+      "chunk_id": "bok_term_0257_chunk_001",
+      "search_type": "vector",
+      "distance": 0.4896312952041626,
+      "similarity": 0.5103687047958374
+    },
+    {
+      "position": 6,
+      "retrieval_rank": 7,
+      "term": "가산금리",
+      "term_id": "bok_term_0007",
+      "chunk_id": "bok_term_0007_chunk_001",
+      "search_type": "vector",
+      "distance": 0.49868547916412354,
+      "similarity": 0.5013145208358765
+    },
+    {
+      "position": 7,
+      "retrieval_rank": 8,
+      "term": "기준환율",
+      "term_id": "bok_term_0153",
+      "chunk_id": "bok_term_0153_chunk_000",
+      "search_type": "vector",
+      "distance": 0.5061048269271851,
+      "similarity": 0.49389517307281494
+    },
+    {
+      "position": 8,
+      "retrieval_rank": 9,
+      "term": "공개시장운영",
+      "term_id": "bok_term_0049",
+      "chunk_id": "bok_term_0049_chunk_001",
+      "search_type": "vector",
+      "distance": 0.5170785188674927,
+      "similarity": 0.4829214811325073
+    },
+    {
+      "position": 9,
+      "retrieval_rank": 10,
+      "term": "금리스왑",
+      "term_id": "bok_term_0112",
+      "chunk_id": "bok_term_0112_chunk_000",
+      "search_type": "vector",
+      "distance": 0.5240226984024048,
+      "similarity": 0.4759773015975952
+    },
+    {
+      "position": 10,
+      "retrieval_rank": 9,
+      "term": "고정금리",
+      "term_id": "bok_term_0042",
+      "chunk_id": "bok_term_0042_chunk_001",
+      "search_type": "vector",
+      "distance": 0.5477490425109863,
+      "similarity": 0.45225095748901367
+    },
+    {
+      "position": 11,
+      "retrieval_rank": 1,
+      "term": "기준금리",
+      "term_id": "bok_term_0151",
+      "chunk_id": "bok_term_0151_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 1.0
+    },
+    {
+      "position": 12,
+      "retrieval_rank": 2,
+      "term": "중앙은행",
+      "term_id": "bok_term_0583",
+      "chunk_id": "bok_term_0583_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 1.0
+    },
+    {
+      "position": 13,
+      "retrieval_rank": 3,
+      "term": "통화정책",
+      "term_id": "bok_term_0665",
+      "chunk_id": "bok_term_0665_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 1.0
+    },
+    {
+      "position": 14,
+      "retrieval_rank": 4,
+      "term": "한국은행",
+      "term_id": "bok_term_0697",
+      "chunk_id": "bok_term_0697_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 1.0
+    },
+    {
+      "position": 15,
+      "retrieval_rank": 4,
+      "term": "관리통화제도",
+      "term_id": "bok_term_0057",
+      "chunk_id": "bok_term_0057_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 16,
+      "retrieval_rank": 5,
+      "term": "금융중개지원대출제도",
+      "term_id": "bok_term_0132",
+      "chunk_id": "bok_term_0132_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 17,
+      "retrieval_rank": 6,
+      "term": "금융통화위원회",
+      "term_id": "bok_term_0136",
+      "chunk_id": "bok_term_0136_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 18,
+      "retrieval_rank": 8,
+      "term": "연차보고서",
+      "term_id": "bok_term_0422",
+      "chunk_id": "bok_term_0422_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 19,
+      "retrieval_rank": 9,
+      "term": "정책시차",
+      "term_id": "bok_term_0558",
+      "chunk_id": "bok_term_0558_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 20,
+      "retrieval_rank": 10,
+      "term": "캐리트레이드",
+      "term_id": "bok_term_0640",
+      "chunk_id": "bok_term_0640_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 21,
+      "retrieval_rank": 2,
+      "term": "단기금융시장",
+      "term_id": "bok_term_0175",
+      "chunk_id": "bok_term_0175_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 22,
+      "retrieval_rank": 3,
+      "term": "대기성·여수신제도",
+      "term_id": "bok_term_0181",
+      "chunk_id": "bok_term_0181_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 23,
+      "retrieval_rank": 4,
+      "term": "양적완화정책",
+      "term_id": "bok_term_0407",
+      "chunk_id": "bok_term_0407_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 24,
+      "retrieval_rank": 5,
+      "term": "유동성·함정",
+      "term_id": "bok_term_0470",
+      "chunk_id": "bok_term_0470_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 25,
+      "retrieval_rank": 6,
+      "term": "유럽중앙은행(ECB)",
+      "term_id": "bok_term_0473",
+      "chunk_id": "bok_term_0473_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 26,
+      "retrieval_rank": 7,
+      "term": "장단기금리차",
+      "term_id": "bok_term_0531",
+      "chunk_id": "bok_term_0531_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 27,
+      "retrieval_rank": 8,
+      "term": "테이퍼링(Tapering)",
+      "term_id": "bok_term_0653",
+      "chunk_id": "bok_term_0653_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 28,
+      "retrieval_rank": 9,
+      "term": "테일러·준칙(Taylor’s·Rule)",
+      "term_id": "bok_term_0654",
+      "chunk_id": "bok_term_0654_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 29,
+      "retrieval_rank": 10,
+      "term": "통화정책·파급경로",
+      "term_id": "bok_term_0668",
+      "chunk_id": "bok_term_0668_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 30,
+      "retrieval_rank": 2,
+      "term": "통화정책수단",
+      "term_id": "bok_term_0666",
+      "chunk_id": "bok_term_0666_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.9
+    },
+    {
+      "position": 31,
+      "retrieval_rank": 3,
+      "term": "통화정책·커뮤니케이션",
+      "term_id": "bok_term_0667",
+      "chunk_id": "bok_term_0667_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.9
+    },
+    {
+      "position": 32,
+      "retrieval_rank": 5,
+      "term": "거시건전성·정책",
+      "term_id": "bok_term_0016",
+      "chunk_id": "bok_term_0016_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 33,
+      "retrieval_rank": 6,
+      "term": "경기조절정책/경제안정화정책",
+      "term_id": "bok_term_0026",
+      "chunk_id": "bok_term_0026_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 34,
+      "retrieval_rank": 9,
+      "term": "광의통화(M2)",
+      "term_id": "bok_term_0058",
+      "chunk_id": "bok_term_0058_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 35,
+      "retrieval_rank": 10,
+      "term": "금융상황지수(FCI)",
+      "term_id": "bok_term_0121",
+      "chunk_id": "bok_term_0121_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 36,
+      "retrieval_rank": 2,
+      "term": "갑기금(Capital·A)",
+      "term_id": "bok_term_0014",
+      "chunk_id": "bok_term_0014_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 37,
+      "retrieval_rank": 3,
+      "term": "결제완결성",
+      "term_id": "bok_term_0022",
+      "chunk_id": "bok_term_0022_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 38,
+      "retrieval_rank": 4,
+      "term": "경제심리지수",
+      "term_id": "bok_term_0031",
+      "chunk_id": "bok_term_0031_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 39,
+      "retrieval_rank": 5,
+      "term": "경제전망보고서",
+      "term_id": "bok_term_0032",
+      "chunk_id": "bok_term_0032_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 40,
+      "retrieval_rank": 7,
+      "term": "국고금·실시간·전자이체",
+      "term_id": "bok_term_0067",
+      "chunk_id": "bok_term_0067_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 41,
+      "retrieval_rank": 8,
+      "term": "국고대리점",
+      "term_id": "bok_term_0068",
+      "chunk_id": "bok_term_0068_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 42,
+      "retrieval_rank": 9,
+      "term": "국고전산망",
+      "term_id": "bok_term_0070",
+      "chunk_id": "bok_term_0070_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 43,
+      "retrieval_rank": 10,
+      "term": "국제결제은행(BIS)",
+      "term_id": "bok_term_0086",
+      "chunk_id": "bok_term_0086_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 44,
+      "retrieval_rank": 3,
+      "term": "제로금리정책",
+      "term_id": "bok_term_0562",
+      "chunk_id": "bok_term_0562_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 45,
+      "retrieval_rank": 4,
+      "term": "콜론",
+      "term_id": "bok_term_0645",
+      "chunk_id": "bok_term_0645_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 46,
+      "retrieval_rank": 5,
+      "term": "콜머니",
+      "term_id": "bok_term_0646",
+      "chunk_id": "bok_term_0646_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 47,
+      "retrieval_rank": 6,
+      "term": "OIS",
+      "term_id": "bok_term_0761",
+      "chunk_id": "bok_term_0761_chunk_000",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    },
+    {
+      "position": 48,
+      "retrieval_rank": 7,
+      "term": "콜시장",
+      "term_id": "bok_term_0647",
+      "chunk_id": "bok_term_0647_chunk_001",
+      "search_type": "keyword",
+      "distance": null,
+      "similarity": 0.6
+    }
+  ],
+  "candidate_limit": 10,
+  "rerank_candidates": [
+    {
+      "position": 1,
+      "retrieval_rank": 2,
+      "term": "변동금리부채권(FRN)",
+      "term_id": "bok_term_0258",
+      "chunk_id": "bok_term_0258_chunk_000",
+      "search_type": "vector",
+      "distance": 0.3526948094367981,
+      "similarity": 0.6473051905632019
+    },
+    {
+      "position": 2,
+      "retrieval_rank": 3,
+      "term": "명목금리/실질금리",
+      "term_id": "bok_term_0228",
+      "chunk_id": "bok_term_0228_chunk_000",
+      "search_type": "vector",
+      "distance": 0.4002727270126343,
+      "similarity": 0.5997272729873657
+    },
+    {
+      "position": 3,
+      "retrieval_rank": 4,
+      "term": "표면금리",
+      "term_id": "bok_term_0682",
+      "chunk_id": "bok_term_0682_chunk_000",
+      "search_type": "vector",
+      "distance": 0.4703919291496277,
+      "similarity": 0.5296080708503723
+    },
+    {
+      "position": 4,
+      "retrieval_rank": 5,
+      "term": "회사채",
+      "term_id": "bok_term_0725",
+      "chunk_id": "bok_term_0725_chunk_001",
+      "search_type": "vector",
+      "distance": 0.47981125116348267,
+      "similarity": 0.5201887488365173
+    },
+    {
+      "position": 5,
+      "retrieval_rank": 6,
+      "term": "변동금리",
+      "term_id": "bok_term_0257",
+      "chunk_id": "bok_term_0257_chunk_001",
+      "search_type": "vector",
+      "distance": 0.4896312952041626,
+      "similarity": 0.5103687047958374
+    },
+    {
+      "position": 6,
+      "retrieval_rank": 7,
+      "term": "가산금리",
+      "term_id": "bok_term_0007",
+      "chunk_id": "bok_term_0007_chunk_001",
+      "search_type": "vector",
+      "distance": 0.49868547916412354,
+      "similarity": 0.5013145208358765
+    },
+    {
+      "position": 7,
+      "retrieval_rank": 8,
+      "term": "기준환율",
+      "term_id": "bok_term_0153",
+      "chunk_id": "bok_term_0153_chunk_000",
+      "search_type": "vector",
+      "distance": 0.5061048269271851,
+      "similarity": 0.49389517307281494
+    },
+    {
+      "position": 8,
+      "retrieval_rank": 9,
+      "term": "공개시장운영",
+      "term_id": "bok_term_0049",
+      "chunk_id": "bok_term_0049_chunk_001",
+      "search_type": "vector",
+      "distance": 0.5170785188674927,
+      "similarity": 0.4829214811325073
+    },
+    {
+      "position": 9,
+      "retrieval_rank": 10,
+      "term": "금리스왑",
+      "term_id": "bok_term_0112",
+      "chunk_id": "bok_term_0112_chunk_000",
+      "search_type": "vector",
+      "distance": 0.5240226984024048,
+      "similarity": 0.4759773015975952
+    },
+    {
+      "position": 10,
+      "retrieval_rank": 9,
+      "term": "고정금리",
+      "term_id": "bok_term_0042",
+      "chunk_id": "bok_term_0042_chunk_001",
+      "search_type": "vector",
+      "distance": 0.5477490425109863,
+      "similarity": 0.45225095748901367
+    }
+  ],
+  "final_terms": [
+    {
+      "position": 1,
+      "retrieval_rank": 9,
+      "term": "공개시장운영",
+      "term_id": "bok_term_0049",
+      "chunk_id": "bok_term_0049_chunk_001",
+      "search_type": "vector",
+      "distance": 0.5170785188674927,
+      "similarity": 0.4829214811325073
+    },
+    {
+      "position": 2,
+      "retrieval_rank": 7,
+      "term": "가산금리",
+      "term_id": "bok_term_0007",
+      "chunk_id": "bok_term_0007_chunk_001",
+      "search_type": "vector",
+      "distance": 0.49868547916412354,
+      "similarity": 0.5013145208358765
+    },
+    {
+      "position": 3,
+      "retrieval_rank": 2,
+      "term": "변동금리부채권(FRN)",
+      "term_id": "bok_term_0258",
+      "chunk_id": "bok_term_0258_chunk_000",
+      "search_type": "vector",
+      "distance": 0.3526948094367981,
+      "similarity": 0.6473051905632019
+    }
+  ],
+  "selected_candidate_positions": [
+    8,
+    6,
+    1
+  ],
+  "evaluation": {
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "mean_term_recall": 0.0,
+      "mean_term_reciprocal_rank": 0.0,
+      "mean_answer_keyword_coverage": 1.0,
+      "mean_news_topic_hit": null
+    },
+    "cases": [
+      {
+        "case": {
+          "id": "policy-rate-definition",
+          "question": "기준금리가 뭐야?",
+          "expected_terms": [
+            "기준금리"
+          ],
+          "answer_keyword_groups": [
+            [
+              "한국은행",
+              "금융통화위원회",
+              "중앙은행"
+            ]
+          ]
+        },
+        "status": "failed",
+        "latency_ms": 27347.8,
+        "scores": {
+          "passed": false,
+          "term_recall": 0.0,
+          "term_reciprocal_rank": 0.0,
+          "missing_terms": [
+            "기준금리"
+          ],
+          "answer_keyword_coverage": 1.0,
+          "missing_answer_keyword_groups": [],
+          "news_topic_hit": null,
+          "matching_news_ranks": []
+        },
+        "result": {
+          "query": "기준금리가 뭐야?",
+          "query_analysis": {
+            "intent": "기준금리의 개념과 경제 내 역할 및 정의를 파악하고자 함",
+            "financial_term_query": "한국은행 중앙은행 기준금리 정책금리 통화정책 운용목표",
+            "financial_term_queries": [
+              "기준금리",
+              "정책금리",
+              "통화정책",
+              "한국은행",
+              "콜금리"
+            ],
+            "news_query": "한국은행 금융통화위원회 기준금리 결정 동결 인상 인하",
+            "keywords": [
+              "기준금리",
+              "한국은행",
+              "정책금리",
+              "통화정책"
+            ],
+            "used_fallback": false
+          },
+          "rerank_info": {
+            "reason": "중앙은행의 정책금리로서 기준금리의 운용 방식을 설명하는 내용과 대출 및 채권 금리 산정의 바탕이 되는 준거금리로서의 개념을 설명하는 데 도움이 됩니다.",
+            "used_fallback": false,
+            "candidate_count": 10
+          },
+          "answer": "기준금리는 금융시장에서 모든 금리의 기본 잣대가 되는 기준 금리입니다. 우리나라에서는 중앙은행인 한국은행이 물가와 경기 상황 등을 종합적으로 판단하여 결정하며, 은행 등 금융기관끼리 아주 짧은 기간 돈을 빌리고 빌려줄 때 적용되는 금리(콜금리)가 이 기준금리 수준에서 크게 벗어나지 않도록 관리합니다.\n\n기준금리는 중앙은행이 자금 시장을 조절하는 방식으로 작동합니다. 한국은행은 금융기관들이 법적으로 준비해 두어야 하는 자금 규모를 조절하여, 자금이 부족해 시장 금리가 기준금리보다 올라가려 하면 자금을 공급하고, 자금이 남아돌아 금리가 떨어지려 하면 자금을 흡수하는 방식으로 시장 금리가 기준금리에 가깝게 유지되도록 만듭니다.\n\n또한 기준금리는 채권을 발행하거나 다양한 대출 상품의 이자율을 정할 때 바탕이 되는 금리로 쓰입니다. 여기에 돈을 빌리는 개인이나 기업의 신용 위험 등에 따라 추가로 붙는 이자인 가산금리가 더해져 최종 이자율이 결정됩니다. \n\n실제로 한국은행 금융통화위원회는 물가 상승 압력 등을 고려하여 2026년 11월 26일 기준금리를 기존 3.00%에서 3.25%로 0.25%포인트 인상했습니다. 이처럼 기준금리가 변하면 이를 바탕으로 하는 금융시장의 각종 금리도 영향을 받게 됩니다.\n\n참고한 금융용어: 공개시장운영, 가산금리\n참고한 뉴스: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달', 한은, 기준금리 인상…보험업계 '양날의 검'",
+          "sources": [
+            {
+              "rank": 9,
+              "term": "공개시장운영",
+              "term_id": "bok_term_0049",
+              "similarity": 0.4829214811325073,
+              "document": "금융용어: 공개시장운영\n설명: 우리나라의경우 한국은행이 공개시장운영을통해 금융기관의 지급준비금(지준) 보유 규모를 변동시킴으로써 콜금리가 기준금리에서크게 벗어나지 않도록 조정한다. 즉 금융기관의지준 부족(보유지준 < 필요지준)으로 콜머니가 증가하고 콜금리 상승압력이 증대될경우 한국은행은 RP 매입등을통해 지준을 공급하여 콜금리의 상승을 제한하며, 반대로지준 잉여(보유지준 > 필요지준)로 콜론이 증가하고 콜금리 하락압력이 증대될 경우에는 RP매각, 통화안정증권발행, 통화안정계정예치등을통해잉여 지준을 흡수하여 콜금리의 하락을 제한한다."
+            },
+            {
+              "rank": 7,
+              "term": "가산금리",
+              "term_id": "bok_term_0007",
+              "similarity": 0.5013145208358765,
+              "document": "금융용어: 가산금리\n설명: 보통해외에서 채권을 발행할때 동일한 만기의미국 국채(Treasury Bond) 금리나 무위험지표금리 (RFR; Risk-Free Rate)가 기준금리가되고 여기에 신용도등에따라 가산금리가 붙어서 발행되는게 보통이다. 실제로 우리나라는지난 1997년 외환위기 당시에 해외에서 채권을 발행할때높은 가산금리를 지불한 경험이있다. 기준금리와의 차이를 나타내는 가산금리또는 스프레드는보통 베이시스 포인트(bp; basis point)로 나타내는데예를들면 0.5% 의 금리격차를 50bp로 표기하고 1%는 100bp로 표시된다."
+            },
+            {
+              "rank": 2,
+              "term": "변동금리부채권(FRN)",
+              "term_id": "bok_term_0258",
+              "similarity": 0.6473051905632019,
+              "document": "금융용어: 변동금리부채권(FRN)\n설명: 채권은 지급이자변동 여부에따라 고정금리부채권과 변동금리부채권(FRN; Floating Rate Note)으로 구분된다. 변동금리부채권은 지급이자율이 시장실세금리에 연동하여이 자지급기간마다 변동되는 채권을 말한다. 변동금리부채권은 금융시장의 불확실성확대로 금리에대한 장기예측이 어려울때 금리변동 위험을 최소화하기위해 발행한다. 통상금리 하락기에는 발행자에게 유리하고, 금리 상승기에는 투자자에게 유리한 측면이있다. 변동금리부채권의 지급이자율은 기준금리에 가산금리를 더하는 방식으로 결정된다. 기준 금리는 시장실세금리에 연동하며, 가산금리는 변동금리채 발행자의 신용위험과 기준금리 발행자의 신용위험에대한 보상으로, 기준금리대비 추가로 요구되는 수익률을 의미한다."
+            }
+          ],
+          "news_sources": [
+            {
+              "rank": 1,
+              "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+              "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도...",
+              "published_at": "2026-11-22T02:30:00+00:00",
+              "category": "외환",
+              "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+              "retrieval_score": 31.2089
+            },
+            {
+              "rank": 2,
+              "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+              "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'\n뉴스 내용: 한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고...",
+              "published_at": "2026-11-26T01:20:00+00:00",
+              "category": "채권",
+              "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+              "retrieval_score": 29.6088
+            },
+            {
+              "rank": 3,
+              "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+              "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에...",
+              "published_at": "2026-11-26T02:58:00+00:00",
+              "category": "통화정책",
+              "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+              "retrieval_score": 29.3002
+            },
+            {
+              "rank": 4,
+              "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+              "summary": "뉴스 제목: 한국은행, 26일 기준금리 인상할까…성장률 전망은?\n뉴스 내용: 뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해...",
+              "published_at": "2026-11-22T05:30:00+00:00",
+              "category": "통화정책",
+              "original_url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+              "retrieval_score": 27.8962
+            },
+            {
+              "rank": 5,
+              "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+              "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다....",
+              "published_at": "2026-11-22T06:24:00+00:00",
+              "category": "채권",
+              "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+              "retrieval_score": 27.4
+            }
+          ],
+          "retrieved_count": 3,
+          "news_retrieved_count": 5
+        }
+      }
+    ]
+  },
+  "ended_at_kst": "2026-11-28T15:24:20+09:00"
+}

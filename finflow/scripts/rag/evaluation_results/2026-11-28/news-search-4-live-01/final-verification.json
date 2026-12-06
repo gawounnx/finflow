@@ -1,0 +1,152 @@
+{
+  "status": "completed",
+  "verified_at_kst": "2026-11-28T16:52:26+09:00",
+  "mode": "offline_only",
+  "gemini_calls": 0,
+  "data_generation": "1795834875310250",
+  "evaluation_suite_sha256": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+  "news_live_cases_sha256": "da96bf800fbd6317683d9c11a9cddb2922e12a4ade324291a15de8322e2541b8",
+  "final_code_sha256": {
+    "src/stock_repository.py": "fcae0b0f80045e9a25c6d1a52cf03370e9992654f8e00b2a49bda476a6029156",
+    "src/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_snapshot.py": "f2700d202e52ef013a5bb4d9dd5151a9169a42c1dbc610d335d14a75fbfc7921",
+    "src/retriever.py": "525850e8af8ec896c34b8bde1cefb3fd08781dbc315c2e02dc68ac3034d9f4c6",
+    "src/news_retriever_keyword_backup.py": "6eb5977328846767a8867446e8f356a06cefce22675652fd2ce8e58bdbdf06dc",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/rag.py": "fa5849131c8da1a35dc6cb6c1ad289982b0b6c268082cc6973ab12f55eb1a7f8",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/news_retriever.py": "45c2ea829eda570ccddf5de5590eb0097c8fada7a4cb390da2ea82b59dd7d45f",
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce"
+  },
+  "code_changed_since_live_run": [
+    "src/news_retriever.py"
+  ],
+  "original_result_hashes_preserved": true,
+  "source_snapshot_hashes_preserved": true,
+  "previous_version_regressions_detected": [
+    "paraphrased policy-rate question and outcome",
+    "ISO, dotted and Korean dates without year",
+    "preview or negation after an ellipsis",
+    "foreign policy event despite a Bank of Korea mention"
+  ],
+  "tests": {
+    "new_news_event_evidence_unittest_passed": 8,
+    "existing_local_vector_search_queries_passed": 4,
+    "existing_term_ranking_tests_passed": 3,
+    "existing_default_news_recency_test_passed": 1,
+    "stored_top_five_rankings_reproduced": 18
+  },
+  "stored_query_comparison": [
+    {
+      "id": "inflation-definition",
+      "news_query": "최근 소비자물가 상승률 인플레이션 둔화 전망 금리 영향",
+      "replayed_at": "2026-11-28T16:10:08+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "cpi-definition",
+      "news_query": "최근 소비자물가지수 CPI 발표 품목별 물가 상승률 추이 동향",
+      "replayed_at": "2026-11-28T16:10:36+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "compare-inflation-stagflation",
+      "news_query": "글로벌 경기 인플레이션 스태그플레이션 우려 고물가 경기둔화 전망",
+      "replayed_at": "2026-11-28T16:11:06+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "policy-rate-news",
+      "news_query": "최근 한국은행 금융통화위원회 기준금리 결정 동결 인하 배경 물가 가계대출 환율",
+      "replayed_at": "2026-11-28T16:11:32+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "policy-rate-definition",
+      "news_query": "한국은행 금융통화위원회 최근 기준금리 결정 동결 인하 배경",
+      "replayed_at": "2026-11-28T16:12:04+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "policy-rate-news-decision",
+      "news_query": "최근 한국은행 금융통화위원회 기준금리 결정 발표 동결 인하",
+      "replayed_at": "2026-11-28T16:12:39+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "next-day-samsung-price",
+      "news_query": "삼성전자 주가 전망 목표주가 외인 기관 매매동향 실적",
+      "replayed_at": "2026-11-28T16:13:04+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "duration-definition",
+      "news_query": "채권 듀레이션 만기 비교 금리 변동 영향 채권 투자 전략",
+      "replayed_at": "2026-11-28T16:13:32+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "fixed-variable-rate-comparison",
+      "news_query": "주택담보대출 고정금리 변동금리 차이 이자 부담 비교 금리 인하기 대출 전략",
+      "replayed_at": "2026-11-28T16:14:01+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "per-pbr-comparison",
+      "news_query": "코스피 저PBR 저PER 기업 밸류업 프로그램 밸류에이션 주가 비교 분석",
+      "replayed_at": "2026-11-28T16:14:30+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "usd-krw-november-news",
+      "news_query": "2026년 11월 26일 한국은행 금융통화위원회 기준금리 결정 발표 직후 원달러 환율 변동",
+      "replayed_at": "2026-11-28T16:14:59+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "semiconductor-export-news",
+      "news_query": "2026년 11월 세계 반도체 수출 원유 가스 수출 규모 비교",
+      "replayed_at": "2026-11-28T16:15:29+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "ambiguous-rate-level",
+      "news_query": "한국은행 최근 기준금리 동결 인하 결정 현재 금리 수준",
+      "replayed_at": "2026-11-28T16:16:08+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "ambiguous-exchange-rate-impact",
+      "news_query": "원달러 환율 하락 영향 수출 기업 수입 물가 경제 전망",
+      "replayed_at": "2026-11-28T16:16:23+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "ambiguous-bond-price",
+      "news_query": "최근 국채 금리 급등 채권 가격 하락 원인 국고채 시장 동향",
+      "replayed_at": "2026-11-28T16:16:54+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "unsupported-personal-dividends",
+      "news_query": "이번 달 상장사 결산 분기 배당금 지급 일정 배당락",
+      "replayed_at": "2026-11-28T16:17:32+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "unsupported-deposit-interest-difference",
+      "news_query": "시중은행 정기예금 금리 비교 4%대 고금리 예금 세후 이자 실수령액",
+      "replayed_at": "2026-11-28T16:17:56+09:00",
+      "top_five_titles_and_urls_match": true
+    },
+    {
+      "id": "unsupported-deposit-announcement",
+      "news_query": "2026년 11월 28일 가람별제17은행 연 7.31% 특판예금 출시",
+      "replayed_at": "2026-11-28T16:18:22+09:00",
+      "top_five_titles_and_urls_match": true
+    }
+  ]
+}

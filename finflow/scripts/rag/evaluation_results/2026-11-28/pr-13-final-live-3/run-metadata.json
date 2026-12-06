@@ -1,0 +1,113 @@
+{
+  "started_at_kst": "2026-11-28T17:46:11+09:00",
+  "commit": "64620bc1454c8c3586975efada0775aab2a02783",
+  "branch": "feat/rag-evaluation-news-evidence",
+  "data_generation": "1795834875310250",
+  "snapshot_files_sha256": {
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/data_level0.bin": "030e92a559b0e8d2d205eab9db9d74ee364a8df9ba61163d7508d5a2f47e6d40",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/header.bin": "e5db41306be1e051850639d8c081ae5f8ea1a1e68f600e85dc248531ebe2a8b2",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/index_metadata.pickle": "34650bcd1c16fc931c2df77c3d1142c617ae9eef26a0a5f5077df9c6338cfa3a",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/length.bin": "bc3805534059df26e31bbf3c0a0a79436e40cbc0c52a51d03be04838cd72de90",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/link_lists.bin": "7e1164cafcb595d411c862b3d5753e18568b2f349c8c63ef49e0f8ae2b2207e1",
+    "chroma.sqlite3": "2bb40930af615467b65a8c6b9b8e33eb9335b9490a6de933ed11755cdf6f88ec",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/data_level0.bin": "11c61df24cfb21eeede3f23bf23aa8dbfda411707c90ff2883085fef525b153d",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/header.bin": "c782c81354cdd52ca0854ed34df8df6e51330fa677ca120142437b63fac75529",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/index_metadata.pickle": "8b606abd4d811cd30fd999f23210334f5412bf7c3dfd54ed74b703b8498b5ff0",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/length.bin": "d1703a1ea49fd46e9fcf4c5a68af3da51b9d06f7d991d00fb0c46e4876716ae3",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/link_lists.bin": "6412b29cb221ed828f862f97a765bc111ff23dd50f33163190298058f9a49b92"
+  },
+  "question_set_sha256": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+  "subset_sha256": "6fe5a59369e6eccf2c47d1e60167446bfa4b8d5dd421cd80a9af163144d54438",
+  "case_ids": [
+    "policy-rate-definition",
+    "policy-rate-news-decision",
+    "usd-krw-november-news"
+  ],
+  "model_alias": "gemini-flash-latest",
+  "api_version": "v1beta",
+  "gemini_sdk": "3.6.1",
+  "max_configured_attempts_per_request": 1,
+  "news_retention_days": 7,
+  "attempts": [
+    {
+      "id": "policy-rate-definition",
+      "started_at_kst": "2026-11-28T17:46:11+09:00",
+      "gemini_calls": [
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        }
+      ],
+      "ended_at_kst": "2026-11-28T17:46:37+09:00"
+    },
+    {
+      "id": "policy-rate-news-decision",
+      "started_at_kst": "2026-11-28T17:46:37+09:00",
+      "gemini_calls": [
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        }
+      ],
+      "ended_at_kst": "2026-11-28T17:47:02+09:00"
+    },
+    {
+      "id": "usd-krw-november-news",
+      "started_at_kst": "2026-11-28T17:47:02+09:00",
+      "gemini_calls": [
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        },
+        {
+          "caller": "src.llm",
+          "status": "returned",
+          "model_version": "gemini-3.8-flash"
+        }
+      ],
+      "ended_at_kst": "2026-11-28T17:47:29+09:00"
+    }
+  ],
+  "cli_exit_code": 0,
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "query_analysis_fallbacks": 0,
+    "rerank_fallbacks": 0,
+    "mean_term_recall": 1.0,
+    "mean_term_reciprocal_rank": 1.0,
+    "mean_answer_keyword_coverage": 1.0,
+    "mean_news_topic_hit": 1
+  },
+  "ended_at_kst": "2026-11-28T17:47:29+09:00"
+}

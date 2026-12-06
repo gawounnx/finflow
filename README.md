@@ -35,8 +35,9 @@ flowchart TD
 
 - **오프라인 회귀 테스트** — 최신 `main`에 병합하기 전 PR #6에서 앱·뉴스·스냅샷과 금융용어 파이프라인 테스트 198건 통과. [PR #6](https://github.com/gawounnx/finflow/pull/6)
 - **금융용어 재현** — PR #6에서 원본 PDF로 용어 770건과 ChromaDB 청크 1,121건을 재현했습니다. BigQuery 적재는 dry-run으로 확인했습니다. [재현 결과와 미검증 범위](finflow/scripts/terms/README.md#4-검증-방법과-결과)
-- **응답 평가** — 앱과 같은 RAG 함수로 실행하는 CLI와 18문항 세트가 있습니다. 최종 PR 브랜치에서는 실제 Gemini로 3문항을 실행해 답변과 검색 근거를 대조했습니다. 자동 기준은 기대 검색 근거와 답변 표현의 충족 여부를 측정합니다. [평가 실행과 재현](finflow/scripts/rag/README.md), [검증 결과](https://github.com/gawounnx/finflow/pull/13)
+- **응답 평가** — 앱과 같은 RAG 함수로 실행하는 CLI와 18문항 세트가 있습니다. 최종 PR 브랜치에서는 실제 Gemini로 3문항을 실행해 답변과 검색 근거를 대조했습니다. 자동 기준은 기대 검색 근거와 답변 표현의 충족 여부를 측정합니다. [평가 실행과 재현](finflow/scripts/rag/README.md), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/), [검증 결과](https://github.com/gawounnx/finflow/pull/13)
 - **운영 확인** — 2026년 11월 26일 운영 앱 질문 1건의 답변과 출처를 확인했습니다. [운영 확인 기록](docs/evaluation.md)
+- **현재 배포** — 2026년 11월 28일 `cda098a`를 배포해 `finflow-app-cda098a` 리비전이 트래픽 100%를 받습니다. 트래픽 0% 태그 URL에서 실제 질문 2건의 답변과 근거를 대조한 뒤 전환했고, 전환 후에는 화면과 상태 확인만 했습니다. [배포 기록](finflow/docs/deployments/2026-11-28-cda098a/README.md)
 
 사용자 수요와 이해도는 아직 측정하지 않았습니다.
 
@@ -56,7 +57,7 @@ python scripts/vectorstores/download_chroma_snapshot.py
 streamlit run app_ui.py
 ```
 
-2026년 11월 26일 배포를 확인한 [공개 앱](https://finflow-app-742422896041.asia-northeast3.run.app)과 화면 검증을 기록한 [PR #11](https://github.com/gawounnx/finflow/pull/11)을 확인할 수 있습니다. 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고합니다.
+2026년 11월 28일 배포를 확인한 [공개 앱](https://finflow-app-742422896041.asia-northeast3.run.app)과 화면 검증을 기록한 [PR #11](https://github.com/gawounnx/finflow/pull/11), 11월 28일 [배포 기록](finflow/docs/deployments/2026-11-28-cda098a/README.md)을 확인할 수 있습니다. 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고합니다.
 
 ## 학습 배경과 참고 자료
 

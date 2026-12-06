@@ -1,0 +1,453 @@
+diff --git a/finflow/src/prompt.py b/finflow/src/prompt.py
+index 981884b8f76bf54cc4bf8d5a8db33189141189ca..801360af09f792ca986bed582fd70f4335b1d765 100644
+--- a/finflow/src/prompt.py
++++ b/finflow/src/prompt.py
+@@ -26,6 +26,7 @@ SYSTEM_INSTRUCTION = """
+ 13. 투자 판단을 단정적으로 권유하지 않습니다.
+ 14. 같은 내용을 반복하지 않습니다.
+ 15. 답변은 핵심이 분명하도록 작성하되, 이해에 필요한 설명은 충분히 제공합니다.
++16. 별표(*, **, ***)를 포함한 마크다운 강조 문법을 사용하지 않습니다.
+ """.strip()
+ 
+ 
+@@ -172,6 +173,8 @@ def build_rag_prompt(
+ 
+ 참고한 금융용어: 용어명
+ 참고한 뉴스: 기사 제목
++
++별표를 이용한 굵게 또는 기울임 표시는 사용하지 마세요.
+ """.strip()
+ 
+-    return prompt
+\ No newline at end of file
++    return prompt
+diff --git a/finflow/src/retriever.py b/finflow/src/retriever.py
+index 59cf1186a6b01fdb2ba24e513a79bf41a757aa09..03c19edcf84d988b8507ad9d48d41bff8a474519 100644
+--- a/finflow/src/retriever.py
++++ b/finflow/src/retriever.py
+@@ -383,7 +383,8 @@ def search_by_keyword(
+                     0,
+                 ),
+                 "document": safe_document,
+-                "distance": None,
++                # 병합에서 키워드 후보도 유한 거리로 비교한다.
++                "distance": 1.0 - keyword_score,
+                 "similarity": keyword_score,
+                 "metadata": safe_metadata,
+                 "search_type": "keyword",
+diff --git a/finflow/src/news_snapshot.py b/finflow/src/news_snapshot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7bfbc03482f415f764a6ed88299bac039e02a2ab
+--- /dev/null
++++ b/finflow/src/news_snapshot.py
+@@ -0,0 +1,208 @@
++"""GCS의 최신 뉴스 ChromaDB 스냅샷을 앱에 반영한다."""
++
++from __future__ import annotations
++
++import os
++import tarfile
++import tempfile
++import threading
++import time
++from dataclasses import dataclass
++from datetime import datetime, timezone
++from pathlib import Path
++
++from google.api_core.exceptions import GoogleAPIError, NotFound
++from google.cloud import storage
++
++
++PROJECT_ROOT = Path(__file__).resolve().parent.parent
++DEFAULT_BUCKET_NAME = "dbai-2026-project"
++DEFAULT_OBJECT_NAME = "finflow/vectorstore/chroma/latest.tar.gz"
++SNAPSHOT_ROOT = Path(tempfile.gettempdir()) / "finflow_chroma_versions"
++CHECK_INTERVAL_SECONDS = 300
++
++
++@dataclass(frozen=True)
++class NewsSnapshotStatus:
++    """앱이 확인한 최신 뉴스 스냅샷 상태."""
++
++    updated_at: datetime | None
++    generation: str | None
++    refreshed: bool = False
++    error: str | None = None
++
++
++_sync_lock = threading.Lock()
++_last_checked_at = 0.0
++_current_generation: str | None = None
++_current_status = NewsSnapshotStatus(
++    updated_at=None,
++    generation=None,
++)
++
++
++def _safe_extract(
++    archive: tarfile.TarFile,
++    destination: Path,
++) -> None:
++    """경로 탈출을 차단하며 스냅샷 압축을 해제한다."""
++    resolved_destination = destination.resolve()
++
++    for member in archive.getmembers():
++        member_path = (
++            resolved_destination / member.name
++        ).resolve()
++
++        if (
++            member_path != resolved_destination
++            and resolved_destination not in member_path.parents
++        ):
++            raise ValueError(
++                f"안전하지 않은 스냅샷 경로입니다: {member.name}"
++            )
++
++    archive.extractall(resolved_destination)
++
++
++def _activate_snapshot(chroma_path: Path) -> None:
++    """검색 모듈이 새 ChromaDB 경로를 사용하도록 전환한다."""
++    from . import news_retriever, retriever
++
++    news_retriever.CHROMA_PATH = chroma_path
++    retriever.CHROMA_PATH = chroma_path
++    news_retriever.load_news_articles.cache_clear()
++    retriever.load_collection.cache_clear()
++
++
++def _download_snapshot(
++    blob: storage.Blob,
++    generation: str,
++) -> Path:
++    """세대별 임시 경로에 스냅샷을 내려받고 검증한다."""
++    version_root = SNAPSHOT_ROOT / generation
++    chroma_path = version_root / "chroma"
++
++    if (chroma_path / "chroma.sqlite3").exists():
++        return chroma_path
++
++    version_root.mkdir(
++        parents=True,
++        exist_ok=True,
++    )
++    archive_path = version_root / "snapshot.tar.gz"
++    blob.download_to_filename(str(archive_path))
++
++    with tarfile.open(archive_path, mode="r:gz") as archive:
++        _safe_extract(
++            archive=archive,
++            destination=version_root,
++        )
++
++    if not (chroma_path / "chroma.sqlite3").exists():
++        raise FileNotFoundError(
++            "스냅샷에 ChromaDB 파일이 없습니다."
++        )
++
++    archive_path.unlink(missing_ok=True)
++    return chroma_path
++
++
++def _local_snapshot_status() -> NewsSnapshotStatus:
++    """클라우드 설정이 없는 로컬 환경의 데이터 시각을 반환한다."""
++    candidates = [
++        PROJECT_ROOT / "data" / "processed" / "financial_news_chunks.json",
++        PROJECT_ROOT / "data" / "chroma" / "chroma.sqlite3",
++    ]
++
++    existing = [path for path in candidates if path.exists()]
++
++    if not existing:
++        return NewsSnapshotStatus(
++            updated_at=None,
++            generation=None,
++            error="뉴스 데이터 파일을 찾지 못했습니다.",
++        )
++
++    latest_path = existing[0]
++    updated_at = datetime.fromtimestamp(
++        latest_path.stat().st_mtime,
++        tz=timezone.utc,
++    )
++
++    return NewsSnapshotStatus(
++        updated_at=updated_at,
++        generation="local",
++    )
++
++
++def sync_latest_news_snapshot(
++    force: bool = False,
++) -> NewsSnapshotStatus:
++    """최신 GCS 스냅샷을 확인하고 필요할 때 검색 경로를 갱신한다."""
++    global _current_generation
++    global _current_status
++    global _last_checked_at
++
++    bucket_name = os.getenv("FINFLOW_BUCKET", "").strip()
++    object_name = os.getenv("CHROMA_SNAPSHOT_OBJECT", "").strip()
++
++    if not bucket_name and not object_name:
++        return _local_snapshot_status()
++
++    bucket_name = bucket_name or DEFAULT_BUCKET_NAME
++    object_name = object_name or DEFAULT_OBJECT_NAME
++    now = time.monotonic()
++
++    if (
++        not force
++        and now - _last_checked_at < CHECK_INTERVAL_SECONDS
++    ):
++        return _current_status
++
++    with _sync_lock:
++        now = time.monotonic()
++
++        if (
++            not force
++            and now - _last_checked_at < CHECK_INTERVAL_SECONDS
++        ):
++            return _current_status
++
++        try:
++            client = storage.Client()
++            blob = client.bucket(bucket_name).blob(object_name)
++            blob.reload()
++
++            generation = str(blob.generation or "")
++            updated_at = blob.updated
++            refreshed = False
++
++            if generation and generation != _current_generation:
++                chroma_path = _download_snapshot(
++                    blob=blob,
++                    generation=generation,
++                )
++                _activate_snapshot(chroma_path)
++                _current_generation = generation
++                refreshed = True
++
++            _current_status = NewsSnapshotStatus(
++                updated_at=updated_at,
++                generation=generation or None,
++                refreshed=refreshed,
++            )
++        except (
++            GoogleAPIError,
++            NotFound,
++            OSError,
++            tarfile.TarError,
++        ) as error:
++            _current_status = NewsSnapshotStatus(
++                updated_at=_current_status.updated_at,
++                generation=_current_status.generation,
++                error=str(error),
++            )
++        finally:
++            _last_checked_at = time.monotonic()
++
++        return _current_status
+diff --git a/finflow/scripts/rag/evaluate.py b/finflow/scripts/rag/evaluate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..83f2a6f0d4e416d63868b71884bf1047643c6a04
+--- /dev/null
++++ b/finflow/scripts/rag/evaluate.py
+@@ -0,0 +1,196 @@
++"""앱과 같은 RAG 진입점으로 평가 질문을 실행해 JSON 보고서를 출력한다.
++
++프로젝트 루트에서 python -m scripts.rag.evaluate 를 실행한다.
++용어는 재정렬 후 목록에서 이름을 비교한다. 답변은 각 키워드 그룹에서
++하나 이상, 뉴스는 한 기사 제목 또는 요약에서 주제어 하나 이상을 찾는다.
++답변 점수는 기대 키워드 그룹의 포함률이다.
++"""
++
++from __future__ import annotations
++
++import argparse
++import json
++import sys
++import unicodedata
++from collections.abc import Callable
++from contextlib import redirect_stdout
++from pathlib import Path
++from statistics import mean
++from time import perf_counter
++from typing import Any
++
++
++DEFAULT_CASES = Path(__file__).with_name("evaluation_cases.json")
++
++
++def normalize(text: str) -> str:
++    return "".join(
++        char for char in unicodedata.normalize("NFKC", text).casefold()
++        if char.isalnum()
++    )
++
++
++def validate_keywords(values: Any, field: str) -> None:
++    if not isinstance(values, list) or not all(
++        isinstance(value, str) and normalize(value) for value in values
++    ):
++        raise ValueError(f"{field}에 유효한 문자열 목록이 필요합니다.")
++
++
++def load_cases(path: Path) -> list[dict[str, Any]]:
++    cases = json.loads(path.read_text(encoding="utf-8"))
++    if not isinstance(cases, list) or not cases:
++        raise ValueError("평가 파일에 질문이 하나 이상 있어야 합니다.")
++
++    seen_ids: set[str] = set()
++    for index, case in enumerate(cases, start=1):
++        if not isinstance(case, dict):
++            raise ValueError(f"{index}번째 케이스는 JSON 객체여야 합니다.")
++        case_id = case.get("id")
++        question = case.get("question")
++        if not isinstance(case_id, str) or not case_id.strip() or case_id in seen_ids:
++            raise ValueError(f"{index}번째 케이스에 고유한 id가 필요합니다.")
++        seen_ids.add(case_id)
++        if not isinstance(question, str) or not question.strip():
++            raise ValueError(f"{case_id} 케이스에 질문이 필요합니다.")
++
++        terms = case.get("expected_terms", [])
++        groups = case.get("answer_keyword_groups", [])
++        news_keywords = case.get("news_keywords", [])
++        validate_keywords(terms, f"{case_id}.expected_terms")
++        validate_keywords(news_keywords, f"{case_id}.news_keywords")
++        if not isinstance(groups, list) or any(not group for group in groups):
++            raise ValueError(
++                f"{case_id}.answer_keyword_groups에 비어 있지 않은 그룹 목록이 필요합니다."
++            )
++        for group in groups:
++            validate_keywords(group, f"{case_id}.answer_keyword_groups")
++        if not (terms or groups or news_keywords):
++            raise ValueError(f"{case_id} 케이스에 채점 기준이 필요합니다.")
++    return cases
++
++
++def score_case(case: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
++    terms = case.get("expected_terms", [])
++    groups = case.get("answer_keyword_groups", [])
++    news_keywords = case.get("news_keywords", [])
++
++    expected = {normalize(term) for term in terms}
++    ranked_terms = [normalize(source["term"]) for source in result["sources"]]
++    matched_terms = expected.intersection(ranked_terms)
++    first_hit = next(
++        (rank for rank, term in enumerate(ranked_terms, start=1) if term in expected),
++        None,
++    )
++    answer = normalize(result["answer"])
++    missing_groups = [
++        group for group in groups
++        if not any(normalize(keyword) in answer for keyword in group)
++    ]
++    normalized_news_keywords = [normalize(keyword) for keyword in news_keywords]
++    matching_news_ranks = [
++        rank for rank, article in enumerate(result["news_sources"], start=1)
++        if any(
++            keyword in normalize(article[field])
++            for field in ("title", "summary")
++            for keyword in normalized_news_keywords
++        )
++    ]
++
++    passed = (
++        bool(answer)
++        and matched_terms == expected
++        and not missing_groups
++        and (not news_keywords or bool(matching_news_ranks))
++    )
++    return {
++        "passed": passed,
++        "term_recall": len(matched_terms) / len(expected) if expected else None,
++        "term_reciprocal_rank": (1 / first_hit if first_hit else 0.0) if expected else None,
++        "missing_terms": [term for term in terms if normalize(term) not in matched_terms],
++        "answer_keyword_coverage": 1 - len(missing_groups) / len(groups) if groups else None,
++        "missing_answer_keyword_groups": missing_groups,
++        "news_topic_hit": bool(matching_news_ranks) if news_keywords else None,
++        "matching_news_ranks": matching_news_ranks,
++    }
++
++
++def evaluate(
++    cases: list[dict[str, Any]],
++    ask: Callable[[str], dict[str, Any]],
++) -> dict[str, Any]:
++    reports = []
++    for case in cases:
++        started = perf_counter()
++        try:
++            result = ask(case["question"])
++        except Exception as error:
++            reports.append({
++                "case": case,
++                "status": "error",
++                "latency_ms": round((perf_counter() - started) * 1000, 1),
++                "error": {"type": type(error).__name__, "message": str(error)},
++            })
++            continue
++
++        latency_ms = round((perf_counter() - started) * 1000, 1)
++        scores = score_case(case, result)
++        reports.append({
++            "case": case,
++            "status": "passed" if scores["passed"] else "failed",
++            "latency_ms": latency_ms,
++            "scores": scores,
++            "result": result,
++        })
++
++    completed = [report for report in reports if report["status"] != "error"]
++    summary = {
++        "total": len(reports),
++        "passed": sum(report["status"] == "passed" for report in reports),
++        "failed": sum(report["status"] == "failed" for report in reports),
++        "errors": len(reports) - len(completed),
++        "query_analysis_fallbacks": sum(
++            report["result"]["query_analysis"]["used_fallback"] for report in completed
++        ),
++        "rerank_fallbacks": sum(
++            report["result"]["rerank_info"]["used_fallback"] for report in completed
++        ),
++    }
++    for metric in (
++        "term_recall",
++        "term_reciprocal_rank",
++        "answer_keyword_coverage",
++        "news_topic_hit",
++    ):
++        values = [
++            report["scores"][metric] for report in completed
++            if report["scores"][metric] is not None
++        ]
++        summary[f"mean_{metric}"] = round(mean(values), 4) if values else None
++
++    return {"summary": summary, "cases": reports}
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(
++        description="앱의 RAG 기본값으로 질문을 평가하고 JSON 보고서를 표준 출력에 기록합니다.",
++        epilog="종료 코드 0은 전체 통과, 1은 평가 실패 또는 실행 오류, 2는 입력 오류입니다.",
++    )
++    parser.add_argument("--cases", type=Path, default=DEFAULT_CASES, help="평가 질문 JSON 경로")
++    args = parser.parse_args()
++    try:
++        cases = load_cases(args.cases)
++    except (OSError, ValueError) as error:
++        parser.error(f"평가 파일 {args.cases} 읽기 실패 ({error})")
++
++    with redirect_stdout(sys.stderr):
++        from src.rag import ask_finflow
++
++        report = evaluate(cases, ask_finflow)
++    print(json.dumps(report, ensure_ascii=False, indent=2))
++    summary = report["summary"]
++    return 0 if summary["passed"] == summary["total"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

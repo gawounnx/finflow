@@ -1,0 +1,184 @@
+{
+  "overall": {
+    "total": 18,
+    "passed": 13,
+    "failed": 5,
+    "errors": 0,
+    "query_analysis_fallbacks": 0,
+    "rerank_fallbacks": 3,
+    "latency_ms": {
+      "median": 28586.9,
+      "min": 15154.2,
+      "max": 39235.6
+    }
+  },
+  "new": {
+    "total": 11,
+    "passed": 7,
+    "failed": 4,
+    "errors": 0,
+    "query_analysis_fallbacks": 0,
+    "rerank_fallbacks": 2,
+    "latency_ms": {
+      "median": 28707.9,
+      "min": 15154.2,
+      "max": 39235.6
+    }
+  },
+  "existing": {
+    "total": 7,
+    "passed": 6,
+    "failed": 1,
+    "errors": 0,
+    "query_analysis_fallbacks": 0,
+    "rerank_fallbacks": 1,
+    "latency_ms": {
+      "median": 28465.9,
+      "min": 24658.5,
+      "max": 35567.4
+    }
+  },
+  "by_category": {
+    "정의": {
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 28971.05,
+        "min": 27829.9,
+        "max": 35567.4
+      }
+    },
+    "비교": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 28707.9,
+        "min": 26200.9,
+        "max": 29110.0
+      }
+    },
+    "뉴스": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 1,
+      "latency_ms": {
+        "median": 31107.2,
+        "min": 24658.5,
+        "max": 39235.6
+      }
+    },
+    "모호한 질문": {
+      "total": 3,
+      "passed": 1,
+      "failed": 2,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 30520.8,
+        "min": 15154.2,
+        "max": 38452.1
+      }
+    },
+    "근거 부족": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 2,
+      "latency_ms": {
+        "median": 25129.75,
+        "min": 19598.4,
+        "max": 28465.9
+      }
+    }
+  },
+  "new_by_category": {
+    "정의": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 28352.8,
+        "min": 28352.8,
+        "max": 28352.8
+      }
+    },
+    "비교": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 28908.95,
+        "min": 28707.9,
+        "max": 29110.0
+      }
+    },
+    "뉴스": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 1,
+      "latency_ms": {
+        "median": 34686.2,
+        "min": 30136.8,
+        "max": 39235.6
+      }
+    },
+    "모호한 질문": {
+      "total": 3,
+      "passed": 1,
+      "failed": 2,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 0,
+      "latency_ms": {
+        "median": 30520.8,
+        "min": 15154.2,
+        "max": 38452.1
+      }
+    },
+    "근거 부족": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "query_analysis_fallbacks": 0,
+      "rerank_fallbacks": 1,
+      "latency_ms": {
+        "median": 24256.3,
+        "min": 19598.4,
+        "max": 26003.2
+      }
+    }
+  },
+  "errors": [],
+  "fallback_cases": {
+    "query_analysis": [],
+    "rerank": [
+      "next-day-samsung-price",
+      "semiconductor-export-news",
+      "unsupported-deposit-announcement"
+    ]
+  }
+}

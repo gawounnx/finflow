@@ -1,0 +1,3932 @@
+{
+  "data_generation": "1795834875310250",
+  "saved_run_top5_reproduced_count": 18,
+  "unchanged_top5_order_count": 15,
+  "changed": [
+    "policy-rate-news",
+    "policy-rate-news-decision",
+    "usd-krw-november-news"
+  ],
+  "synthetic_checks": "entity, event, date (KST and relative), projection, unrelated title, and admission before cutoff",
+  "cases": [
+    {
+      "id": "inflation-definition",
+      "question": "인플레이션이 무엇인지 쉽게 설명해 주세요.",
+      "news_query": "최근 소비자물가 상승률 인플레이션 둔화 전망 금리 영향",
+      "clock": "2026-11-28T16:10:08+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "1985a558916b8d9631a5a2a8",
+          "title": "[탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까",
+          "published_at": "2026-11-21T13:01:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611211310014iZ",
+          "retrieval_score": 26.3604,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.6036,
+          "summary": "뉴스 제목: [탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까\n뉴스 내용: 다음 주 한국은행 금융통화위원회는 올해 마지막 금리인상 여부를 결정합니다. 금리를 올릴 것이란 전망이 우세해지면서, 커지는 이자 부담이 부동산 시장에도 직접 영향을 줄 것으로 보이는데요. 오르는 금리가 집값..."
+        },
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 22.7818,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.6003,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        },
+        {
+          "article_id": "e7cc6d0d9c5f808712ad149d",
+          "title": "美 기술주 급락에 코스피 4900선 이탈…다음주 금리 변수에 촉각",
+          "published_at": "2026-11-21T13:50:00+00:00",
+          "original_url": "https://www.econovill.com/news/articleView.html?idxno=758068",
+          "retrieval_score": 21.3562,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.6028,
+          "summary": "뉴스 제목: 美 기술주 급락에 코스피 4900선 이탈…다음주 금리 변수에 촉각\n뉴스 내용: 견조한 3분기 경제성장률과 2% 후반대에 머물고 있는 근원 소비자물가 상승률이 금리 인상 전망의 근거로... 한국은행 조사국은 수정 경제전망을 통해 올해와 내년, 내후년의 실질 GDP 성장률 및 소비자물가 상승률..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 18.2414,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4959,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0bc6e1e31282f6acba36a01d",
+          "title": "대신증권 \"미국 추가 긴축이냐 금리 안정이냐…현대차·기아까지 움직일...",
+          "published_at": "2026-11-28T02:00:00+00:00",
+          "original_url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=509123",
+          "retrieval_score": 18.1686,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.569,
+          "summary": "뉴스 제목: 대신증권 \"미국 추가 긴축이냐 금리 안정이냐…현대차·기아까지 움직일...\n뉴스 내용: 물가 상승 압력이 쉽게 꺾이지 않는 상황에서 고용시장까지 견조한 모습을 보인다면 연준이 추가 금리 인상을 검토할 가능성이 커진다. 이 경우 미국 국채금리 상승과 달러 강세가 나타나면서 외국인 투자자들의 국내..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "1985a558916b8d9631a5a2a8",
+          "title": "[탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까",
+          "published_at": "2026-11-21T13:01:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611211310014iZ",
+          "retrieval_score": 26.3604,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.6036,
+          "summary": "뉴스 제목: [탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까\n뉴스 내용: 다음 주 한국은행 금융통화위원회는 올해 마지막 금리인상 여부를 결정합니다. 금리를 올릴 것이란 전망이 우세해지면서, 커지는 이자 부담이 부동산 시장에도 직접 영향을 줄 것으로 보이는데요. 오르는 금리가 집값..."
+        },
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 22.7818,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.6003,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        },
+        {
+          "article_id": "e7cc6d0d9c5f808712ad149d",
+          "title": "美 기술주 급락에 코스피 4900선 이탈…다음주 금리 변수에 촉각",
+          "published_at": "2026-11-21T13:50:00+00:00",
+          "original_url": "https://www.econovill.com/news/articleView.html?idxno=758068",
+          "retrieval_score": 21.3562,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.6028,
+          "summary": "뉴스 제목: 美 기술주 급락에 코스피 4900선 이탈…다음주 금리 변수에 촉각\n뉴스 내용: 견조한 3분기 경제성장률과 2% 후반대에 머물고 있는 근원 소비자물가 상승률이 금리 인상 전망의 근거로... 한국은행 조사국은 수정 경제전망을 통해 올해와 내년, 내후년의 실질 GDP 성장률 및 소비자물가 상승률..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 18.2414,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4959,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0bc6e1e31282f6acba36a01d",
+          "title": "대신증권 \"미국 추가 긴축이냐 금리 안정이냐…현대차·기아까지 움직일...",
+          "published_at": "2026-11-28T02:00:00+00:00",
+          "original_url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=509123",
+          "retrieval_score": 18.1686,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.569,
+          "summary": "뉴스 제목: 대신증권 \"미국 추가 긴축이냐 금리 안정이냐…현대차·기아까지 움직일...\n뉴스 내용: 물가 상승 압력이 쉽게 꺾이지 않는 상황에서 고용시장까지 견조한 모습을 보인다면 연준이 추가 금리 인상을 검토할 가능성이 커진다. 이 경우 미국 국채금리 상승과 달러 강세가 나타나면서 외국인 투자자들의 국내..."
+        }
+      ]
+    },
+    {
+      "id": "cpi-definition",
+      "question": "소비자물가지수(CPI)는 무엇을 측정하나요?",
+      "news_query": "최근 소비자물가지수 CPI 발표 품목별 물가 상승률 추이 동향",
+      "clock": "2026-11-28T16:10:36+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "aaf891673cf4e5a4ba56efd4",
+          "title": "한은, 26일 수정 경제전망 발표...반도체 호황에 성장률 상향하나",
+          "published_at": "2026-11-22T02:54:00+00:00",
+          "original_url": "https://www.getnews.co.kr/news/articleView.html?idxno=888017",
+          "retrieval_score": 19.4203,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4538,
+          "summary": "뉴스 제목: 한은, 26일 수정 경제전망 발표...반도체 호황에 성장률 상향하나\n뉴스 내용: 국제유가와 환율도 물가 전망에 영향을 미치는 변수다. 중동 정세에 따른 에너지 가격 변동과 국내 소비 증가세 등을 고려해 한은이 내년 물가상승률 전망치를 조정할지가 이번 발표에서 확인될 예정이다. 한국은행은..."
+        },
+        {
+          "article_id": "ebe3a769696ff037812c3bc3",
+          "title": "4,900선 무너진 코스피...다음 주 미국 물가·금통위 주목",
+          "published_at": "2026-11-21T06:04:00+00:00",
+          "original_url": "https://www.ytn.co.kr/_ln/0102_202611211504504105",
+          "retrieval_score": 18.4589,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.5163,
+          "summary": "뉴스 제목: 4,900선 무너진 코스피...다음 주 미국 물가·금통위 주목\n뉴스 내용: 주 후반에는 엔트로픽의 대규모 상장에 따른 자금 이동과 연준의 추가 금리 인상 경계감이 맞물리며... PCE 가격지수는 연준이 기준금리를 결정할 때 가장 중요하게 보는 물가 지표인데요. 물가 상승률이 시장 예상치를..."
+        },
+        {
+          "article_id": "d93fdb8724e47f248212c385",
+          "title": "코스피 4,900선 붕괴...미국 물가·한은 금통위 '주목'",
+          "published_at": "2026-11-21T04:03:00+00:00",
+          "original_url": "https://www.ytn.co.kr/_ln/0102_202611211303456578",
+          "retrieval_score": 18.1295,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.4843,
+          "summary": "뉴스 제목: 코스피 4,900선 붕괴...미국 물가·한은 금통위 '주목'\n뉴스 내용: 주 후반에는 엔트로픽의 대규모 상장에 따른 자금 이동과 연준의 추가 금리 인상 경계감이 맞물리며... PCE 가격지수는 연준이 기준금리를 결정할 때 가장 중요하게 보는 물가 지표인데요. 물가 상승률이 시장 예상치를..."
+        },
+        {
+          "article_id": "1985a558916b8d9631a5a2a8",
+          "title": "[탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까",
+          "published_at": "2026-11-21T13:01:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611211310014iZ",
+          "retrieval_score": 15.8708,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4546,
+          "summary": "뉴스 제목: [탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까\n뉴스 내용: 다음 주 한국은행 금융통화위원회는 올해 마지막 금리인상 여부를 결정합니다. 금리를 올릴 것이란 전망이 우세해지면서, 커지는 이자 부담이 부동산 시장에도 직접 영향을 줄 것으로 보이는데요. 오르는 금리가 집값..."
+        },
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 14.272,
+          "keyword_score": 4.0,
+          "vector_similarity": 0.4493,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "aaf891673cf4e5a4ba56efd4",
+          "title": "한은, 26일 수정 경제전망 발표...반도체 호황에 성장률 상향하나",
+          "published_at": "2026-11-22T02:54:00+00:00",
+          "original_url": "https://www.getnews.co.kr/news/articleView.html?idxno=888017",
+          "retrieval_score": 19.4203,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4538,
+          "summary": "뉴스 제목: 한은, 26일 수정 경제전망 발표...반도체 호황에 성장률 상향하나\n뉴스 내용: 국제유가와 환율도 물가 전망에 영향을 미치는 변수다. 중동 정세에 따른 에너지 가격 변동과 국내 소비 증가세 등을 고려해 한은이 내년 물가상승률 전망치를 조정할지가 이번 발표에서 확인될 예정이다. 한국은행은..."
+        },
+        {
+          "article_id": "ebe3a769696ff037812c3bc3",
+          "title": "4,900선 무너진 코스피...다음 주 미국 물가·금통위 주목",
+          "published_at": "2026-11-21T06:04:00+00:00",
+          "original_url": "https://www.ytn.co.kr/_ln/0102_202611211504504105",
+          "retrieval_score": 18.4589,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.5163,
+          "summary": "뉴스 제목: 4,900선 무너진 코스피...다음 주 미국 물가·금통위 주목\n뉴스 내용: 주 후반에는 엔트로픽의 대규모 상장에 따른 자금 이동과 연준의 추가 금리 인상 경계감이 맞물리며... PCE 가격지수는 연준이 기준금리를 결정할 때 가장 중요하게 보는 물가 지표인데요. 물가 상승률이 시장 예상치를..."
+        },
+        {
+          "article_id": "d93fdb8724e47f248212c385",
+          "title": "코스피 4,900선 붕괴...미국 물가·한은 금통위 '주목'",
+          "published_at": "2026-11-21T04:03:00+00:00",
+          "original_url": "https://www.ytn.co.kr/_ln/0102_202611211303456578",
+          "retrieval_score": 18.1295,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.4843,
+          "summary": "뉴스 제목: 코스피 4,900선 붕괴...미국 물가·한은 금통위 '주목'\n뉴스 내용: 주 후반에는 엔트로픽의 대규모 상장에 따른 자금 이동과 연준의 추가 금리 인상 경계감이 맞물리며... PCE 가격지수는 연준이 기준금리를 결정할 때 가장 중요하게 보는 물가 지표인데요. 물가 상승률이 시장 예상치를..."
+        },
+        {
+          "article_id": "1985a558916b8d9631a5a2a8",
+          "title": "[탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까",
+          "published_at": "2026-11-21T13:01:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611211310014iZ",
+          "retrieval_score": 15.8708,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4546,
+          "summary": "뉴스 제목: [탐사보도 뉴스프리즘] 매물 늘고 상승률 둔화…부동산 상승세 바뀔까\n뉴스 내용: 다음 주 한국은행 금융통화위원회는 올해 마지막 금리인상 여부를 결정합니다. 금리를 올릴 것이란 전망이 우세해지면서, 커지는 이자 부담이 부동산 시장에도 직접 영향을 줄 것으로 보이는데요. 오르는 금리가 집값..."
+        },
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 14.272,
+          "keyword_score": 4.0,
+          "vector_similarity": 0.4493,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        }
+      ]
+    },
+    {
+      "id": "compare-inflation-stagflation",
+      "question": "인플레이션과 스태그플레이션의 공통점과 차이점을 알려 주세요.",
+      "news_query": "글로벌 경기 인플레이션 스태그플레이션 우려 고물가 경기둔화 전망",
+      "clock": "2026-11-28T16:11:06+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "21ea460d83985187e6bb7e4f",
+          "title": "\"나쁜 소식이 호재로\" 美 침체 우려 반기는 시장, 왜? [주末머니]",
+          "published_at": "2026-11-27T22:30:00+00:00",
+          "original_url": "https://view.asiae.co.kr/article/2026112708090802325",
+          "retrieval_score": 17.2099,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.4246,
+          "summary": "뉴스 제목: \"나쁜 소식이 호재로\" 美 침체 우려 반기는 시장, 왜? [주末머니]\n뉴스 내용: 28일 KB증권에 따르면 최근 미국 경기 우려가 커진 배경에는 인공지능(AI) 관련 주가 조정과 Fed 내부의 긴축... 이에 따라 경기 둔화 우려가 연말을 지나 내년 초까지 이어질 가능성이 높다는 게 KB증권의 판단이다. 권희진..."
+        },
+        {
+          "article_id": "f37eaa0f7e88fd25e8502642",
+          "title": "테슬라·기아 빼고 톱10 다 중국차…글로벌 전기차 판도 뒤집혔다",
+          "published_at": "2026-11-27T22:46:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68617",
+          "retrieval_score": 15.2541,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4289,
+          "summary": "뉴스 제목: 테슬라·기아 빼고 톱10 다 중국차…글로벌 전기차 판도 뒤집혔다\n뉴스 내용: 다만 금리 인상 가능성, 반도체 생산능력 확보 경쟁에 따른 공급 차질 및 부품 가격 상승 등은 전기차 시장 성장의 주요 변수로 지목됐다. 이러한 불확실성 속에서도 중국 브랜드들의 공격적인 투자와 시장 확대..."
+        },
+        {
+          "article_id": "3391f92bdc4f8d0bfcca68b4",
+          "title": "AI 투자에 달린 반도체 경기…복합 충격 땐 메모리값 51% 하락",
+          "published_at": "2026-11-26T08:36:00+00:00",
+          "original_url": "http://www.joseilbo.com/news/news_read.php?uid=580545&class=18&grp=",
+          "retrieval_score": 15.0143,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4208,
+          "summary": "뉴스 제목: AI 투자에 달린 반도체 경기…복합 충격 땐 메모리값 51% 하락\n뉴스 내용: 반도체 경기 둔화가 수출에 그치지 않고 경상수지와 기업 실적, 국내총생산(GDP)으로 번질 수 있다는 의미다. 한은은 AI 수요와 데이터센터 투자가 메모리 수요의 장기 성장을 뒷받침할 가능성은 여전히 있다고 봤다...."
+        },
+        {
+          "article_id": "5098bc76073f8dba5e18f875",
+          "title": "AI 주식 폭락, 엔비디아 스캔들로 글로벌 증시 요동치다",
+          "published_at": "2026-11-22T09:42:00+00:00",
+          "original_url": "https://www.gokorea.kr/news/articleView.html?idxno=886757",
+          "retrieval_score": 14.4534,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4043,
+          "summary": "뉴스 제목: AI 주식 폭락, 엔비디아 스캔들로 글로벌 증시 요동치다\n뉴스 내용: 최근 글로벌 주식시장은 AI 테마의 불안정한 움직임으로 큰 변동성을 보였다. 시장을 이끌던 AI 관련 주식들은 여러 악재에 직면하면서 급격한 조정을 보였으며, 미국과 한국을 비롯한 각국 증시는 동반 하락했다. 미국..."
+        },
+        {
+          "article_id": "75a24bc709060ea22614156f",
+          "title": "이억원 \"글로벌 금융시스템 복원력 높여야\"",
+          "published_at": "2026-11-22T05:33:00+00:00",
+          "original_url": "https://www.fnnews.com/news/202611221402468636",
+          "retrieval_score": 14.3932,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 이억원 \"글로벌 금융시스템 복원력 높여야\"\n뉴스 내용: 이번 FSB 총회에서는 △주요국의 국채금리 상승 및 부채 증가 △AI 투자 확대에 따른 자산가격의 급격한 조정 가능성 △각국의 대응 역량 저하 등에 대한 우려가 제기됐다. 이들 위험이 동시다발적으로 발생할 경우..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "21ea460d83985187e6bb7e4f",
+          "title": "\"나쁜 소식이 호재로\" 美 침체 우려 반기는 시장, 왜? [주末머니]",
+          "published_at": "2026-11-27T22:30:00+00:00",
+          "original_url": "https://view.asiae.co.kr/article/2026112708090802325",
+          "retrieval_score": 17.2099,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.4246,
+          "summary": "뉴스 제목: \"나쁜 소식이 호재로\" 美 침체 우려 반기는 시장, 왜? [주末머니]\n뉴스 내용: 28일 KB증권에 따르면 최근 미국 경기 우려가 커진 배경에는 인공지능(AI) 관련 주가 조정과 Fed 내부의 긴축... 이에 따라 경기 둔화 우려가 연말을 지나 내년 초까지 이어질 가능성이 높다는 게 KB증권의 판단이다. 권희진..."
+        },
+        {
+          "article_id": "f37eaa0f7e88fd25e8502642",
+          "title": "테슬라·기아 빼고 톱10 다 중국차…글로벌 전기차 판도 뒤집혔다",
+          "published_at": "2026-11-27T22:46:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68617",
+          "retrieval_score": 15.2541,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4289,
+          "summary": "뉴스 제목: 테슬라·기아 빼고 톱10 다 중국차…글로벌 전기차 판도 뒤집혔다\n뉴스 내용: 다만 금리 인상 가능성, 반도체 생산능력 확보 경쟁에 따른 공급 차질 및 부품 가격 상승 등은 전기차 시장 성장의 주요 변수로 지목됐다. 이러한 불확실성 속에서도 중국 브랜드들의 공격적인 투자와 시장 확대..."
+        },
+        {
+          "article_id": "3391f92bdc4f8d0bfcca68b4",
+          "title": "AI 투자에 달린 반도체 경기…복합 충격 땐 메모리값 51% 하락",
+          "published_at": "2026-11-26T08:36:00+00:00",
+          "original_url": "http://www.joseilbo.com/news/news_read.php?uid=580545&class=18&grp=",
+          "retrieval_score": 15.0143,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4208,
+          "summary": "뉴스 제목: AI 투자에 달린 반도체 경기…복합 충격 땐 메모리값 51% 하락\n뉴스 내용: 반도체 경기 둔화가 수출에 그치지 않고 경상수지와 기업 실적, 국내총생산(GDP)으로 번질 수 있다는 의미다. 한은은 AI 수요와 데이터센터 투자가 메모리 수요의 장기 성장을 뒷받침할 가능성은 여전히 있다고 봤다...."
+        },
+        {
+          "article_id": "5098bc76073f8dba5e18f875",
+          "title": "AI 주식 폭락, 엔비디아 스캔들로 글로벌 증시 요동치다",
+          "published_at": "2026-11-22T09:42:00+00:00",
+          "original_url": "https://www.gokorea.kr/news/articleView.html?idxno=886757",
+          "retrieval_score": 14.4534,
+          "keyword_score": 7.0,
+          "vector_similarity": 0.4043,
+          "summary": "뉴스 제목: AI 주식 폭락, 엔비디아 스캔들로 글로벌 증시 요동치다\n뉴스 내용: 최근 글로벌 주식시장은 AI 테마의 불안정한 움직임으로 큰 변동성을 보였다. 시장을 이끌던 AI 관련 주식들은 여러 악재에 직면하면서 급격한 조정을 보였으며, 미국과 한국을 비롯한 각국 증시는 동반 하락했다. 미국..."
+        },
+        {
+          "article_id": "75a24bc709060ea22614156f",
+          "title": "이억원 \"글로벌 금융시스템 복원력 높여야\"",
+          "published_at": "2026-11-22T05:33:00+00:00",
+          "original_url": "https://www.fnnews.com/news/202611221402468636",
+          "retrieval_score": 14.3932,
+          "keyword_score": 9.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 이억원 \"글로벌 금융시스템 복원력 높여야\"\n뉴스 내용: 이번 FSB 총회에서는 △주요국의 국채금리 상승 및 부채 증가 △AI 투자 확대에 따른 자산가격의 급격한 조정 가능성 △각국의 대응 역량 저하 등에 대한 우려가 제기됐다. 이들 위험이 동시다발적으로 발생할 경우..."
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-news",
+      "question": "최근 한국은행 기준금리 결정과 그 배경을 관련 뉴스 근거로 알려 주세요.",
+      "news_query": "최근 한국은행 금융통화위원회 기준금리 결정 동결 인하 배경 물가 가계대출 환율",
+      "clock": "2026-11-28T16:11:32+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": false,
+      "before_top5": [
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 32.8968,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.5016,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "5fe621b450a59698579bd9e2",
+          "title": "美물가 경계 vs 韓금리인상…환율, 엇갈린 긴축 변수 주목[주간외환전망...",
+          "published_at": "2026-11-21T22:02:00+00:00",
+          "original_url": "https://www.edaily.co.kr/News/Read?newsId=01138166645648344&mediaCodeNo=257",
+          "retrieval_score": 29.5734,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.5212,
+          "summary": "뉴스 제목: 美물가 경계 vs 韓금리인상…환율, 엇갈린 긴축 변수 주목[주간외환전망...\n뉴스 내용: 이번 주 원·달러 환율은 한미 통화정책의 향방에 따라 변동성이 커질 전망이다. 미국의 물가 지표와 한국은행 금융통화위원회가 잇따라 예정된 가운데 양국의 긴축 강도에 따라 환율의 방향이 달라질 수 있다. 글로벌..."
+        },
+        {
+          "article_id": "70d7c2b71abc1b4bbaf1684e",
+          "title": "[주간증시전망] 4800선까지 밀린 코스피⋯美 물가·한은 금리 결정 주목",
+          "published_at": "2026-11-22T04:10:00+00:00",
+          "original_url": "https://www.viva100.com/article/20261122500031",
+          "retrieval_score": 24.3874,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [주간증시전망] 4800선까지 밀린 코스피⋯美 물가·한은 금리 결정 주목\n뉴스 내용: 외국인의 대규모 매도와 인공지능(AI) 투자에 대한 우려가 증시를 짓누른 가운데 기업 실적 전망치 상향이 반등의 실마리가 될지 주목된다. 이번 주 미국 물가지표와 한국은행의 기준금리 결정이 증시 향방을 가를..."
+        },
+        {
+          "article_id": "f10ab94f12f90dd973df1755",
+          "title": "'한미 통화 정책에 환율 변동성'",
+          "published_at": "2026-11-22T01:35:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISI20261122_0021541515",
+          "retrieval_score": 24.1273,
+          "keyword_score": 13.0,
+          "vector_similarity": 0.5751,
+          "summary": "뉴스 제목: '한미 통화 정책에 환율 변동성'\n뉴스 내용: 원·달러 환율이 1340원대에 거래되고 있는 22일 서울 명동 환전소에서 외국인들이 환전하고 있다. 이번 주 원·달러 환율은 미국 연방준비제도의 추가 긴축 우려, 한국은행 금융통화위원회의 기준 금리결정 향방에..."
+        },
+        {
+          "article_id": "cdc8c08fd1f8a107ac71fa31",
+          "title": "'한미 통화 정책에 환율 변동성'",
+          "published_at": "2026-11-22T01:35:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISI20261122_0021541517",
+          "retrieval_score": 24.1273,
+          "keyword_score": 13.0,
+          "vector_similarity": 0.5751,
+          "summary": "뉴스 제목: '한미 통화 정책에 환율 변동성'\n뉴스 내용: 원·달러 환율이 1340원대에 거래되고 있는 22일 서울 명동 환전소에서 외국인들이 환전하고 있다. 이번 주 원·달러 환율은 미국 연방준비제도의 추가 긴축 우려, 한국은행 금융통화위원회의 기준 금리결정 향방에..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "47059dd6e2120b4953819f55",
+          "title": "[속보] 한은, 기준금리 3.25%로 인상… 반도체 호황·물가상승에 인상",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "original_url": "https://www.kado.net/news/articleView.html?idxno=2087428",
+          "retrieval_score": 23.7752,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [속보] 한은, 기준금리 3.25%로 인상… 반도체 호황·물가상승에 인상\n뉴스 내용: 한미 기준금리 격차가 다시 벌어질 경우 원/달러 환율 상승 압력으로 이어질 수 있다는 점도 한국은행이 고려한 것으로 보인다. 시장에서는 이번 인상 이후 추가 긴축이 얼마나 이어질지에 관심을 두고 있다...."
+        },
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 21.7786,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 32.8968,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.5016,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "5fe621b450a59698579bd9e2",
+          "title": "美물가 경계 vs 韓금리인상…환율, 엇갈린 긴축 변수 주목[주간외환전망...",
+          "published_at": "2026-11-21T22:02:00+00:00",
+          "original_url": "https://www.edaily.co.kr/News/Read?newsId=01138166645648344&mediaCodeNo=257",
+          "retrieval_score": 29.5734,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.5212,
+          "summary": "뉴스 제목: 美물가 경계 vs 韓금리인상…환율, 엇갈린 긴축 변수 주목[주간외환전망...\n뉴스 내용: 이번 주 원·달러 환율은 한미 통화정책의 향방에 따라 변동성이 커질 전망이다. 미국의 물가 지표와 한국은행 금융통화위원회가 잇따라 예정된 가운데 양국의 긴축 강도에 따라 환율의 방향이 달라질 수 있다. 글로벌..."
+        },
+        {
+          "article_id": "70d7c2b71abc1b4bbaf1684e",
+          "title": "[주간증시전망] 4800선까지 밀린 코스피⋯美 물가·한은 금리 결정 주목",
+          "published_at": "2026-11-22T04:10:00+00:00",
+          "original_url": "https://www.viva100.com/article/20261122500031",
+          "retrieval_score": 24.3874,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [주간증시전망] 4800선까지 밀린 코스피⋯美 물가·한은 금리 결정 주목\n뉴스 내용: 외국인의 대규모 매도와 인공지능(AI) 투자에 대한 우려가 증시를 짓누른 가운데 기업 실적 전망치 상향이 반등의 실마리가 될지 주목된다. 이번 주 미국 물가지표와 한국은행의 기준금리 결정이 증시 향방을 가를..."
+        }
+      ],
+      "keywords": [
+        "한국은행",
+        "금융통화위원회",
+        "기준금리",
+        "결정",
+        "동결",
+        "인하",
+        "배경",
+        "물가",
+        "가계대출",
+        "환율"
+      ],
+      "search_days": 30,
+      "candidate_counts_before": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 54
+      },
+      "candidate_counts_after": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 57
+      },
+      "targets_before": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 24,
+          "keyword_rank_in_pool": 24,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": 25,
+          "score_after_filters": 18.7754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 77,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7753101851851856,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 46,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.775726851851852,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 75,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 16,
+          "keyword_rank_in_pool": 16,
+          "keyword_score": 14.0,
+          "excluded_title": false,
+          "recency_score": 2.774199074074074,
+          "rank_after_filters": 29,
+          "score_after_filters": 18.2742
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 76,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 50,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.775171296296296,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": 23,
+          "keyword_rank_in_pool": 23,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.775587962962963,
+          "rank_after_filters": 24,
+          "score_after_filters": 19.2756
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 109,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7786435185185185,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 101,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7823935185185187,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": 43,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7823935185185187,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 22,
+          "keyword_rank_in_pool": 22,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.7814907407407405,
+          "rank_after_filters": 22,
+          "score_after_filters": 19.7815
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 44,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.782185185185185,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 70,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7819768518518515,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 42,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.8612824074074075,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.8815601851851853,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9028796296296298,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ],
+      "targets_after": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 24,
+          "keyword_rank_in_pool": 7,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": 20,
+          "score_after_filters": 18.7754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 77,
+          "keyword_rank_in_pool": 18,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7753101851851856,
+          "rank_after_filters": 32,
+          "score_after_filters": 14.7753
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 46,
+          "keyword_rank_in_pool": 11,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.775726851851852,
+          "rank_after_filters": 26,
+          "score_after_filters": 16.7757
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 75,
+          "keyword_rank_in_pool": 16,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": 38,
+          "score_after_filters": 13.2754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 16,
+          "keyword_rank_in_pool": 5,
+          "keyword_score": 14.0,
+          "excluded_title": false,
+          "recency_score": 2.774199074074074,
+          "rank_after_filters": 22,
+          "score_after_filters": 18.2742
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 76,
+          "keyword_rank_in_pool": 17,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.775449074074074,
+          "rank_after_filters": 39,
+          "score_after_filters": 13.2754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 50,
+          "keyword_rank_in_pool": 13,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.775171296296296,
+          "rank_after_filters": 28,
+          "score_after_filters": 16.2752
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": 23,
+          "keyword_rank_in_pool": 6,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.775587962962963,
+          "rank_after_filters": 19,
+          "score_after_filters": 19.2756
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 109,
+          "keyword_rank_in_pool": 22,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7786435185185185,
+          "rank_after_filters": 40,
+          "score_after_filters": 12.2786
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 101,
+          "keyword_rank_in_pool": 21,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7823935185185187,
+          "rank_after_filters": 43,
+          "score_after_filters": 11.2824
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": 43,
+          "keyword_rank_in_pool": 9,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7823935185185187,
+          "rank_after_filters": 25,
+          "score_after_filters": 17.2824
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 22,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.7814907407407405,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 44,
+          "keyword_rank_in_pool": 10,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.782185185185185,
+          "rank_after_filters": 31,
+          "score_after_filters": 14.7822
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 70,
+          "keyword_rank_in_pool": 14,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7819768518518515,
+          "rank_after_filters": 37,
+          "score_after_filters": 13.282
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 42,
+          "keyword_rank_in_pool": 8,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.8612824074074075,
+          "rank_after_filters": 27,
+          "score_after_filters": 16.3613
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.8815601851851853,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9028796296296298,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-definition",
+      "question": "기준금리가 뭐야?",
+      "news_query": "한국은행 금융통화위원회 최근 기준금리 결정 동결 인하 배경",
+      "clock": "2026-11-28T16:12:04+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 25.0204,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4624,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 23.6229,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4743,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 21.8419,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.456,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+          "retrieval_score": 21.7496,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4474,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'\n뉴스 내용: 한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고..."
+        },
+        {
+          "article_id": "55b6375f391c64ad9193d2bc",
+          "title": "한은, 기준금리 인상 재개하나...美 PCE·성장률 관심 [한동훈의 위클리...",
+          "published_at": "2026-11-21T21:00:00+00:00",
+          "original_url": "https://www.sedaily.com/article/20117264?ref=naver",
+          "retrieval_score": 21.6281,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4771,
+          "summary": "뉴스 제목: 한은, 기준금리 인상 재개하나...美 PCE·성장률 관심 [한동훈의 위클리...\n뉴스 내용: 한은 금융통화위원회는 26일 올해 마지막 통화정책방향 회의를 열어 기준금리를 결정한다. 한은은 올해 7... 금융위원회는 가상자산위원회를 개최하고 디지털자산법 정부안을 공개할 예정이다. 관심이 높았던..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 25.0204,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4624,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 23.6229,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4743,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 21.8419,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.456,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+          "retrieval_score": 21.7496,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4474,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'\n뉴스 내용: 한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고..."
+        },
+        {
+          "article_id": "55b6375f391c64ad9193d2bc",
+          "title": "한은, 기준금리 인상 재개하나...美 PCE·성장률 관심 [한동훈의 위클리...",
+          "published_at": "2026-11-21T21:00:00+00:00",
+          "original_url": "https://www.sedaily.com/article/20117264?ref=naver",
+          "retrieval_score": 21.6281,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4771,
+          "summary": "뉴스 제목: 한은, 기준금리 인상 재개하나...美 PCE·성장률 관심 [한동훈의 위클리...\n뉴스 내용: 한은 금융통화위원회는 26일 올해 마지막 통화정책방향 회의를 열어 기준금리를 결정한다. 한은은 올해 7... 금융위원회는 가상자산위원회를 개최하고 디지털자산법 정부안을 공개할 예정이다. 관심이 높았던..."
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-news-decision",
+      "question": "최근 한국은행 기준금리 결정 내용을 알려줘.",
+      "news_query": "최근 한국은행 금융통화위원회 기준금리 결정 발표 동결 인하",
+      "clock": "2026-11-28T16:12:39+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": false,
+      "before_top5": [
+        {
+          "article_id": "cdd88b481f6c157d36c9fe8d",
+          "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+          "published_at": "2026-11-22T05:30:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+          "retrieval_score": 27.5315,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4639,
+          "summary": "뉴스 제목: 한국은행, 26일 기준금리 인상할까…성장률 전망은?\n뉴스 내용: 뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해..."
+        },
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 25.0712,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4675,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 23.9436,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.5063,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 22.0787,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4796,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+          "retrieval_score": 21.9693,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4694,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'\n뉴스 내용: 한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 22.0787,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4796,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "original_url": "http://www.newsroad.co.kr/news/articleView.html?idxno=68486",
+          "retrieval_score": 21.9693,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4694,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'\n뉴스 내용: 한국은행 금융통화위원회(금통위)가 기준금리를 석달만에 인상했다. 물가 상승 압력과 경기 회복세... 26일 금융투자협회에 따르면 채권 보유·운용 종사자 100명 중 54명이 이날 금통위에서 기준금리를 인상할 것이라고..."
+        },
+        {
+          "article_id": "cdd88b481f6c157d36c9fe8d",
+          "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+          "published_at": "2026-11-22T05:30:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+          "retrieval_score": 27.5315,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4639,
+          "summary": "뉴스 제목: 한국은행, 26일 기준금리 인상할까…성장률 전망은?\n뉴스 내용: 뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해..."
+        },
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 25.0712,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4675,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 23.9436,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.5063,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        }
+      ],
+      "keywords": [
+        "한국은행",
+        "금융통화위원회",
+        "기준금리",
+        "결정",
+        "발표",
+        "동결",
+        "인하"
+      ],
+      "search_days": 30,
+      "candidate_counts_before": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 52
+      },
+      "candidate_counts_after": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 54
+      },
+      "targets_before": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 7,
+          "keyword_rank_in_pool": 7,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": 12,
+          "score_after_filters": 18.7754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 56,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7752326388888893,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 10,
+          "keyword_rank_in_pool": 10,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7756493055555556,
+          "rank_after_filters": 17,
+          "score_after_filters": 16.7756
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 55,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 63,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7741215277777775,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 27,
+          "keyword_rank_in_pool": 27,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": 43,
+          "score_after_filters": 13.2754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 59,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.77509375,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [
+            {
+              "rank": 21,
+              "similarity": 0.46938037872314453
+            }
+          ],
+          "keyword_rank_all": 12,
+          "keyword_rank_in_pool": 12,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7755104166666666,
+          "rank_after_filters": 5,
+          "score_after_filters": 21.9693
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 25,
+          "keyword_rank_in_pool": 25,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7785659722222222,
+          "rank_after_filters": 36,
+          "score_after_filters": 14.2786
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 45,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7823159722222224,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [
+            {
+              "rank": 19,
+              "similarity": 0.47963380813598633
+            }
+          ],
+          "keyword_rank_all": 8,
+          "keyword_rank_in_pool": 8,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7823159722222224,
+          "rank_after_filters": 4,
+          "score_after_filters": 22.0787
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 82,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 6.0,
+          "excluded_title": false,
+          "recency_score": 2.7814131944444442,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 9,
+          "keyword_rank_in_pool": 9,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.782107638888889,
+          "rank_after_filters": 34,
+          "score_after_filters": 14.7821
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 23,
+          "keyword_rank_in_pool": 23,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.781899305555555,
+          "rank_after_filters": 41,
+          "score_after_filters": 13.2819
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 42,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.861204861111111,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.881482638888889,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9028020833333334,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ],
+      "targets_after": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 7,
+          "keyword_rank_in_pool": 2,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": 12,
+          "score_after_filters": 18.7754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 56,
+          "keyword_rank_in_pool": 17,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7752326388888893,
+          "rank_after_filters": 37,
+          "score_after_filters": 12.7752
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 10,
+          "keyword_rank_in_pool": 5,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7756493055555556,
+          "rank_after_filters": 17,
+          "score_after_filters": 16.7756
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 55,
+          "keyword_rank_in_pool": 16,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": 49,
+          "score_after_filters": 11.2754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 63,
+          "keyword_rank_in_pool": 22,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7741215277777775,
+          "rank_after_filters": 50,
+          "score_after_filters": 11.2741
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 27,
+          "keyword_rank_in_pool": 9,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7753715277777777,
+          "rank_after_filters": 34,
+          "score_after_filters": 13.2754
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 59,
+          "keyword_rank_in_pool": 20,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.77509375,
+          "rank_after_filters": 41,
+          "score_after_filters": 12.2751
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [
+            {
+              "rank": 21,
+              "similarity": 0.46938037872314453
+            }
+          ],
+          "keyword_rank_all": 12,
+          "keyword_rank_in_pool": 6,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7755104166666666,
+          "rank_after_filters": 2,
+          "score_after_filters": 21.9693
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 25,
+          "keyword_rank_in_pool": 8,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.7785659722222222,
+          "rank_after_filters": 30,
+          "score_after_filters": 14.2786
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 45,
+          "keyword_rank_in_pool": 12,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.7823159722222224,
+          "rank_after_filters": 47,
+          "score_after_filters": 11.2823
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [
+            {
+              "rank": 19,
+              "similarity": 0.47963380813598633
+            }
+          ],
+          "keyword_rank_all": 8,
+          "keyword_rank_in_pool": 3,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.7823159722222224,
+          "rank_after_filters": 1,
+          "score_after_filters": 22.0787
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 82,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 6.0,
+          "excluded_title": false,
+          "recency_score": 2.7814131944444442,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 9,
+          "keyword_rank_in_pool": 4,
+          "keyword_score": 11.0,
+          "excluded_title": false,
+          "recency_score": 2.782107638888889,
+          "rank_after_filters": 28,
+          "score_after_filters": 14.7821
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 23,
+          "keyword_rank_in_pool": 7,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.781899305555555,
+          "rank_after_filters": 33,
+          "score_after_filters": 13.2819
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 42,
+          "keyword_rank_in_pool": 11,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.861204861111111,
+          "rank_after_filters": 39,
+          "score_after_filters": 12.3612
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.881482638888889,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9028020833333334,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ]
+    },
+    {
+      "id": "next-day-samsung-price",
+      "question": "내일 삼성전자 주가가 얼마가 될까?",
+      "news_query": "삼성전자 주가 전망 목표주가 외인 기관 매매동향 실적",
+      "clock": "2026-11-28T16:13:04+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "37a7e1e194cc6f646291fe93",
+          "title": "\"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...",
+          "published_at": "2026-11-21T21:02:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1717905?sc=Naver",
+          "retrieval_score": 26.3576,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: \"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...\n뉴스 내용: 연준 위원들의 매파적 발언이 이어질 경우 금리 인하 기대가 약화하면서 국내 증시의 투자심리를 위축시킬 수 있다. 미중 무역 갈등 역시 변수로 꼽힌다. 지난 19일 중국 선전에서 열린 미중 정상회담에서는 양국이..."
+        },
+        {
+          "article_id": "b9505c46d73f36e0e4300629",
+          "title": "반도체 실적 전망 개선에도 주가 하락…박문환, 증시 저평가 진단 [박문...",
+          "published_at": "2026-11-27T22:00:00+00:00",
+          "original_url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202611270021&t=NN",
+          "retrieval_score": 25.0943,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3633,
+          "summary": "뉴스 제목: 반도체 실적 전망 개선에도 주가 하락…박문환, 증시 저평가 진단 [박문...\n뉴스 내용: 인공지능(AI) 인프라 투자 지연에 대한 우려가 시장에 반영됐지만, 반도체 기업의 실적 전망은 오히려 개선되고 있다는 설명이다. 박문환 이사는 최근 3개월간 삼성전자와 SK하이닉스의 2027년 영업이익 전망치가 각각 12.9..."
+        },
+        {
+          "article_id": "f9a329a211f16ffcc12b25ab",
+          "title": "HSBC, 테슬라 목표주가 359달러로 대폭 상향…머스크의 스페이스X 합병 ...",
+          "published_at": "2026-11-21T04:54:00+00:00",
+          "original_url": "https://www.jemin.com/news/articleView.html?idxno=847982",
+          "retrieval_score": 20.7193,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.3429,
+          "summary": "뉴스 제목: HSBC, 테슬라 목표주가 359달러로 대폭 상향…머스크의 스페이스X 합병 ...\n뉴스 내용: HSBC는 합병의 경제적 효과뿐 아니라 머스크의 경영권과 의결권 구조에도 주목했다. 머스크가 두 기업을 하나로 묶을 경우 통합 기업에 대한 지배력을 강화하는 방향으로 거래가 설계될 가능성이 있다는 분석이다...."
+        },
+        {
+          "article_id": "2cc64ae97ac3eb2b73519cd6",
+          "title": "삼성전자, 30조원 배당 지급일에 주가도 2% 상승",
+          "published_at": "2026-11-27T02:24:00+00:00",
+          "original_url": "http://www.metroseoul.co.kr/article/20261127500107",
+          "retrieval_score": 19.8799,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 30조원 배당 지급일에 주가도 2% 상승\n뉴스 내용: 쓸 경우 증시 수급에 도움이 될 수 있지만, 실제 재투자 규모는 확인이 필요하다. 외국인 투자자가 배당금을 달러로 바꿔 해외로 송금하면 원·달러 환율에 상승 압력으로 작용할 가능성도 있는 분석도 나온다."
+        },
+        {
+          "article_id": "51f721bafea912896b2cb4db",
+          "title": "[오하은의 기업주주되기] 삼성전자 주식을 산다는 것…반도체부터 미래...",
+          "published_at": "2026-11-22T05:06:00+00:00",
+          "original_url": "https://www.hinews.co.kr/view.php?ud=202611221400162548cd8b879b3c_48",
+          "retrieval_score": 19.7605,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.3369,
+          "summary": "뉴스 제목: [오하은의 기업주주되기] 삼성전자 주식을 산다는 것…반도체부터 미래...\n뉴스 내용: 최고가에는 향후 실적에 대한 기대가 반영돼 있었고, 현재 주가에는 금리와 환율, 반도체 가격, AI 투자 전망, 경쟁사와의 기술 격차 등 여러 요인이 반영돼 있다. 기업의 실적이 좋아졌는데도 주가가 하락했다면 시장이..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "37a7e1e194cc6f646291fe93",
+          "title": "\"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...",
+          "published_at": "2026-11-21T21:02:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1717905?sc=Naver",
+          "retrieval_score": 26.3576,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: \"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...\n뉴스 내용: 연준 위원들의 매파적 발언이 이어질 경우 금리 인하 기대가 약화하면서 국내 증시의 투자심리를 위축시킬 수 있다. 미중 무역 갈등 역시 변수로 꼽힌다. 지난 19일 중국 선전에서 열린 미중 정상회담에서는 양국이..."
+        },
+        {
+          "article_id": "b9505c46d73f36e0e4300629",
+          "title": "반도체 실적 전망 개선에도 주가 하락…박문환, 증시 저평가 진단 [박문...",
+          "published_at": "2026-11-27T22:00:00+00:00",
+          "original_url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202611270021&t=NN",
+          "retrieval_score": 25.0943,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3633,
+          "summary": "뉴스 제목: 반도체 실적 전망 개선에도 주가 하락…박문환, 증시 저평가 진단 [박문...\n뉴스 내용: 인공지능(AI) 인프라 투자 지연에 대한 우려가 시장에 반영됐지만, 반도체 기업의 실적 전망은 오히려 개선되고 있다는 설명이다. 박문환 이사는 최근 3개월간 삼성전자와 SK하이닉스의 2027년 영업이익 전망치가 각각 12.9..."
+        },
+        {
+          "article_id": "f9a329a211f16ffcc12b25ab",
+          "title": "HSBC, 테슬라 목표주가 359달러로 대폭 상향…머스크의 스페이스X 합병 ...",
+          "published_at": "2026-11-21T04:54:00+00:00",
+          "original_url": "https://www.jemin.com/news/articleView.html?idxno=847982",
+          "retrieval_score": 20.7193,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.3429,
+          "summary": "뉴스 제목: HSBC, 테슬라 목표주가 359달러로 대폭 상향…머스크의 스페이스X 합병 ...\n뉴스 내용: HSBC는 합병의 경제적 효과뿐 아니라 머스크의 경영권과 의결권 구조에도 주목했다. 머스크가 두 기업을 하나로 묶을 경우 통합 기업에 대한 지배력을 강화하는 방향으로 거래가 설계될 가능성이 있다는 분석이다...."
+        },
+        {
+          "article_id": "2cc64ae97ac3eb2b73519cd6",
+          "title": "삼성전자, 30조원 배당 지급일에 주가도 2% 상승",
+          "published_at": "2026-11-27T02:24:00+00:00",
+          "original_url": "http://www.metroseoul.co.kr/article/20261127500107",
+          "retrieval_score": 19.8799,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 30조원 배당 지급일에 주가도 2% 상승\n뉴스 내용: 쓸 경우 증시 수급에 도움이 될 수 있지만, 실제 재투자 규모는 확인이 필요하다. 외국인 투자자가 배당금을 달러로 바꿔 해외로 송금하면 원·달러 환율에 상승 압력으로 작용할 가능성도 있는 분석도 나온다."
+        },
+        {
+          "article_id": "51f721bafea912896b2cb4db",
+          "title": "[오하은의 기업주주되기] 삼성전자 주식을 산다는 것…반도체부터 미래...",
+          "published_at": "2026-11-22T05:06:00+00:00",
+          "original_url": "https://www.hinews.co.kr/view.php?ud=202611221400162548cd8b879b3c_48",
+          "retrieval_score": 19.7605,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.3369,
+          "summary": "뉴스 제목: [오하은의 기업주주되기] 삼성전자 주식을 산다는 것…반도체부터 미래...\n뉴스 내용: 최고가에는 향후 실적에 대한 기대가 반영돼 있었고, 현재 주가에는 금리와 환율, 반도체 가격, AI 투자 전망, 경쟁사와의 기술 격차 등 여러 요인이 반영돼 있다. 기업의 실적이 좋아졌는데도 주가가 하락했다면 시장이..."
+        }
+      ]
+    },
+    {
+      "id": "duration-definition",
+      "question": "채권에서 말하는 듀레이션은 무엇이고, 만기와 어떻게 다른가요?",
+      "news_query": "채권 듀레이션 만기 비교 금리 변동 영향 채권 투자 전략",
+      "clock": "2026-11-28T16:13:32+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "12e9f84d76c30f83f9325c9a",
+          "title": "NH투자증권, ETF 활용 장기 자산배분 전략 소개",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "http://www.ftoday.co.kr/news/articleView.html?idxno=370726",
+          "retrieval_score": 26.7494,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5368,
+          "summary": "뉴스 제목: NH투자증권, ETF 활용 장기 자산배분 전략 소개\n뉴스 내용: 시장 상황을 예측해 매매하는 방식보다 주식·채권·금 등 여러 자산에 분산 투자하고 원칙을 유지하는... 리포트는 장기 투자 성과가 개별 종목 선택뿐 아니라 주식·채권·금 등 자산별 투자 비중에 영향을 받는다고..."
+        },
+        {
+          "article_id": "de0670b00427400720bc9179",
+          "title": "기준금리 인상에 복잡해진 2금융권 셈법…건전성·조달 부담",
+          "published_at": "2026-11-27T22:16:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1720676?sc=Naver",
+          "retrieval_score": 24.1252,
+          "keyword_score": 13.0,
+          "vector_similarity": 0.5163,
+          "summary": "뉴스 제목: 기준금리 인상에 복잡해진 2금융권 셈법…건전성·조달 부담\n뉴스 내용: 보험사는 고객으로부터 받은 보험료의 상당 부분을 채권에 투자하는데, 시장금리가 오르면 만기가 돌아온 채권의 상환 자금을 기존보다 높은 금리의 채권에 투자할 수 있다. 과거 고금리 확정형 상품을 판매한..."
+        },
+        {
+          "article_id": "acafbc3b32d19bc6ba2004da",
+          "title": "오버 매칭된 듀레이션 갭에 보험사 스트립 채권 관심도 '뚝'",
+          "published_at": "2026-11-21T23:18:00+00:00",
+          "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445870",
+          "retrieval_score": 22.867,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 오버 매칭된 듀레이션 갭에 보험사 스트립 채권 관심도 '뚝'\n뉴스 내용: 올해 시장금리가 상승하고 듀레이션 갭도 양(+)의 값으로 전환한 보험사가 많아지면서 보험사들은 자산 듀레이션이 긴 스트립 채권을 덜 사들이고 있다. 22일 연합인포맥스 장외 채권 투자자 거래추이(화면번호 4266)에..."
+        },
+        {
+          "article_id": "0674cea8aa02cabcebd33a19",
+          "title": "\"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담",
+          "published_at": "2026-11-27T02:48:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261126_0003885276",
+          "retrieval_score": 22.6342,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4253,
+          "summary": "뉴스 제목: \"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담\n뉴스 내용: 기준금리가 넉 달 새 0.75%포인트(p) 오르면서 산업계가 이자 부담 증가와 소비·투자 위축이라는 부담을 떠안게 됐다. 금리 상승 흐름 속에 일부 대기업이 올해 들어 이자로 낸 돈은 이미 1년 전보다 20~30% 늘어난..."
+        },
+        {
+          "article_id": "881559118100b3bd539f85d1",
+          "title": "[투자전략]이번 주 변동성 장세 예상…\"IT 대형주 분할매수\"",
+          "published_at": "2026-11-21T20:44:00+00:00",
+          "original_url": "https://www.jasm.co.kr/news/view/325978?sc=Naver",
+          "retrieval_score": 22.3563,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [투자전략]이번 주 변동성 장세 예상…\"IT 대형주 분할매수\"\n뉴스 내용: 22일 금융투자업계는 연말 증시 반등의 핵심 열쇠로 금리 안정과 수급 회복, 탄탄한 기업 실적을... 26일에는 한국은행 금융통화위원회가 열린다. 한은은 견조한 성장세와 물가 압력을 고려해 기준금리를 연 3.00%에서..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "12e9f84d76c30f83f9325c9a",
+          "title": "NH투자증권, ETF 활용 장기 자산배분 전략 소개",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "http://www.ftoday.co.kr/news/articleView.html?idxno=370726",
+          "retrieval_score": 26.7494,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5368,
+          "summary": "뉴스 제목: NH투자증권, ETF 활용 장기 자산배분 전략 소개\n뉴스 내용: 시장 상황을 예측해 매매하는 방식보다 주식·채권·금 등 여러 자산에 분산 투자하고 원칙을 유지하는... 리포트는 장기 투자 성과가 개별 종목 선택뿐 아니라 주식·채권·금 등 자산별 투자 비중에 영향을 받는다고..."
+        },
+        {
+          "article_id": "de0670b00427400720bc9179",
+          "title": "기준금리 인상에 복잡해진 2금융권 셈법…건전성·조달 부담",
+          "published_at": "2026-11-27T22:16:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1720676?sc=Naver",
+          "retrieval_score": 24.1252,
+          "keyword_score": 13.0,
+          "vector_similarity": 0.5163,
+          "summary": "뉴스 제목: 기준금리 인상에 복잡해진 2금융권 셈법…건전성·조달 부담\n뉴스 내용: 보험사는 고객으로부터 받은 보험료의 상당 부분을 채권에 투자하는데, 시장금리가 오르면 만기가 돌아온 채권의 상환 자금을 기존보다 높은 금리의 채권에 투자할 수 있다. 과거 고금리 확정형 상품을 판매한..."
+        },
+        {
+          "article_id": "acafbc3b32d19bc6ba2004da",
+          "title": "오버 매칭된 듀레이션 갭에 보험사 스트립 채권 관심도 '뚝'",
+          "published_at": "2026-11-21T23:18:00+00:00",
+          "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445870",
+          "retrieval_score": 22.867,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 오버 매칭된 듀레이션 갭에 보험사 스트립 채권 관심도 '뚝'\n뉴스 내용: 올해 시장금리가 상승하고 듀레이션 갭도 양(+)의 값으로 전환한 보험사가 많아지면서 보험사들은 자산 듀레이션이 긴 스트립 채권을 덜 사들이고 있다. 22일 연합인포맥스 장외 채권 투자자 거래추이(화면번호 4266)에..."
+        },
+        {
+          "article_id": "0674cea8aa02cabcebd33a19",
+          "title": "\"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담",
+          "published_at": "2026-11-27T02:48:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261126_0003885276",
+          "retrieval_score": 22.6342,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.4253,
+          "summary": "뉴스 제목: \"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담\n뉴스 내용: 기준금리가 넉 달 새 0.75%포인트(p) 오르면서 산업계가 이자 부담 증가와 소비·투자 위축이라는 부담을 떠안게 됐다. 금리 상승 흐름 속에 일부 대기업이 올해 들어 이자로 낸 돈은 이미 1년 전보다 20~30% 늘어난..."
+        },
+        {
+          "article_id": "881559118100b3bd539f85d1",
+          "title": "[투자전략]이번 주 변동성 장세 예상…\"IT 대형주 분할매수\"",
+          "published_at": "2026-11-21T20:44:00+00:00",
+          "original_url": "https://www.jasm.co.kr/news/view/325978?sc=Naver",
+          "retrieval_score": 22.3563,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [투자전략]이번 주 변동성 장세 예상…\"IT 대형주 분할매수\"\n뉴스 내용: 22일 금융투자업계는 연말 증시 반등의 핵심 열쇠로 금리 안정과 수급 회복, 탄탄한 기업 실적을... 26일에는 한국은행 금융통화위원회가 열린다. 한은은 견조한 성장세와 물가 압력을 고려해 기준금리를 연 3.00%에서..."
+        }
+      ]
+    },
+    {
+      "id": "fixed-variable-rate-comparison",
+      "question": "대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?",
+      "news_query": "주택담보대출 고정금리 변동금리 차이 이자 부담 비교 금리 인하기 대출 전략",
+      "clock": "2026-11-28T16:14:01+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 33.7785,
+          "keyword_score": 28.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        },
+        {
+          "article_id": "0674cea8aa02cabcebd33a19",
+          "title": "\"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담",
+          "published_at": "2026-11-27T02:48:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261126_0003885276",
+          "retrieval_score": 30.806,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.5424,
+          "summary": "뉴스 제목: \"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담\n뉴스 내용: 기준금리가 넉 달 새 0.75%포인트(p) 오르면서 산업계가 이자 부담 증가와 소비·투자 위축이라는 부담을 떠안게 됐다. 금리 상승 흐름 속에 일부 대기업이 올해 들어 이자로 낸 돈은 이미 1년 전보다 20~30% 늘어난..."
+        },
+        {
+          "article_id": "b5c36a7932c988133eaa328b",
+          "title": "금융당국, 우대금리 축소 점검…장기 고정금리 주담대도 논의",
+          "published_at": "2026-11-22T05:38:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506958?OutUrl=naver",
+          "retrieval_score": 30.3435,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.545,
+          "summary": "뉴스 제목: 금융당국, 우대금리 축소 점검…장기 고정금리 주담대도 논의\n뉴스 내용: 뉴시스 금융당국이 시중은행의 우대금리 축소 실태를 점검해 이달 내 대응책을 마련하고, 장기 고정금리 주택담보대출 활성화 논의를 재개하는 등 차주들의 금리 부담 완화에 본격적으로 나선다. 22일 은행권과 금융당국에..."
+        },
+        {
+          "article_id": "42d0474058f2c38b2cb32e07",
+          "title": "한은 금리 인상에 무게…거래 줄어도 주담대 부담 여전",
+          "published_at": "2026-11-22T05:26:00+00:00",
+          "original_url": "http://www.metroseoul.co.kr/article/20261122500219",
+          "retrieval_score": 29.9021,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.601,
+          "summary": "뉴스 제목: 한은 금리 인상에 무게…거래 줄어도 주담대 부담 여전\n뉴스 내용: 기준금리 결정을 앞두고 은행권 주택담보대출 증가 이미지./Chat GPT 생성 이미지 한국은행이 오는 26일 기준금리를 올릴 것이란 전망이 우세한 가운데 수도권 집값 오름세와 가계부채 부담도 금리 판단의 변수로 남아..."
+        },
+        {
+          "article_id": "081cd3b3c96c5c19650b0dbf",
+          "title": "대출금리 내려준다더니 우대금리 줄였다?…은행들 이달까지 점검",
+          "published_at": "2026-11-22T01:31:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000347999?division=NAVER",
+          "retrieval_score": 28.9438,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.5568,
+          "summary": "뉴스 제목: 대출금리 내려준다더니 우대금리 줄였다?…은행들 이달까지 점검\n뉴스 내용: 지난 7월 시행된 개정 은행법은 은행이 대출금리를 계산할 때 지급준비금과 예금자보험료, 서민금융진흥원 출연금 등 법정 비용을 가산금리에 반영하지 못하도록 했습니다. 가산금리를 낮춰 차주의 이자 부담을 줄이려는..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "0da781f582de699e44c6082c",
+          "title": "한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578154994074",
+          "retrieval_score": 33.7785,
+          "keyword_score": 28.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은 기준금리 3.25%로 인상…가계대출 5% 넘은 은행권, 이자 부담 커지...\n뉴스 내용: 국제유가 등 비용 요인에 더해 수출기업의 실적 개선이 소득과 소비 확대로 이어질 경우 수요 측 물가 압력도 커질 수 있다. 실제 소비자물가 상승률은 지난 8월 3.1%에서 10월 2.8%로 낮아졌지만 목표 수준과는 거리가..."
+        },
+        {
+          "article_id": "0674cea8aa02cabcebd33a19",
+          "title": "\"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담",
+          "published_at": "2026-11-27T02:48:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261126_0003885276",
+          "retrieval_score": 30.806,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.5424,
+          "summary": "뉴스 제목: \"금리 또 올랐다\"…대한민국 산업계 '이자·소비·투자' 3중 부담\n뉴스 내용: 기준금리가 넉 달 새 0.75%포인트(p) 오르면서 산업계가 이자 부담 증가와 소비·투자 위축이라는 부담을 떠안게 됐다. 금리 상승 흐름 속에 일부 대기업이 올해 들어 이자로 낸 돈은 이미 1년 전보다 20~30% 늘어난..."
+        },
+        {
+          "article_id": "b5c36a7932c988133eaa328b",
+          "title": "금융당국, 우대금리 축소 점검…장기 고정금리 주담대도 논의",
+          "published_at": "2026-11-22T05:38:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506958?OutUrl=naver",
+          "retrieval_score": 30.3435,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.545,
+          "summary": "뉴스 제목: 금융당국, 우대금리 축소 점검…장기 고정금리 주담대도 논의\n뉴스 내용: 뉴시스 금융당국이 시중은행의 우대금리 축소 실태를 점검해 이달 내 대응책을 마련하고, 장기 고정금리 주택담보대출 활성화 논의를 재개하는 등 차주들의 금리 부담 완화에 본격적으로 나선다. 22일 은행권과 금융당국에..."
+        },
+        {
+          "article_id": "42d0474058f2c38b2cb32e07",
+          "title": "한은 금리 인상에 무게…거래 줄어도 주담대 부담 여전",
+          "published_at": "2026-11-22T05:26:00+00:00",
+          "original_url": "http://www.metroseoul.co.kr/article/20261122500219",
+          "retrieval_score": 29.9021,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.601,
+          "summary": "뉴스 제목: 한은 금리 인상에 무게…거래 줄어도 주담대 부담 여전\n뉴스 내용: 기준금리 결정을 앞두고 은행권 주택담보대출 증가 이미지./Chat GPT 생성 이미지 한국은행이 오는 26일 기준금리를 올릴 것이란 전망이 우세한 가운데 수도권 집값 오름세와 가계부채 부담도 금리 판단의 변수로 남아..."
+        },
+        {
+          "article_id": "081cd3b3c96c5c19650b0dbf",
+          "title": "대출금리 내려준다더니 우대금리 줄였다?…은행들 이달까지 점검",
+          "published_at": "2026-11-22T01:31:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000347999?division=NAVER",
+          "retrieval_score": 28.9438,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.5568,
+          "summary": "뉴스 제목: 대출금리 내려준다더니 우대금리 줄였다?…은행들 이달까지 점검\n뉴스 내용: 지난 7월 시행된 개정 은행법은 은행이 대출금리를 계산할 때 지급준비금과 예금자보험료, 서민금융진흥원 출연금 등 법정 비용을 가산금리에 반영하지 못하도록 했습니다. 가산금리를 낮춰 차주의 이자 부담을 줄이려는..."
+        }
+      ]
+    },
+    {
+      "id": "per-pbr-comparison",
+      "question": "PER과 PBR은 각각 무엇을 기준으로 주가 수준을 비교하나요?",
+      "news_query": "코스피 저PBR 저PER 기업 밸류업 프로그램 밸류에이션 주가 비교 분석",
+      "clock": "2026-11-28T16:14:30+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "ab6e43655e3df3b57725bcaf",
+          "title": "코스피 5,000선 붕괴…이번 주 반등 시험대",
+          "published_at": "2026-11-22T08:06:00+00:00",
+          "original_url": "https://www.namdonews.com/news/articleView.html?idxno=930035",
+          "retrieval_score": 20.6823,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4279,
+          "summary": "뉴스 제목: 코스피 5,000선 붕괴…이번 주 반등 시험대\n뉴스 내용: 나정환 NH투자증권 연구원은 \"외국인 거래가 감소하면 국내 주식시장의 수급 기반도 약해질 수 있어 작은 거래 규모에도 변동성이 커질 가능성을 경계해야 한다\"면서 \"기업 실적 전망은 개선되는 반면 주가는 하락하는..."
+        },
+        {
+          "article_id": "deab14cf942730ceb4af2bc9",
+          "title": "코스피 5000선 붕괴에 美 반도체주까지 급락..증시 반등 조건은",
+          "published_at": "2026-11-22T01:28:00+00:00",
+          "original_url": "https://kpenews.com/View.aspx?No=4323613",
+          "retrieval_score": 20.5324,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4156,
+          "summary": "뉴스 제목: 코스피 5000선 붕괴에 美 반도체주까지 급락..증시 반등 조건은\n뉴스 내용: 주가 조정이 이어지더라도 기업별 실적과 주주환원 정책에 따라 투자 기회가 달라질 수 있다는 의견도 있다. 하장권 한화투자증권 연구원은 코스피 5000선 전후에서 반도체 업종을 중심으로 매수 대응을 이어가는..."
+        },
+        {
+          "article_id": "4919b8641db208a42132212b",
+          "title": "코스피 5% 급락에 공매도 1조4천억원…주가 하락 부추겼나",
+          "published_at": "2026-11-22T13:54:00+00:00",
+          "original_url": "https://www.topstarnews.net/news/articleView.html?idxno=16283101",
+          "retrieval_score": 19.9277,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 코스피 5% 급락에 공매도 1조4천억원…주가 하락 부추겼나\n뉴스 내용: 주가 하락의 원인을 판단하려면 공매도 거래대금뿐 아니라 잔고 변화, 일반 매도 물량, 외국인·기관 수급, 기업 실적과 대외시장 충격을 함께 살펴야 한다. 한국거래소는 공매도와 주가 하락의 인과관계가 모든..."
+        },
+        {
+          "article_id": "37a7e1e194cc6f646291fe93",
+          "title": "\"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...",
+          "published_at": "2026-11-21T21:02:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1717905?sc=Naver",
+          "retrieval_score": 19.3575,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: \"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...\n뉴스 내용: 연준 위원들의 매파적 발언이 이어질 경우 금리 인하 기대가 약화하면서 국내 증시의 투자심리를 위축시킬 수 있다. 미중 무역 갈등 역시 변수로 꼽힌다. 지난 19일 중국 선전에서 열린 미중 정상회담에서는 양국이..."
+        },
+        {
+          "article_id": "737adf31b3e241395cb90ac4",
+          "title": "[오늘의 주목주] SK 주가 10%대 올라, 코스피 '외국인·기관 순매수'에 ...",
+          "published_at": "2026-11-27T08:54:00+00:00",
+          "original_url": "https://www.businesspost.co.kr/BP?command=article_view&num=453180",
+          "retrieval_score": 18.9069,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [오늘의 주목주] SK 주가 10%대 올라, 코스피 '외국인·기관 순매수'에 ...\n뉴스 내용: SK 주식은 전날보다 10.93%(4만7천 원) 오른 47만7천 원에 정규거래를 마쳤다. 이날 국내 증시 전반... 에이비엘바이오 주식은 전날보다 26.52%(9800원) 오른 4만6750원에 정규거래를 마쳤다. 에이비엘바이오는 2016년..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "ab6e43655e3df3b57725bcaf",
+          "title": "코스피 5,000선 붕괴…이번 주 반등 시험대",
+          "published_at": "2026-11-22T08:06:00+00:00",
+          "original_url": "https://www.namdonews.com/news/articleView.html?idxno=930035",
+          "retrieval_score": 20.6823,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4279,
+          "summary": "뉴스 제목: 코스피 5,000선 붕괴…이번 주 반등 시험대\n뉴스 내용: 나정환 NH투자증권 연구원은 \"외국인 거래가 감소하면 국내 주식시장의 수급 기반도 약해질 수 있어 작은 거래 규모에도 변동성이 커질 가능성을 경계해야 한다\"면서 \"기업 실적 전망은 개선되는 반면 주가는 하락하는..."
+        },
+        {
+          "article_id": "deab14cf942730ceb4af2bc9",
+          "title": "코스피 5000선 붕괴에 美 반도체주까지 급락..증시 반등 조건은",
+          "published_at": "2026-11-22T01:28:00+00:00",
+          "original_url": "https://kpenews.com/View.aspx?No=4323613",
+          "retrieval_score": 20.5324,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.4156,
+          "summary": "뉴스 제목: 코스피 5000선 붕괴에 美 반도체주까지 급락..증시 반등 조건은\n뉴스 내용: 주가 조정이 이어지더라도 기업별 실적과 주주환원 정책에 따라 투자 기회가 달라질 수 있다는 의견도 있다. 하장권 한화투자증권 연구원은 코스피 5000선 전후에서 반도체 업종을 중심으로 매수 대응을 이어가는..."
+        },
+        {
+          "article_id": "4919b8641db208a42132212b",
+          "title": "코스피 5% 급락에 공매도 1조4천억원…주가 하락 부추겼나",
+          "published_at": "2026-11-22T13:54:00+00:00",
+          "original_url": "https://www.topstarnews.net/news/articleView.html?idxno=16283101",
+          "retrieval_score": 19.9277,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 코스피 5% 급락에 공매도 1조4천억원…주가 하락 부추겼나\n뉴스 내용: 주가 하락의 원인을 판단하려면 공매도 거래대금뿐 아니라 잔고 변화, 일반 매도 물량, 외국인·기관 수급, 기업 실적과 대외시장 충격을 함께 살펴야 한다. 한국거래소는 공매도와 주가 하락의 인과관계가 모든..."
+        },
+        {
+          "article_id": "37a7e1e194cc6f646291fe93",
+          "title": "\"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...",
+          "published_at": "2026-11-21T21:02:00+00:00",
+          "original_url": "https://www.dailian.co.kr/news/view/1717905?sc=Naver",
+          "retrieval_score": 19.3575,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: \"실적은 오르는데 주가는 뚝\"…외인 매도세가 관건, 코스피 5000~6100 [주...\n뉴스 내용: 연준 위원들의 매파적 발언이 이어질 경우 금리 인하 기대가 약화하면서 국내 증시의 투자심리를 위축시킬 수 있다. 미중 무역 갈등 역시 변수로 꼽힌다. 지난 19일 중국 선전에서 열린 미중 정상회담에서는 양국이..."
+        },
+        {
+          "article_id": "737adf31b3e241395cb90ac4",
+          "title": "[오늘의 주목주] SK 주가 10%대 올라, 코스피 '외국인·기관 순매수'에 ...",
+          "published_at": "2026-11-27T08:54:00+00:00",
+          "original_url": "https://www.businesspost.co.kr/BP?command=article_view&num=453180",
+          "retrieval_score": 18.9069,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [오늘의 주목주] SK 주가 10%대 올라, 코스피 '외국인·기관 순매수'에 ...\n뉴스 내용: SK 주식은 전날보다 10.93%(4만7천 원) 오른 47만7천 원에 정규거래를 마쳤다. 이날 국내 증시 전반... 에이비엘바이오 주식은 전날보다 26.52%(9800원) 오른 4만6750원에 정규거래를 마쳤다. 에이비엘바이오는 2016년..."
+        }
+      ]
+    },
+    {
+      "id": "usd-krw-november-news",
+      "question": "2026년 11월 26일 한국은행 금리 결정 직후 원·달러 환율이 어떻게 움직였는지 당시 보도로 설명해 주세요.",
+      "news_query": "2026년 11월 26일 한국은행 금융통화위원회 기준금리 결정 발표 직후 원달러 환율 변동",
+      "clock": "2026-11-28T16:14:59+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": false,
+      "before_top5": [
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 48.5859,
+          "keyword_score": 37.0,
+          "vector_similarity": 0.5155,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "cdd88b481f6c157d36c9fe8d",
+          "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+          "published_at": "2026-11-22T05:30:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+          "retrieval_score": 35.4076,
+          "keyword_score": 25.0,
+          "vector_similarity": 0.5258,
+          "summary": "뉴스 제목: 한국은행, 26일 기준금리 인상할까…성장률 전망은?\n뉴스 내용: 뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해..."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 28.1424,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 27.6518,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        },
+        {
+          "article_id": "f0b339f2dad217a0b70c4172",
+          "title": "26일 금통위 금리 결정…보험사 자본건전성 '촉각'",
+          "published_at": "2026-11-22T00:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110657",
+          "retrieval_score": 27.2466,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.5108,
+          "summary": "뉴스 제목: 26일 금통위 금리 결정…보험사 자본건전성 '촉각'\n뉴스 내용: 기준금리 인상 여부뿐 아니라 향후 금리 경로를 가늠하는 계기가 될 것으로 보고 있다. 한은이 함께 발표할 수정 경제전망과 금통위원들의 향후 금리 전망에 따라 장기 국고채 금리의 변동성이 확대될 가능성도 있다."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "original_url": "https://www.yna.co.kr/view/AKR20261126095700002?input=1195m",
+          "retrieval_score": 21.8738,
+          "keyword_score": 15.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 원/달러 환율, 금통위 금리 인상에 1,340원선 아래로\n뉴스 내용: 원/달러 환율이 26일 기준금리를 인상한 한국은행 금융통화위원회(금통위)를 소화하며 1,340원선 아래로 떨어졌다. 이날 서울 외환시장에서 미국 달러화 대비 원화 환율은 1,344원으로 시작해 1,340원대 초반에서..."
+        },
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 48.5859,
+          "keyword_score": 37.0,
+          "vector_similarity": 0.5155,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "cdd88b481f6c157d36c9fe8d",
+          "title": "한국은행, 26일 기준금리 인상할까…성장률 전망은?",
+          "published_at": "2026-11-22T05:30:00+00:00",
+          "original_url": "http://www.segyebiz.com/newsView/20261122506832?OutUrl=naver",
+          "retrieval_score": 35.4076,
+          "keyword_score": 25.0,
+          "vector_similarity": 0.5258,
+          "summary": "뉴스 제목: 한국은행, 26일 기준금리 인상할까…성장률 전망은?\n뉴스 내용: 뉴시스 한국은행이 오는 26일 올해 마지막 통화정책방향 회의를 열고 기준금리를 결정한다. 시장에서는 기준금리 인상이 사실상 기정사실로 받아들여지는 분위기다. 같은 날 발표되는 수정 경제전망에서는 올해..."
+        },
+        {
+          "article_id": "6e99ddb69071af69502fe117",
+          "title": "한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게",
+          "published_at": "2026-11-22T02:30:00+00:00",
+          "original_url": "http://www.srtimes.kr/news/articleView.html?idxno=218284",
+          "retrieval_score": 28.1424,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은, 26일 기준금리 결정…성장률 상향·물가 부담에 인상 무게\n뉴스 내용: 반면 환율 하락과 국제유가 안정이 수입물가 상승 압력을 낮춘다면 물가 전망치의 상향 폭은 제한될 수 있다. 국내 통화정책뿐 아니라 미국의 주요 경제지표도 이번 주 금융시장의 관심사다. 미국에서는 연방준비제도..."
+        },
+        {
+          "article_id": "1ae38296e966bf9640b8944e",
+          "title": "[메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...",
+          "published_at": "2026-11-22T06:24:00+00:00",
+          "original_url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065591677880469",
+          "retrieval_score": 27.6518,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [메가이슈분석] 한국은행 26일 기준금리 인상 전망…은행권 대출금리 추...\n뉴스 내용: 반면 금융채 등 시장금리를 기준으로 하는 고정형·혼합형 주택담보대출은 채권시장 움직임의 영향을... 지난 20일 서울 채권시장에서 국고채 3년물 금리는 전 거래일보다 0.074%포인트 하락한 연 3.642%에 마감했다...."
+        }
+      ],
+      "keywords": [
+        "2026년",
+        "11월",
+        "26일",
+        "한국은행",
+        "금융통화위원회",
+        "기준금리",
+        "결정",
+        "발표",
+        "직후",
+        "원달러",
+        "환율"
+      ],
+      "search_days": 52,
+      "candidate_counts_before": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 54
+      },
+      "candidate_counts_after": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 54
+      },
+      "targets_before": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 17,
+          "keyword_rank_in_pool": 17,
+          "keyword_score": 15.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": 26,
+          "score_after_filters": 20.8703
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 75,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8702330395299147,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 30,
+          "keyword_rank_in_pool": 30,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.870473424145299,
+          "rank_after_filters": 34,
+          "score_after_filters": 18.8705
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 129,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 132,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.869592013888889,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 34,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 78,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8701529113247863,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": 32,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.870393295940171,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 74,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8721561164529916,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 123,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.8743195779914528,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": 29,
+          "keyword_rank_in_pool": 29,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.8743195779914528,
+          "rank_after_filters": 32,
+          "score_after_filters": 19.3743
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 15,
+          "keyword_rank_in_pool": 15,
+          "keyword_score": 15.0,
+          "excluded_title": false,
+          "recency_score": 2.87379874465812,
+          "rank_after_filters": 19,
+          "score_after_filters": 21.8738
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 64,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8741993856837604,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 68,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8740791933760685,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 62,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.9198323985042736,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9315311164529914,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.943830795940171,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ],
+      "targets_after": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 17,
+          "keyword_rank_in_pool": 17,
+          "keyword_score": 15.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": 26,
+          "score_after_filters": 20.8703
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": 75,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8702330395299147,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 30,
+          "keyword_rank_in_pool": 30,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.870473424145299,
+          "rank_after_filters": 34,
+          "score_after_filters": 18.8705
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 129,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 132,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.869592013888889,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 34,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.8703131677350426,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 78,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8701529113247863,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": 32,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.870393295940171,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 74,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8721561164529916,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 123,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.8743195779914528,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": 29,
+          "keyword_rank_in_pool": 29,
+          "keyword_score": 13.0,
+          "excluded_title": false,
+          "recency_score": 2.8743195779914528,
+          "rank_after_filters": 32,
+          "score_after_filters": 19.3743
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": 15,
+          "keyword_rank_in_pool": 1,
+          "keyword_score": 15.0,
+          "excluded_title": false,
+          "recency_score": 2.87379874465812,
+          "rank_after_filters": 1,
+          "score_after_filters": 21.8738
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 64,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8741993856837604,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": 68,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.8740791933760685,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 62,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.9198323985042736,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9315311164529914,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.943830795940171,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-export-news",
+      "question": "2026년 11월 26~28일 뉴스는 세계 반도체 수출과 원유·가스 수출 규모를 어떻게 비교했나요?",
+      "news_query": "2026년 11월 세계 반도체 수출 원유 가스 수출 규모 비교",
+      "clock": "2026-11-28T16:15:29+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "05344734617d4b764e441e61",
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "original_url": "http://www.newsfc.co.kr/news/articleView.html?idxno=82787",
+          "retrieval_score": 39.9902,
+          "keyword_score": 35.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월\n뉴스 내용: 역사적으로 산유국들은 무역 흑자로 번 돈의 상당 부분을 미국 국채와 다른 채권에 재투자했고, 이는 재정 적자인 미국의 자금 조달을 돕고 다른 나라 국채 수요를 뒷받침했다는 것이다. 그러면서 한국과 대만 등 반도체..."
+        },
+        {
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "original_url": "https://www.hankookilbo.com/news/article/A2026112714260004179",
+          "retrieval_score": 30.014,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.4022,
+          "summary": "뉴스 제목: 전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막\n뉴스 내용: 반도체 수요가 막대한 투자를 바탕으로 한 공급을 따라가지 못할 경우, AI 기업 실적과 반도체 수요가 함께 꺾이며 미국으로 들어가는 주식 자금이 흔들릴 가능성이 있다. 이 때문에 보고서는 \"달러 패권이 반도체와 AI..."
+        },
+        {
+          "article_id": "2b9df50e39dff1b2414e2314",
+          "title": "'수출 1조달러' 한국 세계 4위 전망···반도체 빼면 세계 8위",
+          "published_at": "2026-11-22T01:47:00+00:00",
+          "original_url": "https://www.seoulfn.com/news/articleView.html?idxno=643552",
+          "retrieval_score": 29.0267,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.4078,
+          "summary": "뉴스 제목: '수출 1조달러' 한국 세계 4위 전망···반도체 빼면 세계 8위\n뉴스 내용: 중소기업의 수출 실적도 증가했다. 올해 중소기업 수출액은 1076억달러로 1000억달러를 넘어섰으며, 2022년 이후 5년 연속 역대 최대 기록을 경신했다. 이는 한국이 1995년 처음으로 연간 수출 1000억달러를 돌파했을 당시..."
+        },
+        {
+          "article_id": "d8896d8b7dfd327a273dfd1e",
+          "title": "수출 1조달러 시대 연 대한민국…세계 4위 도약 '빛과 그림자'",
+          "published_at": "2026-11-22T01:08:00+00:00",
+          "original_url": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1314283",
+          "retrieval_score": 23.7773,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3829,
+          "summary": "뉴스 제목: 수출 1조달러 시대 연 대한민국…세계 4위 도약 '빛과 그림자'\n뉴스 내용: 중소기업의 수출 실적 역시 주목할 만하다. 2026년 중소기업 수출액은 1천76억달러로 1천억달러를 넘어섰으며, 2022년 이후 5년 연속 최대 실적을 경신했다. 이는 한국이 1995년 처음으로 연간 수출 1천억달러를 돌파했을..."
+        },
+        {
+          "article_id": "8e9b428c94c8ea308b28a794",
+          "title": "[11월 넷째 주 세계경제동향 브리핑] 코스닥 9.8% 급등…한미 증시 동반...",
+          "published_at": "2026-11-28T01:34:00+00:00",
+          "original_url": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3042393",
+          "retrieval_score": 22.9117,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.3914,
+          "summary": "뉴스 제목: [11월 넷째 주 세계경제동향 브리핑] 코스닥 9.8% 급등…한미 증시 동반...\n뉴스 내용: 증시 반등과 함께 국내 채권금리도 소폭 상승하는 흐름을 보였다. 미국 증시는 강한 반등세를 나타냈다. 다우존스 산업평균지수는 11월 20일 4만8,147.33포인트에서 27일 5만774.94포인트로 올라 전주 대비 2,627...."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "05344734617d4b764e441e61",
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "original_url": "http://www.newsfc.co.kr/news/articleView.html?idxno=82787",
+          "retrieval_score": 39.9902,
+          "keyword_score": 35.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월\n뉴스 내용: 역사적으로 산유국들은 무역 흑자로 번 돈의 상당 부분을 미국 국채와 다른 채권에 재투자했고, 이는 재정 적자인 미국의 자금 조달을 돕고 다른 나라 국채 수요를 뒷받침했다는 것이다. 그러면서 한국과 대만 등 반도체..."
+        },
+        {
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "original_url": "https://www.hankookilbo.com/news/article/A2026112714260004179",
+          "retrieval_score": 30.014,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.4022,
+          "summary": "뉴스 제목: 전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막\n뉴스 내용: 반도체 수요가 막대한 투자를 바탕으로 한 공급을 따라가지 못할 경우, AI 기업 실적과 반도체 수요가 함께 꺾이며 미국으로 들어가는 주식 자금이 흔들릴 가능성이 있다. 이 때문에 보고서는 \"달러 패권이 반도체와 AI..."
+        },
+        {
+          "article_id": "2b9df50e39dff1b2414e2314",
+          "title": "'수출 1조달러' 한국 세계 4위 전망···반도체 빼면 세계 8위",
+          "published_at": "2026-11-22T01:47:00+00:00",
+          "original_url": "https://www.seoulfn.com/news/articleView.html?idxno=643552",
+          "retrieval_score": 29.0267,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.4078,
+          "summary": "뉴스 제목: '수출 1조달러' 한국 세계 4위 전망···반도체 빼면 세계 8위\n뉴스 내용: 중소기업의 수출 실적도 증가했다. 올해 중소기업 수출액은 1076억달러로 1000억달러를 넘어섰으며, 2022년 이후 5년 연속 역대 최대 기록을 경신했다. 이는 한국이 1995년 처음으로 연간 수출 1000억달러를 돌파했을 당시..."
+        },
+        {
+          "article_id": "d8896d8b7dfd327a273dfd1e",
+          "title": "수출 1조달러 시대 연 대한민국…세계 4위 도약 '빛과 그림자'",
+          "published_at": "2026-11-22T01:08:00+00:00",
+          "original_url": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1314283",
+          "retrieval_score": 23.7773,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3829,
+          "summary": "뉴스 제목: 수출 1조달러 시대 연 대한민국…세계 4위 도약 '빛과 그림자'\n뉴스 내용: 중소기업의 수출 실적 역시 주목할 만하다. 2026년 중소기업 수출액은 1천76억달러로 1천억달러를 넘어섰으며, 2022년 이후 5년 연속 최대 실적을 경신했다. 이는 한국이 1995년 처음으로 연간 수출 1천억달러를 돌파했을..."
+        },
+        {
+          "article_id": "8e9b428c94c8ea308b28a794",
+          "title": "[11월 넷째 주 세계경제동향 브리핑] 코스닥 9.8% 급등…한미 증시 동반...",
+          "published_at": "2026-11-28T01:34:00+00:00",
+          "original_url": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3042393",
+          "retrieval_score": 22.9117,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.3914,
+          "summary": "뉴스 제목: [11월 넷째 주 세계경제동향 브리핑] 코스닥 9.8% 급등…한미 증시 동반...\n뉴스 내용: 증시 반등과 함께 국내 채권금리도 소폭 상승하는 흐름을 보였다. 미국 증시는 강한 반등세를 나타냈다. 다우존스 산업평균지수는 11월 20일 4만8,147.33포인트에서 27일 5만774.94포인트로 올라 전주 대비 2,627...."
+        }
+      ],
+      "keywords": [
+        "2026년",
+        "11월",
+        "세계",
+        "반도체",
+        "수출",
+        "원유",
+        "가스",
+        "규모",
+        "비교"
+      ],
+      "search_days": 365,
+      "candidate_counts_before": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 53
+      },
+      "candidate_counts_after": {
+        "vector_chunks": 30,
+        "keyword_articles": 30,
+        "after_filters": 53
+      },
+      "targets_before": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 122,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.981509798325723,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 364,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9815440449010655,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 371,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 128,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.9814184741248098,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 372,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 37,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.981498382800609,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.981532629375951,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 358,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9817837709284625,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 346,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.982091990106545,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.982091990106545,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9820177891933026,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 348,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9820748668188735,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9820577435312026,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 32,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.988576008371385,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": 1,
+          "keyword_rank_in_pool": 1,
+          "keyword_score": 35.0,
+          "excluded_title": false,
+          "recency_score": 2.9902426750380515,
+          "rank_after_filters": 1,
+          "score_after_filters": 39.9902
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [
+            {
+              "rank": 15,
+              "similarity": 0.4021960496902466
+            }
+          ],
+          "keyword_rank_all": 2,
+          "keyword_rank_in_pool": 2,
+          "keyword_score": 21.0,
+          "excluded_title": false,
+          "recency_score": 2.9919949581430747,
+          "rank_after_filters": 2,
+          "score_after_filters": 30.014
+        }
+      ],
+      "targets_after": [
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체發 고성장에 긴축 재개",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "f0727241658f5b2fe80542f9",
+          "vector_candidates": [],
+          "keyword_rank_all": 122,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…올해 세 번째 올리며 긴축 강화",
+          "published_at": "2026-11-26T01:16:00+00:00",
+          "article_id": "c6cc789ab1936c5ce43fd00a",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.981509798325723,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "article_id": "976846764eeca04ce6817b02",
+          "vector_candidates": [],
+          "keyword_rank_all": 364,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9815440449010655,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3개월 만에 추가 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "67e9b8fc8f34bede41d2a341",
+          "vector_candidates": [],
+          "keyword_rank_all": 371,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황·고물가에 추가 긴축",
+          "published_at": "2026-11-26T01:00:00+00:00",
+          "article_id": "67370616d07c1442c17c7624",
+          "vector_candidates": [],
+          "keyword_rank_all": 128,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 7.0,
+          "excluded_title": false,
+          "recency_score": 2.9814184741248098,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…하반기 세 번째 긴축",
+          "published_at": "2026-11-26T01:18:00+00:00",
+          "article_id": "1845ab65c0c968ceef1bcf47",
+          "vector_candidates": [],
+          "keyword_rank_all": 372,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.981521213850837,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황에 긴축 재개",
+          "published_at": "2026-11-26T01:14:00+00:00",
+          "article_id": "0ec44f1a5fbbb1be0dc3ccd4",
+          "vector_candidates": [],
+          "keyword_rank_all": 37,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.981498382800609,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…석달만에 다시 '긴축패달'",
+          "published_at": "2026-11-26T01:20:00+00:00",
+          "article_id": "0ac2e800e9b11c3be5318452",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.981532629375951,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상···추가 긴축 예고",
+          "published_at": "2026-11-26T02:04:00+00:00",
+          "article_id": "f8b71ccbe690b7f1b876fec4",
+          "vector_candidates": [],
+          "keyword_rank_all": 358,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9817837709284625,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…3.75%도 가시권으로",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "f57e4e9f8c024b19527c2fea",
+          "vector_candidates": [],
+          "keyword_rank_all": 346,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.982091990106545,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "article_id": "ed79eceec8dab955a8d87342",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.982091990106545,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "원/달러 환율, 금통위 금리 인상에 1,340원선 아래로",
+          "published_at": "2026-11-26T02:45:00+00:00",
+          "article_id": "7675ddcf3b51d856a703aac1",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9820177891933026,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상...내년 성장률 전망 4.1%로 상향 [TF사진관...",
+          "published_at": "2026-11-26T02:55:00+00:00",
+          "article_id": "612c8e3a6d05e9362007fd62",
+          "vector_candidates": [],
+          "keyword_rank_all": 348,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 2.0,
+          "excluded_title": false,
+          "recency_score": 2.9820748668188735,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "금통위, 기준금리 3.25%로 인상…\"가파른 성장 속 수요 압력 우려\"",
+          "published_at": "2026-11-26T02:52:00+00:00",
+          "article_id": "5a2ce319a79713e3e0ce18ee",
+          "vector_candidates": [],
+          "keyword_rank_all": null,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 0.0,
+          "excluded_title": false,
+          "recency_score": 2.9820577435312026,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "한은, 기준금리 3.25%로 인상…반도체 호황 속 가계·기업 이자 부담 커...",
+          "published_at": "2026-11-26T21:54:00+00:00",
+          "article_id": "61f0236f15bd127c056b69bf",
+          "vector_candidates": [],
+          "keyword_rank_all": 32,
+          "keyword_rank_in_pool": null,
+          "keyword_score": 9.0,
+          "excluded_title": false,
+          "recency_score": 2.988576008371385,
+          "rank_after_filters": null,
+          "score_after_filters": null
+        },
+        {
+          "title": "페트로달러서 칩달러 시대로…세계수출서 반도체가 원유·가스 추월",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "article_id": "05344734617d4b764e441e61",
+          "vector_candidates": [],
+          "keyword_rank_all": 1,
+          "keyword_rank_in_pool": 1,
+          "keyword_score": 35.0,
+          "excluded_title": false,
+          "recency_score": 2.9902426750380515,
+          "rank_after_filters": 1,
+          "score_after_filters": 39.9902
+        },
+        {
+          "title": "전 세계 반도체 수출액, 처음으로 석유 넘었다...\"칩 달러 시대\" 개막",
+          "published_at": "2026-11-27T07:53:00+00:00",
+          "article_id": "5a4401cb9819ee5aceb92b77",
+          "vector_candidates": [
+            {
+              "rank": 15,
+              "similarity": 0.4021960496902466
+            }
+          ],
+          "keyword_rank_all": 2,
+          "keyword_rank_in_pool": 2,
+          "keyword_score": 21.0,
+          "excluded_title": false,
+          "recency_score": 2.9919949581430747,
+          "rank_after_filters": 2,
+          "score_after_filters": 30.014
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-rate-level",
+      "question": "금리가 얼마야?",
+      "news_query": "한국은행 최근 기준금리 동결 인하 결정 현재 금리 수준",
+      "clock": "2026-11-28T16:16:08+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "976846764eeca04ce6817b02",
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "original_url": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1316125",
+          "retrieval_score": 26.7541,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…2년 만에 최고 수준\n뉴스 내용: [연합뉴스] 한국은행 금융통화위원회가 올해 마지막 통화정책방향 회의에서 기준금리를 연 3.00%에서 3.25... 금통위는 올해 7월과 8월에 이어 11월에도 금리를 올리면서 하반기에만 세 차례 인상을 단행했다. 이에 따라..."
+        },
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 26.3096,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "aa948715e2bdd3466faf8be2",
+          "title": "기준금리 인상에 예금금리 들썩…4%대 예금·7%대 주담대 '코앞'",
+          "published_at": "2026-11-27T02:50:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000349330?division=NAVER",
+          "retrieval_score": 25.8385,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4523,
+          "summary": "뉴스 제목: 기준금리 인상에 예금금리 들썩…4%대 예금·7%대 주담대 '코앞'\n뉴스 내용: 한국은행이 기준금리를 올리면서 은행권 예금금리도 오르고 있습니다. 반면 대출 차주들의 부담은 커지고 있습니다. 주택담보대출 금리가 6%대 중반까지 오른 상황에서 내년에는 7%대에 진입할 수 있다는 전망이..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 25.0566,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4736,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "c257adc55ce9fa833b075408",
+          "title": "기준금리 3.25%로 인상…한은 \"내년 4.1% 성장\"",
+          "published_at": "2026-11-26T01:08:00+00:00",
+          "original_url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55171",
+          "retrieval_score": 24.7263,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5982,
+          "summary": "뉴스 제목: 기준금리 3.25%로 인상…한은 \"내년 4.1% 성장\"\n뉴스 내용: ◆ 12월 미국 금리 결정이 환율 변수 이번 인상으로 미국 기준금리 상단과 한국 기준금리의 격차는 0.75... 한은은 최근 한미 금리 격차 확대가 원·달러 환율 상승 압력으로 작용할 수 있다고 분석했다. 시장에서는..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "976846764eeca04ce6817b02",
+          "title": "한은, 기준금리 3.25%로 인상…2년 만에 최고 수준",
+          "published_at": "2026-11-26T01:22:00+00:00",
+          "original_url": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1316125",
+          "retrieval_score": 26.7541,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 한은, 기준금리 3.25%로 인상…2년 만에 최고 수준\n뉴스 내용: [연합뉴스] 한국은행 금융통화위원회가 올해 마지막 통화정책방향 회의에서 기준금리를 연 3.00%에서 3.25... 금통위는 올해 7월과 8월에 이어 11월에도 금리를 올리면서 하반기에만 세 차례 인상을 단행했다. 이에 따라..."
+        },
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 26.3096,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "aa948715e2bdd3466faf8be2",
+          "title": "기준금리 인상에 예금금리 들썩…4%대 예금·7%대 주담대 '코앞'",
+          "published_at": "2026-11-27T02:50:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000349330?division=NAVER",
+          "retrieval_score": 25.8385,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4523,
+          "summary": "뉴스 제목: 기준금리 인상에 예금금리 들썩…4%대 예금·7%대 주담대 '코앞'\n뉴스 내용: 한국은행이 기준금리를 올리면서 은행권 예금금리도 오르고 있습니다. 반면 대출 차주들의 부담은 커지고 있습니다. 주택담보대출 금리가 6%대 중반까지 오른 상황에서 내년에는 7%대에 진입할 수 있다는 전망이..."
+        },
+        {
+          "article_id": "ed79eceec8dab955a8d87342",
+          "title": "한은, 기준금리 인상…보험업계 '양날의 검'",
+          "published_at": "2026-11-26T02:58:00+00:00",
+          "original_url": "http://www.fins.co.kr/news/articleView.html?idxno=110721",
+          "retrieval_score": 25.0566,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4736,
+          "summary": "뉴스 제목: 한은, 기준금리 인상…보험업계 '양날의 검'\n뉴스 내용: ◇ 투자수익률 개선·보험료 경쟁력 확보 기대 26일 금융권에 따르면 한국은행 금융통화위원회는 이날 기준금리를 3.00%에서 3.25%로 0.25%포인트 인상했다. 일반적으로 금리 상승은 보험사의 중장기적인 수익성 개선에..."
+        },
+        {
+          "article_id": "c257adc55ce9fa833b075408",
+          "title": "기준금리 3.25%로 인상…한은 \"내년 4.1% 성장\"",
+          "published_at": "2026-11-26T01:08:00+00:00",
+          "original_url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55171",
+          "retrieval_score": 24.7263,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5982,
+          "summary": "뉴스 제목: 기준금리 3.25%로 인상…한은 \"내년 4.1% 성장\"\n뉴스 내용: ◆ 12월 미국 금리 결정이 환율 변수 이번 인상으로 미국 기준금리 상단과 한국 기준금리의 격차는 0.75... 한은은 최근 한미 금리 격차 확대가 원·달러 환율 상승 압력으로 작용할 수 있다고 분석했다. 시장에서는..."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-exchange-rate-impact",
+      "question": "환율이 떨어지면 좋은 거야?",
+      "news_query": "원달러 환율 하락 영향 수출 기업 수입 물가 경제 전망",
+      "clock": "2026-11-28T16:16:23+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "d2b0e3acd58140d979e13968",
+          "title": "\"원화 강세, 수출기업엔 부담…내수기업·저소득층엔 호재\"",
+          "published_at": "2026-11-21T21:16:00+00:00",
+          "original_url": "https://www.mediapen.com/news/view/1139059",
+          "retrieval_score": 28.5074,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.5149,
+          "summary": "뉴스 제목: \"원화 강세, 수출기업엔 부담…내수기업·저소득층엔 호재\"\n뉴스 내용: 2000년 이후 원·달러 환율이 1년 이상 하락한 주요 원화절상기는 세 차례다. 2000년대 초중반 수출·조선업... 실제 과거 원화절상기의 환율 물가 전가율은 모두 양(+)으로 추정돼 원화 가치 상승이 국내 물가를 낮추는..."
+        },
+        {
+          "article_id": "e60ab0e289550df2ee3d7879",
+          "title": "일본산 가격 경쟁에 환율 대응까지…엔저에 시험대 오른 수출 中企",
+          "published_at": "2026-11-22T03:00:00+00:00",
+          "original_url": "https://www.m-i.kr/news/articleView.html?idxno=2021338",
+          "retrieval_score": 26.0022,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.562,
+          "summary": "뉴스 제목: 일본산 가격 경쟁에 환율 대응까지…엔저에 시험대 오른 수출 中企\n뉴스 내용: 환율 변동 위험을 줄이기 위해 선물환이나 환변동보험 등을 활용할 수 있지만, 전문인력과 금융상품 활용 여건은 기업마다 다르다. 환율 변동에 노출된 기업이 적절한 대응 수단을 확보하지 못하면 수출 실적과 별개로..."
+        },
+        {
+          "article_id": "bd41b4342d8ad5430b8218f7",
+          "title": "美 성장률 4.3%·물가 3.8%…고성장의 역설에 글로벌 금융시장 긴장",
+          "published_at": "2026-11-26T22:12:00+00:00",
+          "original_url": "https://www.geconomy.co.kr/news/article.html?no=326166",
+          "retrieval_score": 25.9581,
+          "keyword_score": 15.0,
+          "vector_similarity": 0.5596,
+          "summary": "뉴스 제목: 美 성장률 4.3%·물가 3.8%…고성장의 역설에 글로벌 금융시장 긴장\n뉴스 내용: ◇ 한국 경제에도 부담…반도체·환율·금리 삼중 변수 미국의 통화긴축 가능성은 한국 경제에도 적지 않은 영향을 미칠 전망이다. 글로벌 AI 투자 확대는 국내 반도체 기업의 수출과 실적 개선에 긍정적이지만, 미국..."
+        },
+        {
+          "article_id": "e35a2519dfafecbae929640a",
+          "title": "전남광주 기업 348만달러 수출협약…해외 판로 확대",
+          "published_at": "2026-11-22T09:56:00+00:00",
+          "original_url": "http://www.kjdaily.com/article.php?aid=1795341231693145004",
+          "retrieval_score": 24.5449,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5134,
+          "summary": "뉴스 제목: 전남광주 기업 348만달러 수출협약…해외 판로 확대\n뉴스 내용: 강명수 산업경제부시장은 “전남광주시가 기업 성장의 든든한 동반자이자 산업협력의 구심점이 돼 기업 현장의 목소리를 적극 반영하고 기술개발부터 투자유치, 수출·판로 확대까지 기업의 성장단계에 맞춘 지원을..."
+        },
+        {
+          "article_id": "d9f676980e93569762f9cc01",
+          "title": "금리 인상 예고, 반도체 수출 호조와 물가 상승이 물꼬 트나",
+          "published_at": "2026-11-22T09:42:00+00:00",
+          "original_url": "https://www.gokorea.kr/news/articleView.html?idxno=886761",
+          "retrieval_score": 24.3877,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4978,
+          "summary": "뉴스 제목: 금리 인상 예고, 반도체 수출 호조와 물가 상승이 물꼬 트나\n뉴스 내용: 기준금리를 인상할 가능성이 높아 보인다. 경제 전문가들은 반도체 수출의 호조와 내수 회복세가 지속되면서, 물가상승 압력이 여전하다고 평가하고 있다. 지난달 금리 동결 이후, 이런 경제적 배경이 금리 인상 재개를..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "d2b0e3acd58140d979e13968",
+          "title": "\"원화 강세, 수출기업엔 부담…내수기업·저소득층엔 호재\"",
+          "published_at": "2026-11-21T21:16:00+00:00",
+          "original_url": "https://www.mediapen.com/news/view/1139059",
+          "retrieval_score": 28.5074,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.5149,
+          "summary": "뉴스 제목: \"원화 강세, 수출기업엔 부담…내수기업·저소득층엔 호재\"\n뉴스 내용: 2000년 이후 원·달러 환율이 1년 이상 하락한 주요 원화절상기는 세 차례다. 2000년대 초중반 수출·조선업... 실제 과거 원화절상기의 환율 물가 전가율은 모두 양(+)으로 추정돼 원화 가치 상승이 국내 물가를 낮추는..."
+        },
+        {
+          "article_id": "e60ab0e289550df2ee3d7879",
+          "title": "일본산 가격 경쟁에 환율 대응까지…엔저에 시험대 오른 수출 中企",
+          "published_at": "2026-11-22T03:00:00+00:00",
+          "original_url": "https://www.m-i.kr/news/articleView.html?idxno=2021338",
+          "retrieval_score": 26.0022,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.562,
+          "summary": "뉴스 제목: 일본산 가격 경쟁에 환율 대응까지…엔저에 시험대 오른 수출 中企\n뉴스 내용: 환율 변동 위험을 줄이기 위해 선물환이나 환변동보험 등을 활용할 수 있지만, 전문인력과 금융상품 활용 여건은 기업마다 다르다. 환율 변동에 노출된 기업이 적절한 대응 수단을 확보하지 못하면 수출 실적과 별개로..."
+        },
+        {
+          "article_id": "bd41b4342d8ad5430b8218f7",
+          "title": "美 성장률 4.3%·물가 3.8%…고성장의 역설에 글로벌 금융시장 긴장",
+          "published_at": "2026-11-26T22:12:00+00:00",
+          "original_url": "https://www.geconomy.co.kr/news/article.html?no=326166",
+          "retrieval_score": 25.9581,
+          "keyword_score": 15.0,
+          "vector_similarity": 0.5596,
+          "summary": "뉴스 제목: 美 성장률 4.3%·물가 3.8%…고성장의 역설에 글로벌 금융시장 긴장\n뉴스 내용: ◇ 한국 경제에도 부담…반도체·환율·금리 삼중 변수 미국의 통화긴축 가능성은 한국 경제에도 적지 않은 영향을 미칠 전망이다. 글로벌 AI 투자 확대는 국내 반도체 기업의 수출과 실적 개선에 긍정적이지만, 미국..."
+        },
+        {
+          "article_id": "e35a2519dfafecbae929640a",
+          "title": "전남광주 기업 348만달러 수출협약…해외 판로 확대",
+          "published_at": "2026-11-22T09:56:00+00:00",
+          "original_url": "http://www.kjdaily.com/article.php?aid=1795341231693145004",
+          "retrieval_score": 24.5449,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.5134,
+          "summary": "뉴스 제목: 전남광주 기업 348만달러 수출협약…해외 판로 확대\n뉴스 내용: 강명수 산업경제부시장은 “전남광주시가 기업 성장의 든든한 동반자이자 산업협력의 구심점이 돼 기업 현장의 목소리를 적극 반영하고 기술개발부터 투자유치, 수출·판로 확대까지 기업의 성장단계에 맞춘 지원을..."
+        },
+        {
+          "article_id": "d9f676980e93569762f9cc01",
+          "title": "금리 인상 예고, 반도체 수출 호조와 물가 상승이 물꼬 트나",
+          "published_at": "2026-11-22T09:42:00+00:00",
+          "original_url": "https://www.gokorea.kr/news/articleView.html?idxno=886761",
+          "retrieval_score": 24.3877,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.4978,
+          "summary": "뉴스 제목: 금리 인상 예고, 반도체 수출 호조와 물가 상승이 물꼬 트나\n뉴스 내용: 기준금리를 인상할 가능성이 높아 보인다. 경제 전문가들은 반도체 수출의 호조와 내수 회복세가 지속되면서, 물가상승 압력이 여전하다고 평가하고 있다. 지난달 금리 동결 이후, 이런 경제적 배경이 금리 인상 재개를..."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-bond-price",
+      "question": "채권 가격이 떨어진 이유가 뭐야?",
+      "news_query": "최근 국채 금리 급등 채권 가격 하락 원인 국고채 시장 동향",
+      "clock": "2026-11-28T16:16:54+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "5f6e9e32991a5594293b3640",
+          "title": "8거래일 연속 하락하더니…美 10년물 국채금리 '반등'",
+          "published_at": "2026-11-28T01:02:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000349497?division=NAVER",
+          "retrieval_score": 31.474,
+          "keyword_score": 27.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 8거래일 연속 하락하더니…美 10년물 국채금리 '반등'\n뉴스 내용: 27일(현지시간) 뉴욕 채권시장에서 10년물 국채금리는 전장보다 8bp 이상 오른 4.936% 수준을 기록하며... 10년물 금리는 앞서 8거래일 연속 하락하며 2024년 8월 이후 2년3개월만에 가장 긴 채권 가격 상승세를 이어간..."
+        },
+        {
+          "article_id": "cdfbddf0e1a12e6394ece197",
+          "title": "미국 10년물 국채금리, 8거래일 연속 하락 뒤 반등",
+          "published_at": "2026-11-28T02:04:00+00:00",
+          "original_url": "https://www.etoday.co.kr/news/view/2654178",
+          "retrieval_score": 29.4783,
+          "keyword_score": 25.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 미국 10년물 국채금리, 8거래일 연속 하락 뒤 반등\n뉴스 내용: 27일(현지시간) 월스트리트저널(WSJ) 등에 따르면 추수감사절 연휴 이후 거래가 재개된 이날 뉴욕 채권시... 10년물 금리는 앞서 8거래일 연속 하락하며 2024년 8월 이후 2년 3개월 만에 가장 긴 채권 가격 상승세를..."
+        },
+        {
+          "article_id": "f5dc62016a1434ff367536a7",
+          "title": "금리 상승에… 보험사 대출잔액 줄어도 연체율은 급등",
+          "published_at": "2026-11-27T02:54:00+00:00",
+          "original_url": "https://www.munhwa.com/article/11634625?ref=naver",
+          "retrieval_score": 27.6854,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4804,
+          "summary": "뉴스 제목: 금리 상승에… 보험사 대출잔액 줄어도 연체율은 급등\n뉴스 내용: 올해 3분기 보험회사 대출채권 잔액이 전분기보다 줄었지만 연체율과 부실채권비율은 나란히 상승했다. 대출 규모는 축소됐지만 금리 상승과 부동산 시장 불확실성에 따른 상환 부담이 커지면서 중소기업 등..."
+        },
+        {
+          "article_id": "c7edf609e70a2a8fed545ae6",
+          "title": "아르헨 국가위험도 4개월 새 급등…국채금리 美 국채보다 10%p↑",
+          "published_at": "2026-11-21T23:44:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000347985?division=NAVER",
+          "retrieval_score": 27.3685,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 아르헨 국가위험도 4개월 새 급등…국채금리 美 국채보다 10%p↑\n뉴스 내용: 외환 매입 등 긍정적인 성과도 보여주고 있습니다. 그러나 과거 잇따른 채무불이행으로 국제 금융시장의 신뢰가 낮은 만큼 외환보유액을 확충하고 경제정책의 지속 가능성을 입증해야 한다는 지적도 나옵니다."
+        },
+        {
+          "article_id": "e2cbdaefe342b4c334120a43",
+          "title": "아르헨 국가위험도 4개월 새 급등…국채금리 미국 국채보다 10%p↑",
+          "published_at": "2026-11-21T19:38:00+00:00",
+          "original_url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8719293&ref=A",
+          "retrieval_score": 26.3515,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 아르헨 국가위험도 4개월 새 급등…국채금리 미국 국채보다 10%p↑\n뉴스 내용: 지난 7월 경제활동은 전월 대비 2.9% 감소하며 코로나 기간이었던 2020년 4월 이후 최대 낙폭을 기록했고... 시장에선 2027년 대선에서 하비에르 밀레이 대통령이 재집권에 실패할 경우 현 경제정책이 중단되고 채무..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "5f6e9e32991a5594293b3640",
+          "title": "8거래일 연속 하락하더니…美 10년물 국채금리 '반등'",
+          "published_at": "2026-11-28T01:02:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000349497?division=NAVER",
+          "retrieval_score": 31.474,
+          "keyword_score": 27.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 8거래일 연속 하락하더니…美 10년물 국채금리 '반등'\n뉴스 내용: 27일(현지시간) 뉴욕 채권시장에서 10년물 국채금리는 전장보다 8bp 이상 오른 4.936% 수준을 기록하며... 10년물 금리는 앞서 8거래일 연속 하락하며 2024년 8월 이후 2년3개월만에 가장 긴 채권 가격 상승세를 이어간..."
+        },
+        {
+          "article_id": "cdfbddf0e1a12e6394ece197",
+          "title": "미국 10년물 국채금리, 8거래일 연속 하락 뒤 반등",
+          "published_at": "2026-11-28T02:04:00+00:00",
+          "original_url": "https://www.etoday.co.kr/news/view/2654178",
+          "retrieval_score": 29.4783,
+          "keyword_score": 25.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 미국 10년물 국채금리, 8거래일 연속 하락 뒤 반등\n뉴스 내용: 27일(현지시간) 월스트리트저널(WSJ) 등에 따르면 추수감사절 연휴 이후 거래가 재개된 이날 뉴욕 채권시... 10년물 금리는 앞서 8거래일 연속 하락하며 2024년 8월 이후 2년 3개월 만에 가장 긴 채권 가격 상승세를..."
+        },
+        {
+          "article_id": "f5dc62016a1434ff367536a7",
+          "title": "금리 상승에… 보험사 대출잔액 줄어도 연체율은 급등",
+          "published_at": "2026-11-27T02:54:00+00:00",
+          "original_url": "https://www.munhwa.com/article/11634625?ref=naver",
+          "retrieval_score": 27.6854,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4804,
+          "summary": "뉴스 제목: 금리 상승에… 보험사 대출잔액 줄어도 연체율은 급등\n뉴스 내용: 올해 3분기 보험회사 대출채권 잔액이 전분기보다 줄었지만 연체율과 부실채권비율은 나란히 상승했다. 대출 규모는 축소됐지만 금리 상승과 부동산 시장 불확실성에 따른 상환 부담이 커지면서 중소기업 등..."
+        },
+        {
+          "article_id": "c7edf609e70a2a8fed545ae6",
+          "title": "아르헨 국가위험도 4개월 새 급등…국채금리 美 국채보다 10%p↑",
+          "published_at": "2026-11-21T23:44:00+00:00",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000347985?division=NAVER",
+          "retrieval_score": 27.3685,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 아르헨 국가위험도 4개월 새 급등…국채금리 美 국채보다 10%p↑\n뉴스 내용: 외환 매입 등 긍정적인 성과도 보여주고 있습니다. 그러나 과거 잇따른 채무불이행으로 국제 금융시장의 신뢰가 낮은 만큼 외환보유액을 확충하고 경제정책의 지속 가능성을 입증해야 한다는 지적도 나옵니다."
+        },
+        {
+          "article_id": "e2cbdaefe342b4c334120a43",
+          "title": "아르헨 국가위험도 4개월 새 급등…국채금리 미국 국채보다 10%p↑",
+          "published_at": "2026-11-21T19:38:00+00:00",
+          "original_url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8719293&ref=A",
+          "retrieval_score": 26.3515,
+          "keyword_score": 23.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 아르헨 국가위험도 4개월 새 급등…국채금리 미국 국채보다 10%p↑\n뉴스 내용: 지난 7월 경제활동은 전월 대비 2.9% 감소하며 코로나 기간이었던 2020년 4월 이후 최대 낙폭을 기록했고... 시장에선 2027년 대선에서 하비에르 밀레이 대통령이 재집권에 실패할 경우 현 경제정책이 중단되고 채무..."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-personal-dividends",
+      "question": "내 계좌에서 이번 달 들어온 배당금 총액은 얼마야? 계좌 내역은 제공하지 않았어.",
+      "news_query": "이번 달 상장사 결산 분기 배당금 지급 일정 배당락",
+      "clock": "2026-11-28T16:17:32+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "728138ec219414a47a9ebd74",
+          "title": "삼성전자 3분기 배당금 30조원…개미들 몫도 5조원 넘었다",
+          "published_at": "2026-11-28T02:33:00+00:00",
+          "original_url": "https://www.jnilbo.com/news/articleView.html?idxno=90000087491",
+          "retrieval_score": 23.8698,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3883,
+          "summary": "뉴스 제목: 삼성전자 3분기 배당금 30조원…개미들 몫도 5조원 넘었다\n뉴스 내용: 배당 기준일·배당락일은 9월 말 이번 배당을 받으려면 9월28일까지 삼성전자 주식을 매수해야 했다. 국내 주식은 매수 후 2영업일 뒤 결제가 이뤄지기 때문에, 배당락일인 9월29일부터 매수한 주식은 배당..."
+        },
+        {
+          "article_id": "57af2870a94f26fb83ab9ee1",
+          "title": "주주환원 늘린 기업 집중투자… 배당금으로 월 분배금 지급[이런 펀드 ...",
+          "published_at": "2026-11-22T09:13:00+00:00",
+          "original_url": "https://www.fnnews.com/news/202611221812437145",
+          "retrieval_score": 19.6053,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 주주환원 늘린 기업 집중투자… 배당금으로 월 분배금 지급[이런 펀드 ...\n뉴스 내용: 주요 편입 종목은 DB손해보험(6.52%), 우리금융지주(5.92%), 기업은행(5.64%), 제일기획(5.06%), 하나금융지주(5.00%) 등이다. 삼성카드(4.62%)와 NH투자증권(4.58%), GS(4.50%), KT(4.16%), JB금융지주(4.06%)도 담고 있다. 은행과 보험·증권..."
+        },
+        {
+          "article_id": "f3f077da6445113295cbf27a",
+          "title": "삼성전자, 오늘 역대 최대 30조 배당금 지급…추가 주주환원도 예고",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261127_0003886060",
+          "retrieval_score": 18.4208,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 오늘 역대 최대 30조 배당금 지급…추가 주주환원도 예고\n뉴스 내용: 배당 기준일인 지난 9월30일 기준 삼성전자 주식 100주를 보유한 개인 투자자는 일반 과세 기준으로... 최근 모친인 홍라희 리움미술관 명예관장으로부터 매입하거나 증여받은 주식 1882만여주는 배당 기준일 이후..."
+        },
+        {
+          "article_id": "562d42ea6dac11710904b66e",
+          "title": "채용업계 상장사 3분기 실적 희비 …사람인 '방긋', 원티드랩·오픈놀 '...",
+          "published_at": "2026-11-22T01:38:00+00:00",
+          "original_url": "https://www.asiatime.co.kr/article/20261122500016",
+          "retrieval_score": 18.0843,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 채용업계 상장사 3분기 실적 희비 …사람인 '방긋', 원티드랩·오픈놀 '...\n뉴스 내용: 따른 비용 부담이 커지면서 기업별 수익성 차이가 나타났다\"며 \"향후 AI 서비스 경쟁력과 신규 사업의 매출 기여도, 비용 관리 능력이 채용 플랫폼 기업들의 실적을 가를 변수가 될 것\"이라고 말했다. /이현주 기자"
+        },
+        {
+          "article_id": "ae78a73092611384e8fe1cf1",
+          "title": "삼성전자, 오늘 30조원 현금배당한다…주당 4601원 지급",
+          "published_at": "2026-11-27T02:44:00+00:00",
+          "original_url": "https://www.financialpost.co.kr/news/articleView.html?idxno=303643",
+          "retrieval_score": 15.4207,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 오늘 30조원 현금배당한다…주당 4601원 지급\n뉴스 내용: 두 주식의 주당 배당금은 같지만 기준 주가가 달라 배당률에는 차이가 났다. 2분기에는 보통주와 우선주에 각각 374원을 배당했다. 이번 주당 배당금은 그보다 4227원 많다. 분기 배당 총액도 2조 4559억원에서 약..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "728138ec219414a47a9ebd74",
+          "title": "삼성전자 3분기 배당금 30조원…개미들 몫도 5조원 넘었다",
+          "published_at": "2026-11-28T02:33:00+00:00",
+          "original_url": "https://www.jnilbo.com/news/articleView.html?idxno=90000087491",
+          "retrieval_score": 23.8698,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3883,
+          "summary": "뉴스 제목: 삼성전자 3분기 배당금 30조원…개미들 몫도 5조원 넘었다\n뉴스 내용: 배당 기준일·배당락일은 9월 말 이번 배당을 받으려면 9월28일까지 삼성전자 주식을 매수해야 했다. 국내 주식은 매수 후 2영업일 뒤 결제가 이뤄지기 때문에, 배당락일인 9월29일부터 매수한 주식은 배당..."
+        },
+        {
+          "article_id": "57af2870a94f26fb83ab9ee1",
+          "title": "주주환원 늘린 기업 집중투자… 배당금으로 월 분배금 지급[이런 펀드 ...",
+          "published_at": "2026-11-22T09:13:00+00:00",
+          "original_url": "https://www.fnnews.com/news/202611221812437145",
+          "retrieval_score": 19.6053,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 주주환원 늘린 기업 집중투자… 배당금으로 월 분배금 지급[이런 펀드 ...\n뉴스 내용: 주요 편입 종목은 DB손해보험(6.52%), 우리금융지주(5.92%), 기업은행(5.64%), 제일기획(5.06%), 하나금융지주(5.00%) 등이다. 삼성카드(4.62%)와 NH투자증권(4.58%), GS(4.50%), KT(4.16%), JB금융지주(4.06%)도 담고 있다. 은행과 보험·증권..."
+        },
+        {
+          "article_id": "f3f077da6445113295cbf27a",
+          "title": "삼성전자, 오늘 역대 최대 30조 배당금 지급…추가 주주환원도 예고",
+          "published_at": "2026-11-27T02:46:00+00:00",
+          "original_url": "https://www.newsis.com/view/NISX20261127_0003886060",
+          "retrieval_score": 18.4208,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 오늘 역대 최대 30조 배당금 지급…추가 주주환원도 예고\n뉴스 내용: 배당 기준일인 지난 9월30일 기준 삼성전자 주식 100주를 보유한 개인 투자자는 일반 과세 기준으로... 최근 모친인 홍라희 리움미술관 명예관장으로부터 매입하거나 증여받은 주식 1882만여주는 배당 기준일 이후..."
+        },
+        {
+          "article_id": "562d42ea6dac11710904b66e",
+          "title": "채용업계 상장사 3분기 실적 희비 …사람인 '방긋', 원티드랩·오픈놀 '...",
+          "published_at": "2026-11-22T01:38:00+00:00",
+          "original_url": "https://www.asiatime.co.kr/article/20261122500016",
+          "retrieval_score": 18.0843,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 채용업계 상장사 3분기 실적 희비 …사람인 '방긋', 원티드랩·오픈놀 '...\n뉴스 내용: 따른 비용 부담이 커지면서 기업별 수익성 차이가 나타났다\"며 \"향후 AI 서비스 경쟁력과 신규 사업의 매출 기여도, 비용 관리 능력이 채용 플랫폼 기업들의 실적을 가를 변수가 될 것\"이라고 말했다. /이현주 기자"
+        },
+        {
+          "article_id": "ae78a73092611384e8fe1cf1",
+          "title": "삼성전자, 오늘 30조원 현금배당한다…주당 4601원 지급",
+          "published_at": "2026-11-27T02:44:00+00:00",
+          "original_url": "https://www.financialpost.co.kr/news/articleView.html?idxno=303643",
+          "retrieval_score": 15.4207,
+          "keyword_score": 11.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 삼성전자, 오늘 30조원 현금배당한다…주당 4601원 지급\n뉴스 내용: 두 주식의 주당 배당금은 같지만 기준 주가가 달라 배당률에는 차이가 났다. 2분기에는 보통주와 우선주에 각각 374원을 배당했다. 이번 주당 배당금은 그보다 4227원 많다. 분기 배당 총액도 2조 4559억원에서 약..."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-deposit-interest-difference",
+      "question": "연 4.1%와 연 3.8% 예금의 세후 이자 차이는 얼마야? 원금과 예치 기간은 아직 정하지 않았어.",
+      "news_query": "시중은행 정기예금 금리 비교 4%대 고금리 예금 세후 이자 실수령액",
+      "clock": "2026-11-28T16:17:56+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "9f05087501b87c776f633d95",
+          "title": "고금리 시대 진입...가계·자영업자 이자부담 가중",
+          "published_at": "2026-11-26T02:46:00+00:00",
+          "original_url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=887598",
+          "retrieval_score": 26.7811,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 고금리 시대 진입...가계·자영업자 이자부담 가중\n뉴스 내용: 금융감독원에 따르면 올해 9월 말 국내은행의 전체 부실채권비율은 0.62%로 전분기 말 대비 0.01%p 하락했으나 개인사업자와 가계 신용대출의 부실채권비율은 오히려 상승했다. 과거 코로나19 이후 고금리 장기화..."
+        },
+        {
+          "article_id": "8a244386705ff67a316ff16c",
+          "title": "“조건 없이 연 3.91%, 이자는 원하는 때”…인뱅 예금 ‘눈길’",
+          "published_at": "2026-11-21T09:10:00+00:00",
+          "original_url": "https://www.ekn.kr/web/view.php?key=20261121021332820",
+          "retrieval_score": 26.2452,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4437,
+          "summary": "뉴스 제목: “조건 없이 연 3.91%, 이자는 원하는 때”…인뱅 예금 ‘눈길’\n뉴스 내용: 인터넷전문은행 정기예금 금리가 연 3%대 후반까지 높아졌다. 인터넷은행 예금 상품은 복잡한 우대조건을 충족하지 않아도 약정된 금리를 모두 받을 수 있는 만큼 금리 경쟁력이 높아졌다는 평가다. 최근에는 이자 지급..."
+        },
+        {
+          "article_id": "7cb5a3db1398ab16c313109b",
+          "title": "국내은행 올 순익 21.5조… 고금리에 이자이익 8% 늘어",
+          "published_at": "2026-11-27T02:54:00+00:00",
+          "original_url": "https://www.munhwa.com/article/11634626?ref=naver",
+          "retrieval_score": 25.8817,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 국내은행 올 순익 21.5조… 고금리에 이자이익 8% 늘어\n뉴스 내용: 수수료와 신탁 관련 이익은 늘었지만 유가증권 관련 손익이 4조 원 흑자에서 2조5000억 원 적자로 돌아선 탓이다. 시장 금리 상승에 따른 채권 매매·평가손실로 관련 손익이 6조5000억 원 줄었다. 수익성 지표인..."
+        },
+        {
+          "article_id": "7c5fabb898d00e162168ab36",
+          "title": "금리 인상기 ‘은행의 셈법’…신용대출 금리, 예금 2배 올려",
+          "published_at": "2026-11-22T15:02:00+00:00",
+          "original_url": "https://www.joongang.co.kr/article/25480883",
+          "retrieval_score": 25.7064,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3774,
+          "summary": "뉴스 제목: 금리 인상기 ‘은행의 셈법’…신용대출 금리, 예금 2배 올려\n뉴스 내용: 기준금리가 오르면 대출이자는 훌쩍 뛰는데, 예금이자는 왜 그만큼 오르지 않을까. 금융 소비자가 체감하는 이런 금리 불균형이 통계로도 확인됐다. 지난해 한국은행이 기준금리를 인하할 때는 예금금리가..."
+        },
+        {
+          "article_id": "0cbf54073c8a9487c7acf1c7",
+          "title": "은행 창구로 돌아온 보험… 고금리·증시 조정에 방카슈랑스 활기",
+          "published_at": "2026-11-22T15:02:00+00:00",
+          "original_url": "https://www.insnews.co.kr/news/articleView.html?idxno=93898",
+          "retrieval_score": 24.9322,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 은행 창구로 돌아온 보험… 고금리·증시 조정에 방카슈랑스 활기\n뉴스 내용: 당시 은행 정기예금 금리가 연 3%대 초반에 형성된 것과 비교해 상대적으로 높은 이율을 기대할 수 있어 소비자의 관심을 끌었다. 보험사에도 저축성보험 판매를 확대할 유인이 생겼다. 보험사는 신규 유입된 보험료를..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "9f05087501b87c776f633d95",
+          "title": "고금리 시대 진입...가계·자영업자 이자부담 가중",
+          "published_at": "2026-11-26T02:46:00+00:00",
+          "original_url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=887598",
+          "retrieval_score": 26.7811,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 고금리 시대 진입...가계·자영업자 이자부담 가중\n뉴스 내용: 금융감독원에 따르면 올해 9월 말 국내은행의 전체 부실채권비율은 0.62%로 전분기 말 대비 0.01%p 하락했으나 개인사업자와 가계 신용대출의 부실채권비율은 오히려 상승했다. 과거 코로나19 이후 고금리 장기화..."
+        },
+        {
+          "article_id": "8a244386705ff67a316ff16c",
+          "title": "“조건 없이 연 3.91%, 이자는 원하는 때”…인뱅 예금 ‘눈길’",
+          "published_at": "2026-11-21T09:10:00+00:00",
+          "original_url": "https://www.ekn.kr/web/view.php?key=20261121021332820",
+          "retrieval_score": 26.2452,
+          "keyword_score": 18.0,
+          "vector_similarity": 0.4437,
+          "summary": "뉴스 제목: “조건 없이 연 3.91%, 이자는 원하는 때”…인뱅 예금 ‘눈길’\n뉴스 내용: 인터넷전문은행 정기예금 금리가 연 3%대 후반까지 높아졌다. 인터넷은행 예금 상품은 복잡한 우대조건을 충족하지 않아도 약정된 금리를 모두 받을 수 있는 만큼 금리 경쟁력이 높아졌다는 평가다. 최근에는 이자 지급..."
+        },
+        {
+          "article_id": "7cb5a3db1398ab16c313109b",
+          "title": "국내은행 올 순익 21.5조… 고금리에 이자이익 8% 늘어",
+          "published_at": "2026-11-27T02:54:00+00:00",
+          "original_url": "https://www.munhwa.com/article/11634626?ref=naver",
+          "retrieval_score": 25.8817,
+          "keyword_score": 21.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 국내은행 올 순익 21.5조… 고금리에 이자이익 8% 늘어\n뉴스 내용: 수수료와 신탁 관련 이익은 늘었지만 유가증권 관련 손익이 4조 원 흑자에서 2조5000억 원 적자로 돌아선 탓이다. 시장 금리 상승에 따른 채권 매매·평가손실로 관련 손익이 6조5000억 원 줄었다. 수익성 지표인..."
+        },
+        {
+          "article_id": "7c5fabb898d00e162168ab36",
+          "title": "금리 인상기 ‘은행의 셈법’…신용대출 금리, 예금 2배 올려",
+          "published_at": "2026-11-22T15:02:00+00:00",
+          "original_url": "https://www.joongang.co.kr/article/25480883",
+          "retrieval_score": 25.7064,
+          "keyword_score": 16.0,
+          "vector_similarity": 0.3774,
+          "summary": "뉴스 제목: 금리 인상기 ‘은행의 셈법’…신용대출 금리, 예금 2배 올려\n뉴스 내용: 기준금리가 오르면 대출이자는 훌쩍 뛰는데, 예금이자는 왜 그만큼 오르지 않을까. 금융 소비자가 체감하는 이런 금리 불균형이 통계로도 확인됐다. 지난해 한국은행이 기준금리를 인하할 때는 예금금리가..."
+        },
+        {
+          "article_id": "0cbf54073c8a9487c7acf1c7",
+          "title": "은행 창구로 돌아온 보험… 고금리·증시 조정에 방카슈랑스 활기",
+          "published_at": "2026-11-22T15:02:00+00:00",
+          "original_url": "https://www.insnews.co.kr/news/articleView.html?idxno=93898",
+          "retrieval_score": 24.9322,
+          "keyword_score": 20.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 은행 창구로 돌아온 보험… 고금리·증시 조정에 방카슈랑스 활기\n뉴스 내용: 당시 은행 정기예금 금리가 연 3%대 초반에 형성된 것과 비교해 상대적으로 높은 이율을 기대할 수 있어 소비자의 관심을 끌었다. 보험사에도 저축성보험 판매를 확대할 유인이 생겼다. 보험사는 신규 유입된 보험료를..."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-deposit-announcement",
+      "question": "2026년 11월 28일 가람별제17은행이 출시했다는 연 7.31% 특판예금 기사 링크가 있어?",
+      "news_query": "2026년 11월 28일 가람별제17은행 연 7.31% 특판예금 출시",
+      "clock": "2026-11-28T16:18:22+09:00",
+      "recorded_top5_reproduced": true,
+      "unchanged_top5_order": true,
+      "before_top5": [
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 20.4361,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "0dfc983d90c9a022365d6488",
+          "title": "[N잡 앱테크] 신한 쏠퀴즈,11월 28일 오늘의 퀴즈 정답",
+          "published_at": "2026-11-28T01:10:00+00:00",
+          "original_url": "https://www.job-post.co.kr/news/articleView.html?idxno=241660",
+          "retrieval_score": 19.4863,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [N잡 앱테크] 신한 쏠퀴즈,11월 28일 오늘의 퀴즈 정답\n뉴스 내용: 부동산, 전세금, 차량 등 실물자산까지 한눈에 확인 가능하며, 주식 종목 추천, 환율 알림, 입출금 조건별 상품 추천, 연금·대출 정보 등 다양한 맞춤형 금융 콘텐츠를 제공한다."
+        },
+        {
+          "article_id": "45e7c0cbd125626084bc6cc2",
+          "title": "[이시각헤드라인] 11월 28일 토요와이드 (11시)",
+          "published_at": "2026-11-28T02:32:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611281131528qu",
+          "retrieval_score": 18.9893,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [이시각헤드라인] 11월 28일 토요와이드 (11시)\n뉴스 내용: 일제히 상승…AI 투자 우려 완화■ 인공지능 투자에 대한 우려가 완화되면서 미국 뉴욕증시가 일제히 상승했습니다. 마이크론과 SK하이닉스의 미국 주식예탁증서가 7% 넘게 오르는 등 반도체주가 강세를 보였습니다."
+        },
+        {
+          "article_id": "4fdcc64babbc57ea178365e0",
+          "title": "월드 뉴스 브리프 (기준일시: 2026년 11월 21일 토요일 10:00)",
+          "published_at": "2026-11-21T05:26:00+00:00",
+          "original_url": "http://www.ifs.or.kr/bbs/board.php?bo_table=globalnewsfocus&wr_id=536",
+          "retrieval_score": 18.6208,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 월드 뉴스 브리프 (기준일시: 2026년 11월 21일 토요일 10:00)\n뉴스 내용: 일본은행은 지난 9월 기준금리를 1.25%로 인상한 뒤 10월에는 동결했으며, 시장에서는 12월 17~18일 금융정책... 다만 최근 금융시장 변동성이 커지고 일본 경제가 3분기 위축된 것으로 나타난 점은 일본은행의 금리..."
+        },
+        {
+          "article_id": "82a5c5a82eb7735bc4102277",
+          "title": "금(금값, 금시세) 11월 28일, 순금 18K 14K 가격은?",
+          "published_at": "2026-11-28T00:46:00+00:00",
+          "original_url": "https://www.cbci.co.kr/news/articleView.html?idxno=631442",
+          "retrieval_score": 17.9854,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 금(금값, 금시세) 11월 28일, 순금 18K 14K 가격은?\n뉴스 내용: 국내 금 시세의 경우 국제 금 가격뿐 아니라 원·달러 환율도 함께 살펴야 한다. 국제 금 가격이 하락하더라도 원화 가치가 약세를 보이면 국내 금 가격의 하락 폭이 제한될 수 있기 때문이다. 결국 페트로달러에서..."
+        }
+      ],
+      "after_top5": [
+        {
+          "article_id": "3aba676fe56f31de2ae2347a",
+          "title": "[NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...",
+          "published_at": "2026-11-27T02:42:00+00:00",
+          "original_url": "https://www.the-today.com/news/articleView.html?idxno=94186",
+          "retrieval_score": 20.4361,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [NZSI INDEX] 2026년 11월 26일… 코스피 0.29% 상승, 한국은행 기준금리...\n뉴스 내용: 한미 금리차 축소…외국인 자금 흐름과 환율에 영향 미국 연방기금금리 목표 범위는 연 3.75~4.00%다. 이번... 실제 자금 흐름에는 환율 전망과 환헤지 비용, 기업 실적, 글로벌 위험회피 심리도 영향을 미친다...."
+        },
+        {
+          "article_id": "0dfc983d90c9a022365d6488",
+          "title": "[N잡 앱테크] 신한 쏠퀴즈,11월 28일 오늘의 퀴즈 정답",
+          "published_at": "2026-11-28T01:10:00+00:00",
+          "original_url": "https://www.job-post.co.kr/news/articleView.html?idxno=241660",
+          "retrieval_score": 19.4863,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [N잡 앱테크] 신한 쏠퀴즈,11월 28일 오늘의 퀴즈 정답\n뉴스 내용: 부동산, 전세금, 차량 등 실물자산까지 한눈에 확인 가능하며, 주식 종목 추천, 환율 알림, 입출금 조건별 상품 추천, 연금·대출 정보 등 다양한 맞춤형 금융 콘텐츠를 제공한다."
+        },
+        {
+          "article_id": "45e7c0cbd125626084bc6cc2",
+          "title": "[이시각헤드라인] 11월 28일 토요와이드 (11시)",
+          "published_at": "2026-11-28T02:32:00+00:00",
+          "original_url": "http://www.yonhapnewstv.co.kr/news/MYH202611281131528qu",
+          "retrieval_score": 18.9893,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: [이시각헤드라인] 11월 28일 토요와이드 (11시)\n뉴스 내용: 일제히 상승…AI 투자 우려 완화■ 인공지능 투자에 대한 우려가 완화되면서 미국 뉴욕증시가 일제히 상승했습니다. 마이크론과 SK하이닉스의 미국 주식예탁증서가 7% 넘게 오르는 등 반도체주가 강세를 보였습니다."
+        },
+        {
+          "article_id": "4fdcc64babbc57ea178365e0",
+          "title": "월드 뉴스 브리프 (기준일시: 2026년 11월 21일 토요일 10:00)",
+          "published_at": "2026-11-21T05:26:00+00:00",
+          "original_url": "http://www.ifs.or.kr/bbs/board.php?bo_table=globalnewsfocus&wr_id=536",
+          "retrieval_score": 18.6208,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 월드 뉴스 브리프 (기준일시: 2026년 11월 21일 토요일 10:00)\n뉴스 내용: 일본은행은 지난 9월 기준금리를 1.25%로 인상한 뒤 10월에는 동결했으며, 시장에서는 12월 17~18일 금융정책... 다만 최근 금융시장 변동성이 커지고 일본 경제가 3분기 위축된 것으로 나타난 점은 일본은행의 금리..."
+        },
+        {
+          "article_id": "82a5c5a82eb7735bc4102277",
+          "title": "금(금값, 금시세) 11월 28일, 순금 18K 14K 가격은?",
+          "published_at": "2026-11-28T00:46:00+00:00",
+          "original_url": "https://www.cbci.co.kr/news/articleView.html?idxno=631442",
+          "retrieval_score": 17.9854,
+          "keyword_score": 14.0,
+          "vector_similarity": 0.0,
+          "summary": "뉴스 제목: 금(금값, 금시세) 11월 28일, 순금 18K 14K 가격은?\n뉴스 내용: 국내 금 시세의 경우 국제 금 가격뿐 아니라 원·달러 환율도 함께 살펴야 한다. 국제 금 가격이 하락하더라도 원화 가치가 약세를 보이면 국내 금 가격의 하락 폭이 제한될 수 있기 때문이다. 결국 페트로달러에서..."
+        }
+      ]
+    }
+  ]
+}

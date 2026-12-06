@@ -1,0 +1,28 @@
+{
+  "revision": "finflow-app-00014-kos",
+  "image_digest": "sha256:53be6ad489b5aec8d6c869fcf54a60ae349cc0db6d9b7298619a52c40f67a11a",
+  "cloud_build_id": "3456cd92-7b37-474a-b972-0786b6a201fe",
+  "cloud_build_region": "asia-northeast3",
+  "source_archive_generation": "1795674104600001",
+  "git_commit": null,
+  "dockerfile_used_in_build": true,
+  "dockerfile_copies_src": true,
+  "deployed_keyword_distance_expressions": [
+    "1.0 - keyword_score"
+  ],
+  "source_sha256": {
+    "Dockerfile.app": "a171a19edf3f9513de58fd5caed0e626effd0702fdb74318c99f3640b31b359e",
+    "app_ui.py": "cc23f43f6a68b2534c92059f93fb781734570426f75a28a4636f5fc35e315f4b",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/retriever.py": "d7f4c39dee03a11cc2d50100151acc906b9aa095a6edc2d30e75ca9a2ec4b498",
+    "src/llm.py": "b7fcd1f7f2ed96aed9daceaa1d447bbbb1023c35e20c036bdeceae52022f96d1",
+    "src/rag.py": "a6fd8a8988efc146fc79cdfaa18547b133bef5930c9c53fa209d9def103256f4"
+  },
+  "identical_to_local_web": [
+    "Dockerfile.app",
+    "src/reranker.py",
+    "src/retriever.py",
+    "src/llm.py",
+    "src/rag.py"
+  ]
+}
