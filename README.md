@@ -31,7 +31,7 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 금융용어 색인 | 한국은행 PDF → 용어 **770건**, 벡터 청크 **1,121건** 재현 | [재현 결과](finflow/scripts/terms/README.md#4-검증-방법과-결과) |
 | 뉴스 갱신 | 하루 3회(08·12·18시) 자동 수집, 최근 7일 보관, 재실행 시 중복 **0건** | [평가 기록](docs/evaluation.md) |
 | 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/) |
-| 회귀 테스트 | GitHub Actions에서 PR마다 **283건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
+| 회귀 테스트 | GitHub Actions에서 PR마다 **297건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정, 방문 집계 SQL 뷰). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
 | 응답 시간 | warm 평균 **29.0s → 17.1s (-41%)**, p95 41.7s → 23.0s | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
 
 ## 개선 기록
@@ -47,6 +47,8 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | PyTorch 제거 | 콜드 첫 화면 (브라우저, 배포 직후 새 리비전 1회) | 35.0s | **11.35s (-68%)** | [PR #74](https://github.com/gawounnx/finflow/pull/74), [배포 기록](finflow/docs/deployments/2026-12-07-5b61568/README.md) |
 | 〃 | 첫 화면 중 import (서버 로그 1회) | 28.9s | **5.29s (-82%)** | 〃 |
 | 〃 | 검색 임베딩 결과 | 기준 | **동일** (저장된 문서 벡터 3,415건 최대 차이 1.04e-7, 질문 180개 top-10 180/180 동일) | 〃 |
+| 근거(용어·뉴스)를 답변보다 먼저 표시 | 근거가 보이는 시각 (18문항 평균, 로컬 1회씩) | 18.01s | **6.05s (-66%)** | [PR #72](https://github.com/gawounnx/finflow/pull/72) |
+| 임베딩 모델을 이미지에 포함 | 새 인스턴스 첫 질문의 용어 검색 (`term_search`, 트래픽 0% 리비전 각 2회 평균) | 5.37s | **2.27s (-58%)**. 배포 후 운영 1회 2.00s | [PR #80](https://github.com/gawounnx/finflow/pull/80), [배포 기록](finflow/docs/deployments/2026-12-07-dd16fcb-b20fb0c-5665cd3/README.md) |
 
 <!-- 다음 개선부터 한 줄씩 추가 -->
 
@@ -72,6 +74,7 @@ flowchart TD
 | 금융용어 색인 | [금융용어 파이프라인과 재현](finflow/scripts/terms/README.md) |
 | 뉴스 갱신 | [뉴스 파이프라인](finflow/scripts/pipelines/run_news_pipeline.py) |
 | 앱·검색 | [앱과 실행 환경](finflow/README.md) |
+| 방문 분석 | [이벤트 로그 → BigQuery 뷰](finflow/analytics/README.md) |
 
 ## 기술 결정
 
@@ -81,6 +84,7 @@ flowchart TD
 | ChromaDB를 **GCS 스냅샷**으로 배포 | Cloud Run은 디스크가 휘발성이라 색인을 이미지와 분리해 재배포 없이 교체 | 앱이 화면 요청 시 직전 확인 후 5분이 지났으면 새 세대를 확인하고, 내려받아 검증한 뒤 교체하는 로직 필요 |
 | 뉴스 검색 = 키워드 + 벡터 하이브리드 | 금통위·환율처럼 고유명사와 시점이 중요한 질문에서 키워드 일치를 반영하기 위함 (벡터 단독과의 비교는 측정 예정) | 점수 가중치 튜닝 필요 |
 | 정적 임베딩을 직접 계산 | 모델이 표 조회+평균이라 PyTorch 불필요. sentence-transformers와 같은 값인지는 저장해 둔 기준값 테스트로 확인 ([개발 이력](docs/development-history.md#첫-접속-시간-개선-pytorch-제거)) | 신경망 모델로 바꾸면 재도입 필요 (그때는 코드가 바로 멈추도록 막아 둠) |
+| 방문 분석 = 앱 이벤트 → Cloud Logging → BigQuery → SQL 뷰 | 별도 수집 서버 없이 앱이 이벤트를 JSON 한 줄로 남기고, 로그 싱크로 BigQuery에 쌓아 SQL 뷰로 집계. 익명 세션 ID만 남기고 개인 정보(IP·User-Agent 원문·질문 원문)는 수집하지 않음 | 싱크의 중복 적재와 옛 형식 이벤트의 중복을 뷰에서 걸러야 함. 뷰 SQL은 샘플 데이터 테스트(CI)로 확인 |
 | 빈 DB·인증 실패를 정상으로 보지 않음 | clone 직후 빈 색인이 "정상"으로 보이던 버그 발견 | 상태 점검·예외 처리 코드 추가 ([트러블슈팅](docs/troubleshooting.md)) |
 
 ## 다음 단계
