@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import unicodedata
 from collections.abc import Callable
@@ -115,6 +116,54 @@ def score_case(case: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def percentile(values: list[float], ratio: float) -> float:
+    """정렬된 값에서 nearest-rank 방식으로 백분위수를 구한다."""
+    ordered = sorted(values)
+    index = max(0, min(len(ordered) - 1, math.ceil(ratio * len(ordered)) - 1))
+    return ordered[index]
+
+
+def summarize_latency(reports: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """단계별 응답 시간을 집계한다.
+
+    실행 순서상 첫 질문은 임베딩 모델 로딩 등이 포함된 cold 요청이라 따로 본다.
+    첫 질문이 실패해도 모델은 이미 불러왔을 수 있으므로, 성공 여부와 관계없이
+    첫 질문만 cold로 두고 나머지 성공 질문(warm)으로 평균·p50·p95와 비중을 계산한다.
+    """
+    if not reports:
+        return None
+
+    first = reports[0]
+    cold = first.get("result", {}).get("timings_ms") or first.get("timings_ms")
+    warm = [
+        report["result"]["timings_ms"] for report in reports[1:]
+        if report["status"] != "error" and "timings_ms" in report.get("result", {})
+    ]
+    if cold is None and not warm:
+        return None
+
+    stages: dict[str, Any] = {}
+    if warm:
+        mean_total = mean(timing["total"] for timing in warm)
+        for name in warm[0]:
+            values = [timing[name] for timing in warm if name in timing]
+            stages[name] = {
+                "mean": round(mean(values), 1),
+                "p50": round(percentile(values, 0.5), 1),
+                "p95": round(percentile(values, 0.95), 1),
+                "share_of_total": round(mean(values) / mean_total, 3) if mean_total else None,
+            }
+
+    stage_names = [name for name in stages if name != "total"]
+    bottleneck = max(stage_names, key=lambda name: stages[name]["mean"]) if stage_names else None
+    return {
+        "cold_request_ms": cold,
+        "warm_count": len(warm),
+        "warm_stages_ms": stages,
+        "bottleneck": bottleneck,
+    }
+
+
 def evaluate(
     cases: list[dict[str, Any]],
     ask: Callable[[str], dict[str, Any]],
@@ -130,6 +179,7 @@ def evaluate(
                 "status": "error",
                 "latency_ms": round((perf_counter() - started) * 1000, 1),
                 "error": {"type": type(error).__name__, "message": str(error)},
+                "timings_ms": getattr(error, "timings_ms", None),
             })
             continue
 
@@ -168,6 +218,7 @@ def evaluate(
         ]
         summary[f"mean_{metric}"] = round(mean(values), 4) if values else None
 
+    summary["latency"] = summarize_latency(reports)
     return {"summary": summary, "cases": reports}
 
 

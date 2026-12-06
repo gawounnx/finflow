@@ -6,7 +6,7 @@ import json
 import re
 from typing import Any
 
-from .llm import generate_answer
+from .llm import STRUCTURED_THINKING_LEVEL, generate_answer
 
 
 def get_term_name(result: dict[str, Any]) -> str:
@@ -168,7 +168,10 @@ def rerank_financial_terms(
     )
 
     try:
-        response = generate_answer(prompt=prompt)
+        response = generate_answer(
+            prompt=prompt,
+            thinking_level=STRUCTURED_THINKING_LEVEL,
+        )
         parsed = extract_json_object(response)
 
         selected_indices = normalize_selected_indices(
