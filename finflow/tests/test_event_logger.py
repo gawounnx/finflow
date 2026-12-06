@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import queue
 import time
 from types import SimpleNamespace
@@ -86,3 +87,39 @@ def test_flush_reports_timeout_when_collector_is_slow(fresh_sender, monkeypatch)
 
     assert event_logger.flush(timeout=0.05) is False
     assert event_logger.flush(timeout=5) is True
+
+
+def test_send_event_writes_one_json_line_for_the_log_sink(fresh_sender, monkeypatch, capsys):
+    monkeypatch.setattr(event_logger.requests, "post", fake_post(fresh_sender))
+
+    event_logger.send_event(
+        "record_search", "session-1", page="finflow-search",
+        properties={"question_length": 12}, automated=True,
+    )
+    assert event_logger.flush(timeout=5)
+
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    assert len(lines) == 1
+    record = json.loads(lines[0])
+    # 로그 싱크 필터(jsonPayload.log_type="finflow_event")와 맞아야 BigQuery로 간다.
+    assert record["log_type"] == event_logger.EVENT_LOG_TYPE == "finflow_event"
+    assert set(record) == {
+        "log_type", "message", "event_type", "session_id", "page",
+        "properties", "occurred_at", "automated",
+    }
+    assert record["event_type"] == "record_search"
+    assert record["properties"] == {"question_length": 12}
+    assert record["automated"] is True
+    # 수집 서버로 보내는 형식은 바꾸지 않는다.
+    assert "automated" not in fresh_sender[0] and "log_type" not in fresh_sender[0]
+
+
+def test_log_line_is_written_even_when_queue_is_full(fresh_sender, monkeypatch, capsys):
+    monkeypatch.setattr(event_logger, "_pending", queue.Queue(maxsize=1))
+    event_logger._pending.put_nowait({"event_type": "x"})
+    monkeypatch.setattr(event_logger, "_ensure_worker", lambda: None)
+
+    assert event_logger.send_event("page_view", "session-2") is False
+
+    out = capsys.readouterr().out
+    assert '"event_type": "page_view"' in out

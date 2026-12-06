@@ -1,0 +1,65 @@
+# 방문 집계 (Cloud Logging → BigQuery)
+
+앱이 이벤트마다 표준 출력에 JSON 한 줄(`log_type: finflow_event`)을 남기고, 로그 싱크가 이 줄만 BigQuery로 옮깁니다. 별도 수집 서버는 필요 없습니다.
+
+| 구성 | 값 |
+| --- | --- |
+| 이벤트 코드 | `utils/event_logger.py` (`send_event` → `log_event_line`), heartbeat는 `app_ui.py`의 `send_heartbeat` |
+| 로그 싱크 | `finflow-app-events`, 필터 `resource.type="cloud_run_revision" AND resource.labels.service_name="finflow-app" AND jsonPayload.log_type="finflow_event"` (요청 로그의 IP·User-Agent는 보내지 않음) |
+| 데이터셋 | `melodic-furnace-501500-g4:finflow_analytics` (asia-northeast3, 기존 `finflow` 데이터셋과 같은 위치) |
+| 싱크 권한 | 싱크 서비스 계정에 이 데이터셋에만 WRITER |
+| 뷰 | [`sql/`](sql/): `01_events.sql` → `02_sessions.sql` → `03_daily_visits.sql` (이 순서로 등록) |
+
+## 뷰 등록과 검증
+
+```bash
+cd finflow
+python scripts/analytics/register_views.py --dry-run   # 실행할 SQL 확인
+python scripts/analytics/register_views.py --check     # 샘플 데이터로 BigQuery에서 결과 검증(임시 데이터셋, 끝나면 삭제)
+python scripts/analytics/register_views.py             # finflow_analytics에 뷰 등록
+```
+
+- 샘플과 기대값은 [`sample/sample_data.json`](sample/sample_data.json)입니다. 들어 있는 경우는 다음과 같습니다.
+  - 같은 이벤트가 싱크와 옛 형식에 둘 다 있는 중복(세션 ID·종류·발생 시각이 같으면 싱크 쪽만 셈)
+  - 싱크가 같은 로그 항목을 여러 번 적재한 중복(같은 `insertId`는 한 번만 셈. 스트리밍 재시도로 실제 생긴 적이 있음)
+  - 싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 그대로 셈
+  - 측정 세션·자동화 브라우저 제외
+  - 다른 종류의 로그 줄
+  - KST 자정 경계
+- CI는 `tests/test_analytics_views.py`로 같은 샘플을 검증합니다. BigQuery SQL을 sqlglot으로 DuckDB용으로 바꿔 돌립니다.
+  - 적재 형식 문제처럼 DuckDB로는 드러나지 않는 것이 있습니다. 예를 들어 JSON 열에 문자열을 넣으면 `JSON_VALUE`가 NULL이 됩니다.
+  - 그래서 SQL을 바꾸면 `--check`도 실행합니다.
+
+## 남기는 값과 남기지 않는 값
+
+- **남김:** 무작위 세션 ID(탭마다 새로 만드는 UUID), 이벤트 종류, 화면 이름, 질문 길이·근거 수·단계 시간 같은 숫자, 발생 시각, 자동화 브라우저 여부(`automated`).
+- **남기지 않음:** 질문 원문, IP, User-Agent 원문, 쿠키. `automated`는 User-Agent에 `HeadlessChrome`, `bot` 같은 표시가 있는지만 앱에서 판정해 True/False로 남깁니다.
+
+## 이벤트
+
+| 이벤트 | 언제 |
+| --- | --- |
+| `page_view` | 세션(탭)이 처음 화면을 그릴 때 |
+| `record_search` | 질문을 제출할 때 |
+| `data_loaded` / `client_error` | 답변이 끝나거나 실패할 때 (단계별 시간 포함) |
+| `heartbeat` | 탭이 열려 있는 동안 1분마다. 마지막 조작 후 30분이 지나면 멈춤 |
+
+## 지표 정의
+
+- **방문(세션) 수:** 하루(KST)에 시작한 세션 수입니다. 사람 수가 아닙니다. 같은 사람이 새로고침하거나 다른 기기로 들어오면 따로 셉니다.
+- **질문 비율:** 질문을 한 번 이상 한 세션 ÷ 전체 세션입니다.
+- **머문 시간:** 세션의 첫 이벤트부터 마지막 이벤트까지입니다. 1분 단위 근삿값입니다. 조작 없이 열어 둔 탭은 최대 30분까지 셉니다. heartbeat 도입 전 세션(`dwell_tracked_with_heartbeat = false`)은 질문하지 않으면 0초로 잡혀 실제보다 짧습니다.
+- **제외:** `internal` 세션(자동화 브라우저, 배포 검증·측정 스크립트)은 `daily_visits`에서 뺍니다. 싱크 이전 세션은 `internal_sessions` 표로 표시했습니다.
+
+## 자주 쓰는 SQL
+
+```sql
+-- 하루 방문·질문 비율·머문 시간
+SELECT * FROM `melodic-furnace-501500-g4.finflow_analytics.daily_visits` ORDER BY kst_date DESC;
+
+-- 시간대별 방문 (오늘, KST)
+SELECT EXTRACT(HOUR FROM started_at AT TIME ZONE 'Asia/Seoul') AS hour_kst, COUNT(*) AS sessions
+FROM `melodic-furnace-501500-g4.finflow_analytics.sessions`
+WHERE NOT internal AND kst_date = CURRENT_DATE('Asia/Seoul')
+GROUP BY hour_kst ORDER BY hour_kst;
+```

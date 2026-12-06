@@ -1,0 +1,451 @@
+{
+  "description": "방문 집계 뷰 검증용 샘플. 세션 ID는 가짜 값이다. tests/test_analytics_views.py(DuckDB)와 scripts/analytics/register_views.py --check(BigQuery)가 같은 데이터와 기대값을 쓴다.",
+  "cases": {
+    "s1-backfill-question": "싱크 이전, 질문 1회. 머문 시간 120초",
+    "s2-backfill-view-only": "싱크 이전, 보기만 함. 머문 시간 0초",
+    "s3-backfill-internal": "싱크 이전, internal_sessions에 있는 측정 세션 → 제외",
+    "s5-sink-question": "싱크, heartbeat 2회 + 질문. 머문 시간 150초. 같은 page_view(같은 세션·종류·시각)가 backfill에도 있지만 한 번만 센다",
+    "s6-sink-heartbeat": "싱크, 보기만 하고 heartbeat 1회. 머문 시간 60초. 그 heartbeat가 같은 insertId로 4번 적재됐지만 한 번만 센다",
+    "s7-sink-automated": "싱크, automated=true → 제외",
+    "s8-sink-midnight": "UTC 12-06 15:30 = KST 12-07 00:30. KST 날짜로 센다",
+    "other-log": "log_type이 다른 줄은 무시",
+    "s9-backfill-after-sink-start": "싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 싱크에 없으므로 센다"
+  },
+  "sink": [
+    {
+      "insertId": "sample-00",
+      "timestamp": "2026-12-06T15:30:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] page_view",
+        "event_type": "page_view",
+        "session_id": "s8-sink-midnight",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-06T15:30:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-01",
+      "timestamp": "2026-12-07T00:00:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] page_view",
+        "event_type": "page_view",
+        "session_id": "s5-sink-question",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-07T00:00:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-02",
+      "timestamp": "2026-12-07T00:01:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s5-sink-question",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:01:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-03",
+      "timestamp": "2026-12-07T00:02:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s5-sink-question",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 120.0
+        },
+        "occurred_at": "2026-12-07T00:02:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-04",
+      "timestamp": "2026-12-07T00:02:30Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] record_search",
+        "event_type": "record_search",
+        "session_id": "s5-sink-question",
+        "page": "finflow-search",
+        "properties": {
+          "question_length": 14.0
+        },
+        "occurred_at": "2026-12-07T00:02:30+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-05",
+      "timestamp": "2026-12-07T00:10:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] page_view",
+        "event_type": "page_view",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-07T00:10:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-07",
+      "timestamp": "2026-12-07T00:20:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] page_view",
+        "event_type": "page_view",
+        "session_id": "s7-sink-automated",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-07T00:20:00+00:00",
+        "automated": true
+      }
+    },
+    {
+      "insertId": "sample-08",
+      "timestamp": "2026-12-07T00:21:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s7-sink-automated",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:21:00+00:00",
+        "automated": true
+      }
+    },
+    {
+      "insertId": "sample-09",
+      "timestamp": "2026-12-07T00:30:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "other",
+        "message": "다른 JSON 로그",
+        "event_type": "page_view",
+        "session_id": "other-log",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-07T00:30:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    }
+  ],
+  "backfill": [
+    {
+      "occurred_at": "2026-12-06T01:00:00Z",
+      "logged_at": "2026-12-06T01:00:00Z",
+      "event_type": "page_view",
+      "session_id": "s1-backfill-question",
+      "page": "finflow-home",
+      "properties": {
+        "app": "finflow"
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-06T01:02:00Z",
+      "logged_at": "2026-12-06T01:02:00Z",
+      "event_type": "record_search",
+      "session_id": "s1-backfill-question",
+      "page": "finflow-search",
+      "properties": {
+        "question_length": 9
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-06T02:00:00Z",
+      "logged_at": "2026-12-06T02:00:00Z",
+      "event_type": "page_view",
+      "session_id": "s2-backfill-view-only",
+      "page": "finflow-home",
+      "properties": {
+        "app": "finflow"
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-06T03:00:00Z",
+      "logged_at": "2026-12-06T03:00:00Z",
+      "event_type": "page_view",
+      "session_id": "s3-backfill-internal",
+      "page": "finflow-home",
+      "properties": {
+        "app": "finflow"
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-06T03:05:00Z",
+      "logged_at": "2026-12-06T03:05:00Z",
+      "event_type": "record_search",
+      "session_id": "s3-backfill-internal",
+      "page": "finflow-search",
+      "properties": {
+        "question_length": 20
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-07T00:00:00Z",
+      "logged_at": "2026-12-07T00:00:00Z",
+      "event_type": "page_view",
+      "session_id": "s5-sink-question",
+      "page": "finflow-home",
+      "properties": {
+        "app": "finflow"
+      },
+      "revision": "finflow-app-r2",
+      "source": "collector_failure_log"
+    },
+    {
+      "occurred_at": "2026-12-07T01:00:00Z",
+      "logged_at": "2026-12-07T01:00:00Z",
+      "event_type": "page_view",
+      "session_id": "s9-backfill-after-sink-start",
+      "page": "finflow-home",
+      "properties": {
+        "app": "finflow"
+      },
+      "revision": "finflow-app-r1",
+      "source": "collector_failure_log"
+    }
+  ],
+  "internal_sessions": [
+    {
+      "session_id": "s3-backfill-internal",
+      "reason": "headless_browser",
+      "note": "샘플: 측정 스크립트"
+    }
+  ],
+  "expected": {
+    "daily_visits": [
+      {
+        "kst_date": "2026-12-06",
+        "sessions": 2,
+        "question_sessions": 1,
+        "question_rate": 0.5,
+        "questions": 1,
+        "avg_dwell_seconds": 60.0,
+        "dwell_tracked_with_heartbeat": false
+      },
+      {
+        "kst_date": "2026-12-07",
+        "sessions": 4,
+        "question_sessions": 1,
+        "question_rate": 0.25,
+        "questions": 1,
+        "avg_dwell_seconds": 52.5,
+        "dwell_tracked_with_heartbeat": false
+      }
+    ],
+    "sessions": {
+      "s1-backfill-question": {
+        "dwell_seconds": 120,
+        "questions": 1,
+        "internal": false
+      },
+      "s2-backfill-view-only": {
+        "dwell_seconds": 0,
+        "questions": 0,
+        "internal": false
+      },
+      "s3-backfill-internal": {
+        "dwell_seconds": 300,
+        "questions": 1,
+        "internal": true
+      },
+      "s5-sink-question": {
+        "dwell_seconds": 150,
+        "questions": 1,
+        "internal": false
+      },
+      "s6-sink-heartbeat": {
+        "dwell_seconds": 60,
+        "questions": 0,
+        "internal": false
+      },
+      "s7-sink-automated": {
+        "dwell_seconds": 60,
+        "questions": 0,
+        "internal": true
+      },
+      "s8-sink-midnight": {
+        "dwell_seconds": 0,
+        "questions": 0,
+        "internal": false
+      },
+      "s9-backfill-after-sink-start": {
+        "dwell_seconds": 0,
+        "questions": 0,
+        "internal": false
+      }
+    },
+    "event_count": 15,
+    "question_length": {
+      "s1-backfill-question": 9,
+      "s5-sink-question": 14
+    }
+  }
+}

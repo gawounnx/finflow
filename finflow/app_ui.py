@@ -8,6 +8,7 @@ _SCRIPT_STARTED = perf_counter()
 
 import html
 import re
+import time
 from pathlib import Path
 from datetime import datetime
 from typing import Any
@@ -1067,6 +1068,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
             send_event(
                 event_type="record_search",
                 session_id=st.session_state.session_id,
+                automated=is_automated_session(),
                 page="finflow-search",
                 properties={
                     "question_length": len(cleaned_question),
@@ -1138,6 +1140,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 send_event(
                     event_type="data_loaded",
                     session_id=st.session_state.session_id,
+                    automated=is_automated_session(),
                     page="finflow-search",
                     properties={
                         "question_length": len(cleaned_question),
@@ -1160,6 +1163,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 send_event(
                     event_type="client_error",
                     session_id=st.session_state.session_id,
+                    automated=is_automated_session(),
                     page="finflow-search",
                     properties={
                         "question_length": len(cleaned_question),
@@ -1201,6 +1205,73 @@ def render_technology_stack() -> None:
     )
 
 
+# 자동화 브라우저(배포 검증·측정 스크립트, 크롤러)를 방문 집계에서 빼기 위한 표시.
+# User-Agent 원문은 남기지 않고, 이 목록에 걸리는지만 True/False로 남긴다.
+AUTOMATED_USER_AGENT_MARKERS = (
+    "headlesschrome",
+    "playwright",
+    "puppeteer",
+    "selenium",
+    "bot",
+    "crawler",
+    "spider",
+)
+
+# 탭이 열려 있는 동안 1분마다 heartbeat 이벤트를 남겨 머문 시간을 잰다.
+# 조작이 30분 없으면 멈춰, 배경에 열어 둔 탭이 머문 시간을 계속 늘리지 않게 한다.
+HEARTBEAT_SECONDS = 60
+HEARTBEAT_IDLE_LIMIT_SECONDS = 30 * 60
+
+
+def is_automated_user_agent(user_agent: str | None) -> bool:
+    lowered = (user_agent or "").lower()
+    return any(marker in lowered for marker in AUTOMATED_USER_AGENT_MARKERS)
+
+
+def is_automated_session() -> bool:
+    """이 세션이 자동화 브라우저인지 세션마다 한 번만 판정한다."""
+    if "automated_client" not in st.session_state:
+        try:
+            user_agent = st.context.headers.get("User-Agent")
+        except Exception:  # 헤더를 읽을 수 없는 실행 환경(테스트 등)
+            user_agent = None
+        st.session_state.automated_client = is_automated_user_agent(user_agent)
+    return st.session_state.automated_client
+
+
+def heartbeat_idle_seconds(last_interaction: float | None, now: float) -> float | None:
+    """heartbeat를 남길 때면 마지막 조작 후 지난 초를, 아니면 None을 반환한다.
+
+    - 조작 직후(30초 미만): fragment가 화면 전체 실행과 함께 돈 것이라 건너뛴다.
+    - 조작 후 30분 초과: 배경에 열어 둔 탭으로 보고 멈춘다.
+    """
+    if last_interaction is None:
+        return None
+    idle_seconds = now - last_interaction
+    if idle_seconds < HEARTBEAT_SECONDS / 2 or idle_seconds > HEARTBEAT_IDLE_LIMIT_SECONDS:
+        return None
+    return idle_seconds
+
+
+@st.fragment(run_every=HEARTBEAT_SECONDS)
+def send_heartbeat() -> None:
+    """화면 전체가 다시 실행될 때(=사용자 조작)부터 지난 시간을 기준으로 heartbeat를 남긴다.
+
+    fragment는 화면 전체 실행 때도 한 번 돌기 때문에, 방금 조작한 직후(1분 미만)는 건너뛴다.
+    """
+    idle_seconds = heartbeat_idle_seconds(st.session_state.get("last_interaction_at"), time.time())
+    if idle_seconds is None:
+        return
+
+    send_event(
+        event_type="heartbeat",
+        session_id=st.session_state.session_id,
+        automated=is_automated_session(),
+        page="finflow",
+        properties={"seconds_since_interaction": round(idle_seconds)},
+    )
+
+
 def main(*, preview: bool = False) -> None:
     """FinFlow Streamlit 애플리케이션을 실행합니다."""
     st.set_page_config(
@@ -1223,11 +1294,15 @@ def main(*, preview: bool = False) -> None:
     if "session_id" not in st.session_state:
         st.session_state.session_id = str(uuid4())
 
+    # 화면 전체가 다시 실행되는 것은 사용자 조작(질문, 메뉴 이동 등) 때다.
+    st.session_state.last_interaction_at = time.time()
+
     if "page_view_logged" not in st.session_state:
         event_started = perf_counter()
         send_event(
             event_type="page_view",
             session_id=st.session_state.session_id,
+            automated=is_automated_session(),
             page="finflow-home",
             properties={
                 "app": "finflow",
@@ -1253,6 +1328,9 @@ def main(*, preview: bool = False) -> None:
         render_header()
         st.divider()
         render_technology_stack()
+
+    if not preview:
+        send_heartbeat()
 
     startup_timing.record_once("first_render_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
     startup_timing.report_once()
