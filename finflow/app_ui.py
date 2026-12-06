@@ -1013,11 +1013,25 @@ def render_search(status: NewsSnapshotStatus) -> None:
             st.session_state.search_result = None
             st.session_state.pop("answered_question", None)
 
+            # 답변이 생성되는 대로 먼저 보여 주고, 완성되면 아래의 서식 있는 결과로 바꾼다.
+            streaming_answer = st.empty()
+            answer_so_far: list[str] = []
+
+            def show_answer_so_far(piece: str) -> None:
+                answer_so_far.append(piece)
+                streaming_answer.markdown("".join(answer_so_far))
+
             try:
                 with st.spinner(
                     "질문을 분석하고 금융 정보를 검색하고 있습니다."
                 ):
-                    result = ask_finflow(cleaned_question)
+                    try:
+                        result = ask_finflow(
+                            cleaned_question,
+                            on_answer_chunk=show_answer_so_far,
+                        )
+                    finally:
+                        streaming_answer.empty()
 
                 st.session_state.search_result = result
                 st.session_state.answered_question = cleaned_question

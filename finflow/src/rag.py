@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
-from .llm import generate_answer
+from .llm import generate_answer, generate_answer_stream
 from .news_retriever import (
     format_news_context,
     has_recency_intent,
@@ -147,16 +148,21 @@ def ask_finflow(
     query: str,
     top_k: int = DEFAULT_TOP_K,
     news_top_k: int = 5,
+    on_answer_chunk: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """질문을 분석하고 금융용어와 뉴스를 검색해 답변을 생성한다.
 
     결과의 timings_ms에 단계별 소요 시간(ms)을 담는다. 중간에 실패하면
     그때까지의 시간을 예외의 timings_ms 속성에 붙여 다시 던진다.
+
+    on_answer_chunk를 주면 답변을 스트리밍으로 받아 조각마다 호출한다.
+    이때 timings_ms의 answer_first_chunk_at에 요청 시작부터 첫 조각까지의 시간을 남긴다.
+    반환값은 스트리밍 여부와 관계없이 같은 형태다.
     """
     timer = StageTimer()
 
     try:
-        return _run_pipeline(query, top_k, news_top_k, timer)
+        return _run_pipeline(query, top_k, news_top_k, timer, on_answer_chunk)
     except Exception as error:
         error.timings_ms = timer.as_dict()  # type: ignore[attr-defined]
         raise
@@ -167,6 +173,7 @@ def _run_pipeline(
     top_k: int,
     news_top_k: int,
     timer: StageTimer,
+    on_answer_chunk: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     clean_query = validate_rag_input(
         query=query,
@@ -252,9 +259,19 @@ def _run_pipeline(
             news_results=news_results,
         )
 
-        answer = generate_answer(
-            prompt=prompt,
-        )
+        if on_answer_chunk is None:
+            answer = generate_answer(
+                prompt=prompt,
+            )
+        else:
+            def forward(piece: str) -> None:
+                timer.mark("answer_first_chunk_at")
+                on_answer_chunk(piece)
+
+            answer = generate_answer_stream(
+                prompt,
+                forward,
+            )
 
     sources = extract_sources(
         search_results=search_results,
