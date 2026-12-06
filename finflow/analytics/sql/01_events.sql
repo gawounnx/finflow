@@ -18,6 +18,9 @@ WITH sink AS (
     'log_sink' AS source
   FROM `{project}.{dataset}.run_googleapis_com_stdout`
   WHERE jsonPayload.log_type = 'finflow_event'
+  -- 싱크는 같은 로그 항목을 두 번 이상 적재할 때가 있다(스트리밍 재시도. 2026-12-07 검증에서
+  -- 새 필드로 스키마가 늘어날 때 같은 insertId가 4번 들어왔다). 로그 항목 하나만 남긴다.
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY insertId ORDER BY timestamp) = 1
 ),
 backfill AS (
   SELECT

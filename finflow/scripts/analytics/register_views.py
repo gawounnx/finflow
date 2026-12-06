@@ -106,6 +106,7 @@ def _bigquery_schemas():
 
     field = bigquery.SchemaField
     sink = [
+        field("insertId", "STRING"),
         field("timestamp", "TIMESTAMP"),
         field("resource", "RECORD", fields=[
             field("labels", "RECORD", fields=[field("revision_name", "STRING")]),

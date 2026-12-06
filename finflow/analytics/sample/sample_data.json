@@ -5,7 +5,7 @@
     "s2-backfill-view-only": "싱크 이전, 보기만 함. 머문 시간 0초",
     "s3-backfill-internal": "싱크 이전, internal_sessions에 있는 측정 세션 → 제외",
     "s5-sink-question": "싱크, heartbeat 2회 + 질문. 머문 시간 150초. 같은 page_view(같은 세션·종류·시각)가 backfill에도 있지만 한 번만 센다",
-    "s6-sink-heartbeat": "싱크, 보기만 하고 heartbeat 1회. 머문 시간 60초",
+    "s6-sink-heartbeat": "싱크, 보기만 하고 heartbeat 1회. 머문 시간 60초. 그 heartbeat가 같은 insertId로 4번 적재됐지만 한 번만 센다",
     "s7-sink-automated": "싱크, automated=true → 제외",
     "s8-sink-midnight": "UTC 12-06 15:30 = KST 12-07 00:30. KST 날짜로 센다",
     "other-log": "log_type이 다른 줄은 무시",
@@ -13,6 +13,7 @@
   },
   "sink": [
     {
+      "insertId": "sample-00",
       "timestamp": "2026-12-06T15:30:00Z",
       "resource": {
         "labels": {
@@ -33,6 +34,7 @@
       }
     },
     {
+      "insertId": "sample-01",
       "timestamp": "2026-12-07T00:00:00Z",
       "resource": {
         "labels": {
@@ -53,6 +55,7 @@
       }
     },
     {
+      "insertId": "sample-02",
       "timestamp": "2026-12-07T00:01:00Z",
       "resource": {
         "labels": {
@@ -73,6 +76,7 @@
       }
     },
     {
+      "insertId": "sample-03",
       "timestamp": "2026-12-07T00:02:00Z",
       "resource": {
         "labels": {
@@ -93,6 +97,7 @@
       }
     },
     {
+      "insertId": "sample-04",
       "timestamp": "2026-12-07T00:02:30Z",
       "resource": {
         "labels": {
@@ -113,6 +118,7 @@
       }
     },
     {
+      "insertId": "sample-05",
       "timestamp": "2026-12-07T00:10:00Z",
       "resource": {
         "labels": {
@@ -133,6 +139,7 @@
       }
     },
     {
+      "insertId": "sample-06",
       "timestamp": "2026-12-07T00:11:00Z",
       "resource": {
         "labels": {
@@ -153,6 +160,7 @@
       }
     },
     {
+      "insertId": "sample-07",
       "timestamp": "2026-12-07T00:20:00Z",
       "resource": {
         "labels": {
@@ -173,6 +181,7 @@
       }
     },
     {
+      "insertId": "sample-08",
       "timestamp": "2026-12-07T00:21:00Z",
       "resource": {
         "labels": {
@@ -193,6 +202,7 @@
       }
     },
     {
+      "insertId": "sample-09",
       "timestamp": "2026-12-07T00:30:00Z",
       "resource": {
         "labels": {
@@ -209,6 +219,69 @@
           "app": "finflow"
         },
         "occurred_at": "2026-12-07T00:30:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
+        "automated": false
+      }
+    },
+    {
+      "insertId": "sample-06",
+      "timestamp": "2026-12-07T00:11:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r2"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] heartbeat",
+        "event_type": "heartbeat",
+        "session_id": "s6-sink-heartbeat",
+        "page": "finflow",
+        "properties": {
+          "seconds_since_interaction": 60.0
+        },
+        "occurred_at": "2026-12-07T00:11:00+00:00",
         "automated": false
       }
     }

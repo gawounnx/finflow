@@ -21,6 +21,7 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 
 - 샘플과 기대값은 [`sample/sample_data.json`](sample/sample_data.json)입니다. 들어 있는 경우는 다음과 같습니다.
   - 같은 이벤트가 싱크와 옛 형식에 둘 다 있는 중복(세션 ID·종류·발생 시각이 같으면 싱크 쪽만 셈)
+  - 싱크가 같은 로그 항목을 여러 번 적재한 중복(같은 `insertId`는 한 번만 셈. 스트리밍 재시도로 실제 생긴 적이 있음)
   - 싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 그대로 셈
   - 측정 세션·자동화 브라우저 제외
   - 다른 종류의 로그 줄

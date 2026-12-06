@@ -21,6 +21,7 @@ SCRIPT = PROJECT / "scripts" / "analytics" / "register_views.py"
 DATASET = "finflow_analytics"
 
 SINK_COLUMNS = {
+    "insertId": "VARCHAR",
     "timestamp": "TIMESTAMPTZ",
     "resource": "STRUCT(labels STRUCT(revision_name VARCHAR))",
     "jsonPayload": (
@@ -125,3 +126,12 @@ def test_compare_results_reports_differences():
 
     assert any("daily_visits" in p for p in problems)
     assert any("events 행 수" in p for p in problems)
+
+
+def test_sink_rows_loaded_twice_are_counted_once(con):
+    """싱크가 같은 로그 항목(insertId)을 여러 번 적재해도 이벤트는 하나다."""
+    raw = fetch(con, f"SELECT COUNT(*) AS n FROM {DATASET}.{register_views.SINK_TABLE} "
+                     f"WHERE jsonPayload.session_id = 's6-sink-heartbeat'")[0]["n"]
+    rows = fetch(con, f"SELECT event_type FROM {DATASET}.events WHERE session_id = 's6-sink-heartbeat'")
+    assert raw == 5
+    assert sorted(r["event_type"] for r in rows) == ["heartbeat", "page_view"]
