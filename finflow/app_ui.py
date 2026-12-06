@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+from time import perf_counter
+
+# 새 인스턴스의 첫 실행에서는 아래 import(torch, sentence-transformers, chromadb)가
+# 무거워 첫 화면이 늦어진다. 걸린 시간을 src.startup_timing으로 남긴다.
+_SCRIPT_STARTED = perf_counter()
+
 import html
 import re
 from pathlib import Path
@@ -22,8 +28,11 @@ from src.pipeline_status import (
     evaluate_pipeline,
     format_kst,
 )
+from src import startup_timing
 from src.rag import ask_finflow
 from utils.event_logger import send_event
+
+startup_timing.record_once("app_imports_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
 
 
 def load_css(css_path: str = "styles/main.css") -> None:
@@ -1095,12 +1104,15 @@ def main(*, preview: bool = False) -> None:
         with st.container(key="preview_notice"):
             st.caption("예시 미리보기 · 답변과 뉴스는 고정 예시입니다.")
 
+    sync_started = perf_counter()
     pipeline_status = sync_latest_news_snapshot()
+    startup_timing.record_once("snapshot_sync_ms", (perf_counter() - sync_started) * 1000)
 
     if "session_id" not in st.session_state:
         st.session_state.session_id = str(uuid4())
 
     if "page_view_logged" not in st.session_state:
+        event_started = perf_counter()
         send_event(
             event_type="page_view",
             session_id=st.session_state.session_id,
@@ -1109,6 +1121,7 @@ def main(*, preview: bool = False) -> None:
                 "app": "finflow",
             },
         )
+        startup_timing.record_once("page_view_event_ms", (perf_counter() - event_started) * 1000)
         st.session_state.page_view_logged = True
 
     selected_page = render_sidebar()
@@ -1128,6 +1141,9 @@ def main(*, preview: bool = False) -> None:
         render_header()
         st.divider()
         render_technology_stack()
+
+    startup_timing.record_once("first_render_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
+    startup_timing.report_once()
 
 
 if __name__ == "__main__":
