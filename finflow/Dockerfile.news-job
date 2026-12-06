@@ -12,6 +12,8 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/__init__.py src/static_embedding.py ./src/
+# 마지막 단계(scripts/checks/check_suggestion_evidence.py)가 쓰는 모듈: 첫 화면 예시 질문과 뉴스 색인 읽기.
+COPY src/news_retriever.py src/suggestions.py ./src/
 COPY scripts ./scripts
 
 CMD ["python", "scripts/pipelines/run_news_pipeline.py"]

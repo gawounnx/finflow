@@ -31,6 +31,7 @@ from src.pipeline_status import (
 )
 from src import request_timing, startup_timing
 from src.rag import ask_finflow
+from src.suggestions import SUGGESTED_QUESTIONS
 from utils.event_logger import send_event
 
 startup_timing.record_once("app_imports_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
@@ -508,17 +509,6 @@ STAGE_PROGRESS_TEXT = {
     "news_search": "최근 뉴스를 찾고 있어요",
     "answer_generation": "답변을 작성하고 있어요",
 }
-
-
-# 첫 화면 예시 질문. 누르면 바로 답을 보여 준다(#87).
-# 현재 데이터로 답과 근거를 확인한 질문만 둔다. 시장 변동의 원인을 묻는 질문은
-# 근거 품질(#86)을 고치기 전까지 넣지 않는다.
-SUGGESTED_QUESTIONS: tuple[str, ...] = (
-    "기준금리가 뭐야?",
-    "소비자물가지수(CPI)는 무엇을 측정하나요?",
-    "최근 한국은행 기준금리 결정 내용을 알려줘.",
-    "대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?",
-)
 
 
 def choose_suggestion(index: int) -> None:

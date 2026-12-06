@@ -1,0 +1,103 @@
+"""첫 화면 예시 질문 목록과 뉴스 예시의 근거 기사 수 점검(뉴스 Job 마지막 단계) 테스트."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from datetime import datetime, timedelta, timezone
+
+import chromadb
+import pytest
+
+from conftest import EMBEDDING_DIM, PROJECT_ROOT
+from src import news_retriever
+from src.suggestions import SUGGESTIONS, EvidenceRule, count_evidence_articles, evidence_report
+
+NOW = datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc)
+RULE = EvidenceRule(keyword_groups=(("기준금리",), ("한국은행", "한은")), min_strong=1, min_any=3)
+SCRIPT = PROJECT_ROOT / "scripts" / "checks" / "check_suggestion_evidence.py"
+
+
+def article(title: str, body: str = "", days_ago: float = 1) -> dict:
+    published = (NOW - timedelta(days=days_ago)).isoformat()
+    return {"title": title, "summary": body, "published_at": published}
+
+
+def count(articles, rule=RULE):
+    return count_evidence_articles(
+        articles, rule, now=NOW, retention_days=7,
+        parse_published_at=news_retriever.parse_published_at,
+    )
+
+
+def test_counts_title_and_body_matches_inside_retention_only():
+    articles = [
+        article("한국은행, 기준금리 3.25%로 인상"),                       # 제목: strong + any
+        article("은행 예금금리 줄인상", "한은 기준금리 인상 뒤 예금금리가"),  # 본문: any
+        article("일본은행 기준금리 인상 추진"),                            # 한국은행 아님
+        article("한은 기준금리 동결", days_ago=8),                          # 보관 기간 밖
+        article("코스피 마감"),                                             # 무관
+    ]
+
+    assert count(articles) == {"strong": 1, "any": 2}
+
+
+def test_every_news_suggestion_has_an_evidence_rule():
+    for suggestion in SUGGESTIONS:
+        if suggestion.kind == "뉴스":
+            assert suggestion.evidence is not None, suggestion.question
+            assert suggestion.evidence.min_strong >= 1 and suggestion.evidence.min_any >= 1
+
+
+def test_report_flags_news_suggestion_when_evidence_ages_out():
+    fresh = [article("한국은행, 기준금리 인상") for _ in range(3)] + [
+        article("예금금리", "한국은행 기준금리 결정 뒤") for _ in range(5)
+    ]
+    aged = [dict(a, published_at=(NOW - timedelta(days=9)).isoformat()) for a in fresh]
+
+    ok = evidence_report(fresh, now=NOW, retention_days=7,
+                         parse_published_at=news_retriever.parse_published_at)
+    low = evidence_report(aged, now=NOW, retention_days=7,
+                          parse_published_at=news_retriever.parse_published_at)
+
+    news_indexes = [i for i, s in enumerate(SUGGESTIONS) if s.evidence is not None]
+    assert [r["suggestion_index"] for r in ok] == news_indexes
+    assert all(r["ok"] for r in ok)
+    assert not any(r["ok"] for r in low)
+    assert all(r["strong"] == 0 and r["any"] == 0 for r in low)
+
+
+def load_script():
+    spec = importlib.util.spec_from_file_location("check_suggestion_evidence", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize(("with_evidence", "severity"), [(True, "INFO"), (False, "WARNING")])
+def test_job_check_logs_one_json_line_per_news_suggestion(isolated, capsys, with_evidence, severity):
+    """방금 만든 ChromaDB를 읽어 기준 충족 여부를 JSON 한 줄로 남기고, 미달이어도 실패하지 않는다."""
+    _, local_chroma = isolated
+    now = datetime.now(timezone.utc)
+    titles = ["한국은행 기준금리 인상"] * 6 if with_evidence else ["코스피 마감"] * 6
+    collection = chromadb.PersistentClient(path=str(local_chroma)).get_or_create_collection(
+        news_retriever.NEWS_COLLECTION_NAME
+    )
+    # 한 기사가 청크 두 개로 나뉘어도 한 번만 센다.
+    collection.add(
+        ids=[f"news-{i}-{part}" for i in range(6) for part in (0, 1)],
+        documents=[f"{titles[i]} 본문 {part}" for i in range(6) for part in (0, 1)],
+        metadatas=[{"article_id": f"a{i}", "title": titles[i], "published_at": now.isoformat()}
+                   for i in range(6) for _ in (0, 1)],
+        embeddings=[[0.1] * EMBEDDING_DIM for _ in range(12)],
+    )
+
+    assert load_script().main() == 0
+
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    assert len(lines) == sum(1 for s in SUGGESTIONS if s.evidence is not None)
+    record = lines[0]
+    assert record["severity"] == severity
+    assert record["message"].startswith("[예시 질문 근거]")
+    assert record["indexed_articles"] == 6
+    assert record["any"] == (6 if with_evidence else 0)

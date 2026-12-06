@@ -13,7 +13,6 @@ AppTest에는 키보드 입력이 없어 Enter 키 자체를 누를 수는 없�
 
 from __future__ import annotations
 
-import ast
 import json
 from dataclasses import dataclass, field
 from typing import Any
@@ -26,20 +25,11 @@ import src.rag as rag
 import src.request_timing as request_timing
 import utils.event_logger as event_logger
 from conftest import PROJECT_ROOT, make_chroma
+from src.suggestions import SUGGESTED_QUESTIONS
 
 APP_PATH = str(PROJECT_ROOT / "app_ui.py")
 
 
-def _suggested_questions() -> tuple[str, ...]:
-    """app_ui.py를 실행하지 않고 예시 질문 목록만 읽는다."""
-    tree = ast.parse((PROJECT_ROOT / "app_ui.py").read_text(encoding="utf-8"))
-    for node in tree.body:
-        if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) == "SUGGESTED_QUESTIONS":
-            return ast.literal_eval(node.value)
-    raise AssertionError("app_ui.py에 SUGGESTED_QUESTIONS가 없습니다.")
-
-
-SUGGESTED_QUESTIONS = _suggested_questions()
 SUGGESTION_INDEX = 0
 SUGGESTION = SUGGESTED_QUESTIONS[SUGGESTION_INDEX]
 SUGGESTION_KEY = f"suggestion_{SUGGESTION_INDEX}"
