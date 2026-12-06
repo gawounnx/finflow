@@ -1,5 +1,7 @@
 # FinFlow — 금융 뉴스를 '용어 + 근거'로 읽게 돕는 RAG 서비스
 
+[![tests](https://github.com/gawounnx/finflow/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/gawounnx/finflow/actions/workflows/tests.yml)
+
 > 금융 입문자가 뉴스 속 낯선 용어를 물으면, 한국은행 공식 정의와 최근 7일 기사 근거를 함께 보여주는 개인 프로젝트입니다.
 > 데이터 수집부터 색인 갱신, 검색, 배포까지 직접 설계하고 운영했습니다.
 
@@ -29,7 +31,7 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 금융용어 색인 | 한국은행 PDF → 용어 **770건**, 벡터 청크 **1,121건** 재현 | [재현 결과](finflow/scripts/terms/README.md#4-검증-방법과-결과) |
 | 뉴스 갱신 | 하루 3회(08·12·18시) 자동 수집, 최근 7일 보관, 재실행 시 중복 **0건** | [평가 기록](docs/evaluation.md) |
 | 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/) |
-| 회귀 테스트 | **225건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정) | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
+| 회귀 테스트 | GitHub Actions에서 PR마다 **283건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
 | 응답 시간 | warm 평균 **29.0s → 17.1s (-41%)**, p95 41.7s → 23.0s | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
 
 ## 개선 기록
