@@ -1,0 +1,45 @@
+{
+  "mode": "live_gemini",
+  "status": "completed",
+  "started_at_kst": "2026-11-28T15:43:23+09:00",
+  "host": "Darwin 26.7.3 arm64",
+  "python": "3.12.13",
+  "git_commit": "9e8dc0568683368bd26545d3957e10b404765008",
+  "git_branch": "feat/finflow-ui-redesign",
+  "retriever_import": "~/projects/de-bootcamp-2026/finflow/src/retriever.py",
+  "changed_code_since_baseline": [
+    "src/retriever.py"
+  ],
+  "code_sha256": {
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce",
+    "app_ui.py": "24102029836959c21d66d21850c0073bb31dc0a03d75df3413ff9fe7f8a09933",
+    "src/rag.py": "8b7a8076194eb61a81c0a09c537ea48a9e105123b7d42affd5263386c2603be7",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/retriever.py": "525850e8af8ec896c34b8bde1cefb3fd08781dbc315c2e02dc68ac3034d9f4c6",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_retriever.py": "5e6be243c8337bcefa068f6f269dfe9c04581e5dbae516a3218609edbe0dba8d"
+  },
+  "baseline_files_sha256": {
+    "cases.json": "0ba6acda4b80cf82cea5fcfd8327cd85335cee6ee9cdad706bdada08db106d14",
+    "live-raw.json": "30b3170fff1fdcc5a696ba9d6edd87be96963a3b86dc3773bf361ca2810cf91f",
+    "live-metadata.json": "75e00657caf96794cc6005a813c3c70dc04fe67ba404bceefb95b30a1e0a1abd",
+    "snapshot-metadata.json": "f5539b529f70b3a49ba667668cefb90684f40f5997605faea6147526de8a9ea2",
+    "report.md": "3f35ad15f3f3192865e3955382c4e1d149f6e3f17837c8dc05f41e100559e408"
+  },
+  "cases_file": "scripts/rag/evaluation_results/2026-11-28/cases.json",
+  "cases_sha256": "0ba6acda4b80cf82cea5fcfd8327cd85335cee6ee9cdad706bdada08db106d14",
+  "model_config": "gemini-flash-latest",
+  "model_resolved_version": null,
+  "data_generation": "1795834875310250",
+  "chroma_path": "~/projects/de-bootcamp-2026/finflow/data/chroma",
+  "chroma_sqlite_sha256_before": "4993ab9e78b91d5f72ad32e47a5c67c9ad2016eb06fe479544b947e1ff1b1d6f",
+  "latency_definition": "Mac wall-clock duration of ask_finflow per question.",
+  "term_rank_definition": "Post-rerank position is the order in result.sources.",
+  "evidence_label": "검색된 근거",
+  "ended_at_kst": "2026-11-28T15:44:53+09:00",
+  "cli_exit_code": 0,
+  "chroma_sqlite_sha256_after": "2bb40930af615467b65a8c6b9b8e33eb9335b9490a6de933ed11755cdf6f88ec",
+  "credential_redacted": false
+}

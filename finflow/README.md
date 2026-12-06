@@ -163,7 +163,7 @@ python -m pytest tests -v
 
 ## 4. 컨테이너 빌드와 배포
 
-> 2026-11-26에 Cloud Build로 앱 이미지를 빌드해 Cloud Run에 배포했습니다. 당시 `finflow-app-00014-kos` 리비전은 트래픽 0% 태그 URL에서 확인한 뒤 전환했습니다. 뉴스 Job은 Cloud Scheduler `finflow-news-daily`(매일 08·12·18시 KST)로 실행합니다. [검증 범위](../README.md#검증)
+> 2026-11-26에 Cloud Build로 앱 이미지를 빌드해 Cloud Run에 배포했습니다. 당시 `finflow-app-00014-kos` 리비전은 트래픽 0% 태그 URL에서 확인한 뒤 전환했습니다. 이 리비전은 11-28 배포 이후 트래픽 0%로 보존된 롤백 대상입니다. 뉴스 Job은 Cloud Scheduler `finflow-news-daily`(매일 08·12·18시 KST)로 실행합니다. [검증 범위](../README.md#검증)
 >
 > 2026-11-28에 `cda098a`(뉴스 검색 개선)를 같은 방식으로 배포해 현재 `finflow-app-cda098a` 리비전이 트래픽 100%를 받습니다. 이미지, 검증 결과, 한계, 롤백 방법은 [배포 기록](docs/deployments/2026-11-28-cda098a/README.md)에 있습니다.
 

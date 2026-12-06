@@ -1,0 +1,89 @@
+{
+  "mode": "live_gemini",
+  "status": "completed",
+  "started_at_kst": "2026-11-28T16:10:08+09:00",
+  "host": "Darwin 26.7.3 arm64",
+  "python": "3.12.13",
+  "git_commit": "9e8dc0568683368bd26545d3957e10b404765008",
+  "git_branch": "feat/finflow-ui-redesign",
+  "code_origin": "Current working tree frozen to an isolated copy before execution",
+  "code_sha256": {
+    "src/stock_repository.py": "fcae0b0f80045e9a25c6d1a52cf03370e9992654f8e00b2a49bda476a6029156",
+    "src/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_snapshot.py": "f2700d202e52ef013a5bb4d9dd5151a9169a42c1dbc610d335d14a75fbfc7921",
+    "src/retriever.py": "525850e8af8ec896c34b8bde1cefb3fd08781dbc315c2e02dc68ac3034d9f4c6",
+    "src/news_retriever_keyword_backup.py": "6eb5977328846767a8867446e8f356a06cefce22675652fd2ce8e58bdbdf06dc",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/rag.py": "8b7a8076194eb61a81c0a09c537ea48a9e105123b7d42affd5263386c2603be7",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/news_retriever.py": "5e6be243c8337bcefa068f6f269dfe9c04581e5dbae516a3218609edbe0dba8d",
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce"
+  },
+  "distance_fix_provenance": "4f884d7 keyword distance already in Cloud Run finflow-app-00014-kos, applied earlier to the older local worktree",
+  "cases_sha256": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+  "model_config": "gemini-flash-latest",
+  "sdk_api_version": "v1beta",
+  "package_versions": {
+    "google-genai": "2.14.0",
+    "chromadb": "1.5.9",
+    "sentence-transformers": "5.6.1",
+    "httpx": "0.28.1",
+    "tenacity": "9.1.4"
+  },
+  "retry_options": null,
+  "max_sdk_attempts_per_request": 1,
+  "application_question_attempt_policy": "At most one ask_finflow invocation per question in the saved order",
+  "data_generation": "1795834875310250",
+  "source_chroma_path": "~/projects/de-bootcamp-2026/finflow/data/chroma",
+  "source_chroma_file_sha256": {
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/data_level0.bin": "030e92a559b0e8d2d205eab9db9d74ee364a8df9ba61163d7508d5a2f47e6d40",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/header.bin": "e5db41306be1e051850639d8c081ae5f8ea1a1e68f600e85dc248531ebe2a8b2",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/index_metadata.pickle": "34650bcd1c16fc931c2df77c3d1142c617ae9eef26a0a5f5077df9c6338cfa3a",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/length.bin": "bc3805534059df26e31bbf3c0a0a79436e40cbc0c52a51d03be04838cd72de90",
+    "6b5cae74-5179-4d61-be40-9fe34ac1db16/link_lists.bin": "7e1164cafcb595d411c862b3d5753e18568b2f349c8c63ef49e0f8ae2b2207e1",
+    "chroma.sqlite3": "2bb40930af615467b65a8c6b9b8e33eb9335b9490a6de933ed11755cdf6f88ec",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/data_level0.bin": "11c61df24cfb21eeede3f23bf23aa8dbfda411707c90ff2883085fef525b153d",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/header.bin": "c782c81354cdd52ca0854ed34df8df6e51330fa677ca120142437b63fac75529",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/index_metadata.pickle": "8b606abd4d811cd30fd999f23210334f5412bf7c3dfd54ed74b703b8498b5ff0",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/length.bin": "d1703a1ea49fd46e9fcf4c5a68af3da51b9d06f7d991d00fb0c46e4876716ae3",
+    "f5db2e2c-5021-4a42-b65d-ae1b687cd2ba/link_lists.bin": "6412b29cb221ed828f862f97a765bc111ff23dd50f33163190298058f9a49b92"
+  },
+  "collection_counts": {
+    "financial_news": 2294,
+    "financial_terms": 1121
+  },
+  "news_published_range_utc": [
+    "2026-11-21T03:07:00+00:00",
+    "2026-11-28T02:58:00+00:00"
+  ],
+  "news_ingest_cursor_utc": "2026-11-28T03:00:21.014336+00:00",
+  "latency_definition": "Mac elapsed time measured by existing CLI around ask_finflow, including Gemini and local model loading on first use",
+  "cli_exit_code": 1,
+  "credential_redacted": false,
+  "summary": {
+    "total": 18,
+    "passed": 13,
+    "failed": 5,
+    "errors": 0,
+    "query_analysis_fallbacks": 0,
+    "rerank_fallbacks": 3,
+    "mean_term_recall": 1.0,
+    "mean_term_reciprocal_rank": 1.0,
+    "mean_answer_keyword_coverage": 0.9074,
+    "mean_news_topic_hit": 0.75
+  },
+  "ended_at_kst": "2026-11-28T16:18:40+09:00",
+  "question_attempts": 18,
+  "gemini_sdk_calls": 54,
+  "gemini_response_model_versions": [
+    "gemini-3.8-flash"
+  ],
+  "frozen_chroma_sqlite_sha256_after": "a253afa9f8c9c59198dbae1e56777908e73228955da53e9ed8b29398b45ba28e",
+  "source_chroma_unchanged": true,
+  "source_cases_unchanged": true,
+  "source_code_unchanged": true,
+  "prior_records_unchanged": true
+}

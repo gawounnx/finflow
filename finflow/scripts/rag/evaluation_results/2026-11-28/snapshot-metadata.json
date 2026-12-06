@@ -1,0 +1,45 @@
+{
+  "remote": {
+    "uri": "gs://dbai-2026-project/finflow/vectorstore/chroma/latest.tar.gz",
+    "generation": "1795834875310250",
+    "updated_at": "2026-11-28T12:01:15+09:00",
+    "md5_base64": "HenOdTRa8epLkyXGDaBE/Q==",
+    "crc32c_base64": "sHaG/w==",
+    "size_bytes": 23847252,
+    "cloud_run_revision": "finflow-app-00014-kos"
+  },
+  "local_before": {
+    "collections": {
+      "financial_news": 199,
+      "financial_terms": 1121
+    },
+    "news_oldest_utc": "2026-08-01T00:07:00+00:00",
+    "news_latest_utc": "2026-08-01T09:18:00+00:00",
+    "ingest_metadata": {},
+    "sqlite_sha256": "905f0dd459f7f650868cea45e754be5db08748973494719010ac4a8bd55b2d1e"
+  },
+  "downloaded": {
+    "collections": {
+      "financial_news": 2294,
+      "financial_terms": 1121
+    },
+    "news_oldest_utc": "2026-11-21T03:07:00+00:00",
+    "news_latest_utc": "2026-11-28T02:58:00+00:00",
+    "ingest_metadata": {
+      "ingest_cursor_article_id": "f1ab155d5305161cc615ec57",
+      "ingest_cursor_collected_at": "2026-11-28T03:00:21.014336+00:00",
+      "ingest_gap_lower_article_id": "",
+      "ingest_state_version": null,
+      "ingest_gap_lower_collected_at": "",
+      "ingest_gap_upper_article_id": "",
+      "ingest_gap_upper_collected_at": ""
+    },
+    "sqlite_sha256": "968d1d5e357e48a4eca4c943ac7f234bc0107dbcfad746780f6886bf1e6a9763"
+  },
+  "validated_at_kst": "2026-11-28T15:10:18+09:00",
+  "local_path": "~/projects/de-bootcamp-2026/finflow/data/chroma",
+  "backup_path": "~/projects/de-bootcamp-2026/finflow/data/.chroma-backups/pre-1795834875310250/chroma",
+  "replacement": "installed_verified",
+  "app_loaded_generation": null,
+  "installed_at_kst": "2026-11-28T15:10:41+09:00"
+}

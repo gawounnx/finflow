@@ -1,0 +1,98 @@
+[
+  {
+    "id": "policy-rate-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:40:18+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:40:47+09:00"
+  },
+  {
+    "id": "policy-rate-news-decision",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:40:47+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:41:09+09:00"
+  },
+  {
+    "id": "usd-krw-november-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:41:09+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:41:36+09:00"
+  },
+  {
+    "id": "semiconductor-export-news",
+    "attempt": 1,
+    "started_at_kst": "2026-11-28T16:41:36+09:00",
+    "gemini_calls": [
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      },
+      {
+        "model": "gemini-flash-latest",
+        "status": "returned",
+        "model_version": "gemini-3.8-flash"
+      }
+    ],
+    "status": "returned",
+    "ended_at_kst": "2026-11-28T16:42:06+09:00"
+  }
+]

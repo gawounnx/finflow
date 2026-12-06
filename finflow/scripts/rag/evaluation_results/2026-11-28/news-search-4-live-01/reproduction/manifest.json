@@ -1,0 +1,51 @@
+{
+  "base_commit": "9e8dc0568683368bd26545d3957e10b404765008",
+  "live_cases_sha256": "da96bf800fbd6317683d9c11a9cddb2922e12a4ade324291a15de8322e2541b8",
+  "source_suite_sha256": "feb02d673d57a923747f8364a108f091a521e621c246821b94765a702ef11bdf",
+  "live_code_sha256": {
+    "src/stock_repository.py": "fcae0b0f80045e9a25c6d1a52cf03370e9992654f8e00b2a49bda476a6029156",
+    "src/config.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_snapshot.py": "f2700d202e52ef013a5bb4d9dd5151a9169a42c1dbc610d335d14a75fbfc7921",
+    "src/retriever.py": "525850e8af8ec896c34b8bde1cefb3fd08781dbc315c2e02dc68ac3034d9f4c6",
+    "src/news_retriever_keyword_backup.py": "6eb5977328846767a8867446e8f356a06cefce22675652fd2ce8e58bdbdf06dc",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/rag.py": "fa5849131c8da1a35dc6cb6c1ad289982b0b6c268082cc6973ab12f55eb1a7f8",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/news_retriever.py": "2a121fa2a6011bc15f876d25ff17e22ff9a7327276a0477f041e98f5014a6bf8",
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce"
+  },
+  "source_data_generation": "1795834875310250",
+  "original_files_sha256": {
+    "live-raw.json": "46592f54d928fc4fd2c3e4cfacfdff54daeeae53221410080820d91305f8325c",
+    "run-metadata.json": "ff6989062999fe3ca29171fb9f9170bc79490e9b41f97d628b5fa5e32c3c1150",
+    "offline-rankings.json": "17456ae9019ac4ed0eaa2a0a2c7dcb1a5d52e2d6626e38bf3fa60396eb363dfc",
+    "report.md": "da9d45e4a1beda9369ae519d33333b5df214bce18ace838c1c2e410e5753329d",
+    "cases.json": "da96bf800fbd6317683d9c11a9cddb2922e12a4ade324291a15de8322e2541b8",
+    "request-audit.json": "4900e0489e6ae9fb36135d73f970530b069661134e78444da84e83b36a8d50b9"
+  },
+  "reproduction_files_sha256": {
+    "ai-review-notes.json": "059aced9e917290be0dfdb5af42ebe46151e9da5ec8cde3703d714aea8d8edf8",
+    "run_live.py": "fdb9214c72027f6b140b60e55362fad51399ba4b48d822ce15b97227dea589e5",
+    "generate_report.py": "c0f02bc4af7a830674a3c4c5115efdcf0d5ff860384c127d353d19604a7ab1ea",
+    "trace_search.py": "9ea7b50fe5bb0eb03f4c9d8b18b05c3066920490a13a2ebafb7139717c7e4342",
+    "live-news-search.patch": "4cacda5b28ecba254f46f6dc68c9c32b7e6a506286f19dba56f423e8c915736c"
+  },
+  "verified": {
+    "live_patch_reproduced_both_source_hashes": true,
+    "report_reproduced_byte_for_byte": true
+  },
+  "published_redaction": {
+    "date": "2026-12-06",
+    "change": "공개 저장소에 올리며 run-metadata.json의 로컬 홈 경로 '/Users/<사용자>/'를 '~/'로 바꿨다. 다른 값은 그대로다.",
+    "files": {
+      "run-metadata.json": {
+        "original_sha256": "1c0b5ff75b4e266994198c84e3b99dbc2c39f905d335bbd81f78e60ba6b351e8",
+        "published_sha256": "ff6989062999fe3ca29171fb9f9170bc79490e9b41f97d628b5fa5e32c3c1150"
+      }
+    },
+    "report_reproduced_byte_for_byte_after_redaction": true
+  }
+}

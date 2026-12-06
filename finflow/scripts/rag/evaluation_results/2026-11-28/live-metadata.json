@@ -1,0 +1,37 @@
+{
+  "mode": "live_gemini",
+  "status": "completed",
+  "started_at_kst": "2026-11-28T15:11:16+09:00",
+  "host": "Darwin 26.7.3 arm64",
+  "python": "3.12.13",
+  "git_commit": "9e8dc0568683368bd26545d3957e10b404765008",
+  "git_branch": "feat/finflow-ui-redesign",
+  "worktree_code_status": [
+    "M app_ui.py",
+    " M src/prompt.py",
+    "?? scripts/rag/evaluate.py"
+  ],
+  "code_sha256": {
+    "scripts/rag/evaluate.py": "a24f37ace9d8aacd9e1605188d872c2546c18301aaf0c28e32cc7fce7b9dd3ce",
+    "app_ui.py": "24102029836959c21d66d21850c0073bb31dc0a03d75df3413ff9fe7f8a09933",
+    "src/rag.py": "8b7a8076194eb61a81c0a09c537ea48a9e105123b7d42affd5263386c2603be7",
+    "src/llm.py": "8d3c1aa37b0e07da4be5ed1cac645ead10ff24c7193e95bb93ff6ca4b3a43260",
+    "src/prompt.py": "311a6614fbb139a1fb8ccb19b1f57b9e63050372b9fc17fd6dba9518334d066e",
+    "src/query_analyzer.py": "e6418f7080b43ff49801ad4f383c0cf750057094697f619dfada94dfe9bde829",
+    "src/retriever.py": "083ea4f972e4c7306495fbadc1f59cd2b269b34d2ca8bca47d9e0b347577af62",
+    "src/reranker.py": "ec32c46b0197b56564e6e3b846b1cfeab52ac243793d3a8fb6cf9fca699ccb61",
+    "src/news_retriever.py": "5e6be243c8337bcefa068f6f269dfe9c04581e5dbae516a3218609edbe0dba8d"
+  },
+  "cases_sha256": "0ba6acda4b80cf82cea5fcfd8327cd85335cee6ee9cdad706bdada08db106d14",
+  "model_config": "gemini-flash-latest",
+  "model_resolved_version": null,
+  "data_generation": "1795834875310250",
+  "chroma_sqlite_sha256_before": "968d1d5e357e48a4eca4c943ac7f234bc0107dbcfad746780f6886bf1e6a9763",
+  "latency_definition": "Mac wall-clock duration of ask_finflow per question. The first query may include local model loading.",
+  "term_rank_definition": "Use order in result.sources for post-rerank position. The original rank field comes from retrieval.",
+  "evidence_label": "검색된 근거",
+  "ended_at_kst": "2026-11-28T15:12:37+09:00",
+  "cli_exit_code": 1,
+  "chroma_sqlite_sha256_after": "4993ab9e78b91d5f72ad32e47a5c67c9ad2016eb06fe479544b947e1ff1b1d6f",
+  "credential_redacted": false
+}
