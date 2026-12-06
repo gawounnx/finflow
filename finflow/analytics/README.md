@@ -20,7 +20,8 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 ```
 
 - 샘플과 기대값은 [`sample/sample_data.json`](sample/sample_data.json)입니다. 들어 있는 경우는 다음과 같습니다.
-  - 싱크 이전·이후 이벤트가 겹치는 중복
+  - 같은 이벤트가 싱크와 옛 형식에 둘 다 있는 중복(세션 ID·종류·발생 시각이 같으면 싱크 쪽만 셈)
+  - 싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 그대로 셈
   - 측정 세션·자동화 브라우저 제외
   - 다른 종류의 로그 줄
   - KST 자정 경계

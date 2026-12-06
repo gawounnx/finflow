@@ -19,17 +19,20 @@ WITH sink AS (
   FROM `{project}.{dataset}.run_googleapis_com_stdout`
   WHERE jsonPayload.log_type = 'finflow_event'
 ),
-cutover AS (
-  -- 싱크가 받기 시작한 뒤의 옛 형식 줄은 쓰지 않는다(같은 이벤트를 두 번 세지 않게).
-  SELECT MIN(occurred_at) AS started_at FROM sink
-),
 backfill AS (
   SELECT
-    occurred_at, event_type, session_id, page,
-    TO_JSON_STRING(properties) AS properties,
-    FALSE AS automated, revision, source
-  FROM `{project}.{dataset}.backfill_events`
-  WHERE occurred_at < IFNULL((SELECT started_at FROM cutover), TIMESTAMP '9999-12-31')
+    b.occurred_at, b.event_type, b.session_id, b.page,
+    TO_JSON_STRING(b.properties) AS properties,
+    FALSE AS automated, b.revision, b.source
+  FROM `{project}.{dataset}.backfill_events` AS b
+  -- 같은 이벤트가 싱크에도 있으면 싱크 쪽만 쓴다(두 번 세지 않게). 시각으로 자르지 않는 이유:
+  -- 새 코드가 일부 리비전에만 있는 동안(태그 검증, 배포 중) 옛 형식으로만 남는 이벤트도 있다.
+  WHERE NOT EXISTS (
+    SELECT 1 FROM sink AS s
+    WHERE s.session_id = b.session_id
+      AND s.event_type = b.event_type
+      AND s.occurred_at = b.occurred_at
+  )
 )
 SELECT
   e.*,
