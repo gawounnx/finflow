@@ -21,10 +21,13 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
+from time import perf_counter  # 테스트가 time 모듈을 가짜로 바꿔도 측정은 유지한다.
 
 from google.api_core.exceptions import GoogleAPIError, NotFound
 from google.auth.exceptions import GoogleAuthError
 from google.cloud import storage
+
+from . import startup_timing
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -254,13 +257,21 @@ def _download_snapshot(
     archive_path = version_root / "snapshot.tar.gz"
 
     try:
+        started = perf_counter()
         blob.download_to_filename(str(archive_path))
+        startup_timing.record_once(
+            "snapshot_download_ms", (perf_counter() - started) * 1000
+        )
 
+        started = perf_counter()
         with tarfile.open(archive_path, mode="r:gz") as archive:
             _safe_extract(
                 archive=archive,
                 destination=version_root,
             )
+        startup_timing.record_once(
+            "snapshot_extract_ms", (perf_counter() - started) * 1000
+        )
 
         if not (chroma_path / CHROMA_DB_FILENAME).exists():
             raise FileNotFoundError(
@@ -415,7 +426,12 @@ def sync_latest_news_snapshot(
                     generation=generation,
                 )
                 try:
+                    inspect_started = perf_counter()
                     counts = inspect_chroma(chroma_path)
+                    startup_timing.record_once(
+                        "snapshot_inspect_ms",
+                        (perf_counter() - inspect_started) * 1000,
+                    )
                 except Exception as error:  # chromadb 내부 오류 유형이 다양함
                     raise SnapshotValidationError(
                         "내려받은 스냅샷의 ChromaDB를 열 수 없습니다 "
