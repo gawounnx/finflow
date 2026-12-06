@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import os
+from collections.abc import Callable
 from functools import lru_cache
 
 from dotenv import load_dotenv
@@ -176,6 +177,49 @@ def generate_answer(
         ) from error
 
     answer = (response.text or "").strip()
+
+    if not answer:
+        raise RuntimeError("Gemini가 빈 답변을 반환했습니다.")
+
+    return answer
+
+
+def generate_answer_stream(
+    prompt: str,
+    on_chunk: Callable[[str], None],
+    *,
+    timeout_seconds: float = ANSWER_TIMEOUT_SECONDS,
+) -> str:
+    """답변을 스트리밍으로 받아 조각마다 on_chunk를 부르고, 전체 답변을 반환한다.
+
+    timeout_seconds는 조각 사이에 기다리는 최대 시간이다. 그 안에 다음 조각이
+    오지 않으면 GeminiTimeoutError를 낸다.
+    """
+    clean_prompt = validate_prompt(prompt)
+    client = load_gemini_client()
+    pieces: list[str] = []
+
+    try:
+        stream = client.models.generate_content_stream(
+            model=get_model_name(),
+            contents=clean_prompt,
+            config=build_generate_config(None, timeout_seconds),
+        )
+        for response in stream:
+            piece = response.text or ""
+            if piece:
+                pieces.append(piece)
+                on_chunk(piece)
+    except TIMEOUT_EXCEPTIONS as error:
+        raise GeminiTimeoutError(
+            f"Gemini가 {timeout_seconds:g}초 안에 응답하지 않았습니다."
+        ) from error
+    except Exception as error:
+        raise RuntimeError(
+            f"Gemini 답변 생성 중 오류가 발생했습니다: {error}"
+        ) from error
+
+    answer = "".join(pieces).strip()
 
     if not answer:
         raise RuntimeError("Gemini가 빈 답변을 반환했습니다.")

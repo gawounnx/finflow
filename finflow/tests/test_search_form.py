@@ -35,7 +35,9 @@ class SearchSpy:
     calls: list[str] = field(default_factory=list)
     responses: dict[str, Any] = field(default_factory=dict)
 
-    def __call__(self, question: str) -> Any:
+    streamed: list[str] = field(default_factory=list)
+
+    def __call__(self, question: str, on_answer_chunk=None) -> Any:
         self.calls.append(question)
         response = self.responses.get(
             question,
@@ -44,6 +46,14 @@ class SearchSpy:
 
         if isinstance(response, Exception):
             raise response
+
+        # 실제 스트리밍처럼 답변을 조각으로 나눠 콜백에 넘긴다.
+        if on_answer_chunk is not None and isinstance(response, dict):
+            answer = str(response.get("answer", ""))
+            for start in range(0, len(answer), 5):
+                piece = answer[start:start + 5]
+                self.streamed.append(piece)
+                on_answer_chunk(piece)
 
         return response
 
@@ -173,3 +183,19 @@ def test_suggestion_fills_question_without_searching(search_app):
     at.button(key="analyze_button").click().run()
 
     assert spy.calls == [SUGGESTION]
+
+
+def test_answer_is_streamed_then_replaced_by_formatted_result(search_app):
+    """생성 중에는 조각을 흘려 보여 주고, 끝나면 서식 있는 결과 하나만 남는다."""
+    at, spy, _ = search_app
+    question = "기준금리 인상 효과"
+    spy.responses[question] = {"answer": "기준금리가 오르면 대출 이자가 늘어납니다.", "references": []}
+
+    at.text_input(key="search_question").input(question)
+    at.button(key="analyze_button").click()
+    at.run()
+
+    assert not at.exception
+    assert len(spy.streamed) > 1
+    assert "".join(spy.streamed) == "기준금리가 오르면 대출 이자가 늘어납니다."
+    assert page_text(at).count("기준금리가 오르면 대출 이자가 늘어납니다.") == 1

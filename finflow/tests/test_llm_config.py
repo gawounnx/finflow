@@ -283,3 +283,54 @@ def test_structured_calls_still_raise_other_errors(monkeypatch):
 
     with pytest.raises(RuntimeError, match="RESOURCE_EXHAUSTED"):
         query_analyzer.analyze_user_query("기준금리가 뭐야?")
+
+
+# ---------- 답변 스트리밍 ----------
+
+
+def fake_stream_client(monkeypatch, pieces):
+    from types import SimpleNamespace
+
+    calls: list = []
+
+    def generate_content_stream(**kwargs):
+        calls.append(kwargs)
+        for piece in pieces:
+            if isinstance(piece, Exception):
+                raise piece
+            yield SimpleNamespace(text=piece)
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content_stream=generate_content_stream))
+    def load_client():
+        return client
+
+    load_client.cache_clear = lambda: None  # clean_env 정리 단계가 호출한다.
+    monkeypatch.setattr(llm, "load_gemini_client", load_client)
+    return calls
+
+
+def test_stream_forwards_pieces_and_returns_full_answer(monkeypatch):
+    calls = fake_stream_client(monkeypatch, ["기준금리는 ", None, "", "정책금리입니다. "])
+    received: list[str] = []
+
+    answer = llm.generate_answer_stream("기준금리가 뭐야?", received.append)
+
+    assert received == ["기준금리는 ", "정책금리입니다. "]
+    assert answer == "기준금리는 정책금리입니다."
+    assert calls[0]["config"].http_options.timeout == llm.ANSWER_TIMEOUT_SECONDS * 1000
+
+
+def test_stream_stall_raises_gemini_timeout_error(monkeypatch):
+    import httpx
+
+    fake_stream_client(monkeypatch, ["앞부분", httpx.ReadTimeout("멈춤")])
+
+    with pytest.raises(llm.GeminiTimeoutError):
+        llm.generate_answer_stream("기준금리가 뭐야?", lambda piece: None, timeout_seconds=60)
+
+
+def test_empty_stream_is_an_error(monkeypatch):
+    fake_stream_client(monkeypatch, [None, ""])
+
+    with pytest.raises(RuntimeError, match="빈 답변"):
+        llm.generate_answer_stream("기준금리가 뭐야?", lambda piece: None)

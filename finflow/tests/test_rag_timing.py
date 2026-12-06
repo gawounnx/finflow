@@ -142,3 +142,35 @@ def test_table_shows_when_bottleneck_moves():
     table = latency_table.build_table(latency(3000, 2000), latency(500, 2000))
 
     assert "병목: **용어 재정렬 (Gemini)** → **답변 생성 (Gemini)**" in table
+
+
+def test_streaming_reports_first_chunk_time_and_same_result(monkeypatch):
+    fake_pipeline(monkeypatch, slow_stage="term_rerank")
+
+    def fake_stream(prompt, on_chunk, **kwargs):
+        for piece in ("기준금리는 ", "정책금리", "입니다."):
+            on_chunk(piece)
+            time.sleep(0.01)
+        return "기준금리는 정책금리입니다."
+
+    monkeypatch.setattr(rag, "generate_answer_stream", fake_stream)
+    monkeypatch.setattr(rag, "generate_answer", lambda **_: pytest.fail("스트리밍인데 일반 호출을 썼다"))
+    pieces: list[str] = []
+
+    result = rag.ask_finflow("기준금리가 뭐야?", on_answer_chunk=pieces.append)
+    timings = result["timings_ms"]
+
+    assert pieces == ["기준금리는 ", "정책금리", "입니다."]
+    assert result["answer"] == "기준금리는 정책금리입니다."
+    before_answer = sum(timings[name] for name in STAGES[:-1])
+    assert before_answer - 1 <= timings["answer_first_chunk_at"] <= timings["total"]
+    assert timings["answer_first_chunk_at"] < timings["total"] - 15  # 마지막 조각보다 먼저
+
+
+def test_stage_timer_mark_keeps_first_time():
+    timer = StageTimer()
+    timer.mark("first")
+    time.sleep(0.01)
+    timer.mark("first")
+
+    assert timer.as_dict()["first"] < 5

@@ -24,6 +24,14 @@ class StageTimer:
             elapsed_ms = (perf_counter() - started) * 1000
             self._stages[name] = self._stages.get(name, 0.0) + elapsed_ms
 
+    def mark(self, name: str) -> None:
+        """요청 시작부터 지금까지의 시간을 name으로 한 번만 기록한다.
+
+        단계 소요 시간이 아니라 시점이다. 예: 첫 답변 조각이 도착한 시점.
+        """
+        if name not in self._stages:
+            self._stages[name] = (perf_counter() - self._started) * 1000
+
     def as_dict(self) -> dict[str, float]:
         """단계별 시간과 전체 시간(total)을 반올림해 반환한다."""
         result = {name: round(ms, 1) for name, ms in self._stages.items()}
