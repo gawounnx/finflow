@@ -11,7 +11,7 @@ import re
 import pytest
 
 import app_ui
-from test_search_form import SUGGESTION, page_text, search_app  # noqa: F401  (fixture 재사용)
+from test_search_form import SUGGESTION, SUGGESTION_KEY, page_text, search_app  # noqa: F401  (fixture 재사용)
 
 TITLE_WITH_COMMA = "한은, 기준금리 3.00→3.25% 인상…성장률 올해 3.9·내년 4.1% 상향"
 EXAMPLE_RESULT = {
@@ -238,11 +238,14 @@ def test_result_screen_shows_answer_then_sources(search_app):  # noqa: F811
     assert shown.count("답변에 사용") == 3
     assert any(e.label == "검색 과정 자세히 보기" for e in at.expander)
 
-    at.button(key=f"suggestion_{SUGGESTION}").click().run()
+    # 결과 화면에서 예시를 누르면 이전 결과를 지우고 그 예시의 답을 보여 준다.
+    at.button(key=SUGGESTION_KEY).click().run()
 
     assert at.text_input(key="search_question").value == SUGGESTION
-    assert '<h2 class="ff-answer-q">기준금리 질문</h2>' in page_text(at)
-    assert spy.calls == ["기준금리 질문"]
+    assert spy.calls == ["기준금리 질문", SUGGESTION]
+    shown = page_text(at)
+    assert f"{SUGGESTION}에 대한 답변" in shown
+    assert '<h2 class="ff-answer-q">기준금리 질문</h2>' not in shown
 
 
 def test_result_screen_keeps_unconfirmed_citations_visible(search_app):  # noqa: F811

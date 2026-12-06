@@ -40,7 +40,8 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 | 이벤트 | 언제 |
 | --- | --- |
 | `page_view` | 세션(탭)이 처음 화면을 그릴 때 |
-| `record_search` | 질문을 제출할 때 |
+| `suggestion_click` | 첫 화면 예시 질문 버튼을 누를 때. `suggestion_index`(예시 번호)와 `question_length`만 남김 |
+| `record_search` | 질문을 제출할 때. `origin`이 `suggestion`(예시 버튼) 또는 `typed`(직접 입력). 예시면 `suggestion_index`도 남김 |
 | `data_loaded` / `client_error` | 답변이 끝나거나 실패할 때 (단계별 시간 포함) |
 | `heartbeat` | 탭이 열려 있는 동안 1분마다. 마지막 조작 후 30분이 지나면 멈춤 |
 
@@ -48,7 +49,7 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 
 - **방문(세션) 수:** 하루(KST)에 시작한 세션 수입니다. 사람 수가 아닙니다. 같은 사람이 새로고침하거나 다른 기기로 들어오면 따로 셉니다.
 - **질문 비율:** 질문을 한 번 이상 한 세션 ÷ 전체 세션입니다.
-- **머문 시간:** 세션의 첫 이벤트부터 마지막 이벤트까지입니다. 1분 단위 근삿값입니다. 조작 없이 열어 둔 탭은 최대 30분까지 셉니다. heartbeat 도입 전 세션(`dwell_tracked_with_heartbeat = false`)은 질문하지 않으면 0초로 잡혀 실제보다 짧습니다.
+- **머문 시간:** 세션의 첫 이벤트부터 마지막 이벤트까지입니다. 1분 단위 근삿값입니다. 조작 없이 열어 둔 탭은 최대 30분까지 세도록 만들었지만, 지금은 약 5분마다 웹소켓이 다시 연결될 때 화면이 다시 실행되면서 이 제한이 지켜지지 않습니다(#85). heartbeat 도입 전 세션(`dwell_tracked_with_heartbeat = false`)은 질문하지 않으면 0초로 잡혀 실제보다 짧습니다.
 - **제외:** `internal` 세션(자동화 브라우저, 배포 검증·측정 스크립트)은 `daily_visits`에서 뺍니다. 싱크 이전 세션은 `internal_sessions` 표로 표시했습니다.
 
 ## 자주 쓰는 SQL
@@ -62,4 +63,23 @@ SELECT EXTRACT(HOUR FROM started_at AT TIME ZONE 'Asia/Seoul') AS hour_kst, COUN
 FROM `melodic-furnace-501500-g4.finflow_analytics.sessions`
 WHERE NOT internal AND kst_date = CURRENT_DATE('Asia/Seoul')
 GROUP BY hour_kst ORDER BY hour_kst;
+
+-- 배포 전후 질문 비율 (Before/After). 경계 시각과 기간 길이를 바꿔 쓴다.
+DECLARE boundary TIMESTAMP DEFAULT TIMESTAMP '2026-12-07 00:00:00+09';
+DECLARE span INTERVAL DEFAULT INTERVAL 7 DAY;
+SELECT
+  IF(started_at < boundary, 'before', 'after') AS period,
+  COUNT(*) AS sessions,
+  COUNTIF(questions > 0) AS question_sessions,
+  ROUND(SAFE_DIVIDE(COUNTIF(questions > 0), COUNT(*)), 3) AS question_rate
+FROM `melodic-furnace-501500-g4.finflow_analytics.sessions`
+WHERE NOT internal AND started_at BETWEEN boundary - span AND boundary + span
+GROUP BY period ORDER BY period DESC;
+
+-- 예시 질문 버튼: 누른 세션 수와 예시별 클릭 수
+SELECT JSON_VALUE(properties, '$.suggestion_index') AS suggestion_index,
+  COUNT(*) AS clicks, COUNT(DISTINCT session_id) AS sessions
+FROM `melodic-furnace-501500-g4.finflow_analytics.events`
+WHERE NOT internal AND event_type = 'suggestion_click'
+GROUP BY suggestion_index ORDER BY suggestion_index;
 ```

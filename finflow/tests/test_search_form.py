@@ -13,6 +13,7 @@ AppTest에는 키보드 입력이 없어 Enter 키 자체를 누를 수는 없�
 
 from __future__ import annotations
 
+import ast
 import json
 from dataclasses import dataclass, field
 from typing import Any
@@ -27,7 +28,21 @@ import utils.event_logger as event_logger
 from conftest import PROJECT_ROOT, make_chroma
 
 APP_PATH = str(PROJECT_ROOT / "app_ui.py")
-SUGGESTION = "금리와 은행주의 관계"
+
+
+def _suggested_questions() -> tuple[str, ...]:
+    """app_ui.py를 실행하지 않고 예시 질문 목록만 읽는다."""
+    tree = ast.parse((PROJECT_ROOT / "app_ui.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) == "SUGGESTED_QUESTIONS":
+            return ast.literal_eval(node.value)
+    raise AssertionError("app_ui.py에 SUGGESTED_QUESTIONS가 없습니다.")
+
+
+SUGGESTED_QUESTIONS = _suggested_questions()
+SUGGESTION_INDEX = 0
+SUGGESTION = SUGGESTED_QUESTIONS[SUGGESTION_INDEX]
+SUGGESTION_KEY = f"suggestion_{SUGGESTION_INDEX}"
 
 
 @dataclass
@@ -187,18 +202,54 @@ def test_empty_question_warns_without_calling_search(search_app, blank):
     assert [w.value for w in at.warning] == ["질문을 입력해 주세요."]
 
 
-def test_suggestion_fills_question_without_searching(search_app):
-    at, spy, _ = search_app
+def test_suggestion_click_searches_right_away_exactly_once(search_app):
+    """예시 질문은 한 번 누르면 입력창에 들어가고 바로 답이 나온다(#87)."""
+    at, spy, events = search_app
 
-    at.button(key=f"suggestion_{SUGGESTION}").click().run()
+    at.button(key=SUGGESTION_KEY).click().run()
 
     assert not at.exception
     assert at.text_input(key="search_question").value == SUGGESTION
-    assert spy.calls == []
+    assert spy.calls == [SUGGESTION]
+    assert events.count("suggestion_click") == 1
+    assert events.count("record_search") == 1
+    assert f"{SUGGESTION}에 대한 답변" in page_text(at)
 
+    # 다시 실행돼도 같은 예시를 다시 검색하지 않는다.
+    at.run()
+    assert spy.calls == [SUGGESTION]
+
+
+def test_suggestion_and_typed_questions_are_logged_with_origin(search_app, monkeypatch):
+    """예시로 시작한 질문과 직접 입력한 질문을 구분해 남긴다. 질문 원문은 남기지 않는다."""
+    at, _, _ = search_app
+    sent: list[dict] = []
+    monkeypatch.setattr(event_logger, "send_event", lambda *a, **k: sent.append(k) or True)
+    at.run()  # 버튼 콜백이 바꾼 send_event를 쓰도록 화면을 한 번 다시 실행한다.
+
+    at.button(key=SUGGESTION_KEY).click().run()
+    at.text_input(key="search_question").input("환율 상승과 물가")
     at.button(key="analyze_button").click().run()
 
-    assert spy.calls == [SUGGESTION]
+    by_type = [(k["event_type"], k.get("properties")) for k in sent
+               if k["event_type"] in ("suggestion_click", "record_search")]
+    assert by_type == [
+        ("suggestion_click", {"suggestion_index": SUGGESTION_INDEX, "question_length": len(SUGGESTION)}),
+        ("record_search", {"question_length": len(SUGGESTION), "origin": "suggestion",
+                           "suggestion_index": SUGGESTION_INDEX}),
+        ("record_search", {"question_length": len("환율 상승과 물가"), "origin": "typed"}),
+    ]
+    for kwargs in sent:
+        assert SUGGESTION not in json.dumps(kwargs, ensure_ascii=False)
+        assert "환율 상승과 물가" not in json.dumps(kwargs, ensure_ascii=False)
+
+
+def test_every_suggestion_button_is_shown(search_app):
+    at, _, _ = search_app
+
+    labels = [at.button(key=f"suggestion_{i}").label for i in range(len(SUGGESTED_QUESTIONS))]
+
+    assert labels == list(SUGGESTED_QUESTIONS)
 
 
 def test_answer_is_streamed_then_replaced_by_formatted_result(search_app):
@@ -286,3 +337,12 @@ def test_stage_timings_are_logged_and_sent_with_events(search_app, monkeypatch):
     assert loaded["properties"]["total_ms"] == 5000.0
     failed = next(k for k in sent if k["event_type"] == "client_error")
     assert failed["properties"]["total_ms"] == 60100.0
+
+
+def test_suggestions_do_not_ask_for_market_causes_yet():
+    """시장 변동의 원인을 묻는 예시는 근거 품질(#86)을 고치기 전까지 넣지 않는다."""
+    cause_words = ("원인", "이유", "왜", "배경")
+
+    assert SUGGESTED_QUESTIONS
+    for question in SUGGESTED_QUESTIONS:
+        assert not any(word in question for word in cause_words), question

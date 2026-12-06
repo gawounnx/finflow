@@ -510,9 +510,36 @@ STAGE_PROGRESS_TEXT = {
 }
 
 
-def set_suggested_question(question: str) -> None:
-    """추천 질문을 다음 실행에서 입력창에 반영합니다."""
-    st.session_state["pending_suggestion"] = question
+# 첫 화면 예시 질문. 누르면 바로 답을 보여 준다(#87).
+# 현재 데이터로 답과 근거를 확인한 질문만 둔다. 시장 변동의 원인을 묻는 질문은
+# 근거 품질(#86)을 고치기 전까지 넣지 않는다.
+SUGGESTED_QUESTIONS: tuple[str, ...] = (
+    "기준금리가 뭐야?",
+    "소비자물가지수(CPI)는 무엇을 측정하나요?",
+    "최근 한국은행 기준금리 결정 내용을 알려줘.",
+    "대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?",
+)
+
+
+def choose_suggestion(index: int) -> None:
+    """예시 질문을 입력창에 넣고, 이어지는 실행에서 바로 제출되게 합니다.
+
+    버튼 콜백이라 화면 스크립트보다 먼저 실행된다. 입력창 값(search_question)을
+    여기서 바꾸면 이번 실행의 입력창에 그대로 보인다.
+    """
+    question = SUGGESTED_QUESTIONS[index]
+    st.session_state.search_question = question
+    st.session_state.suggestion_submit = index
+    send_event(
+        event_type="suggestion_click",
+        session_id=st.session_state.session_id,
+        automated=is_automated_session(),
+        page="finflow-search",
+        properties={
+            "suggestion_index": index,
+            "question_length": len(question),
+        },
+    )
 
 
 def reset_search() -> None:
@@ -1001,15 +1028,11 @@ def render_search(status: NewsSnapshotStatus) -> None:
     if "search_question" not in st.session_state:
         st.session_state.search_question = ""
 
-    if "pending_suggestion" not in st.session_state:
-        st.session_state.pending_suggestion = ""
-
     if "search_result" not in st.session_state:
         st.session_state.search_result = None
 
-    if st.session_state.pending_suggestion:
-        st.session_state.search_question = st.session_state.pending_suggestion
-        st.session_state.pending_suggestion = ""
+    # 예시 버튼으로 시작한 실행이면 입력창 제출과 똑같이 처리한다.
+    suggestion_index = st.session_state.pop("suggestion_submit", None)
 
     # 입력과 제출을 폼으로 묶는다.
     # - 입력 후 바로 클릭해도 첫 클릭이 제출된다 (버튼을 비활성화하지 않음).
@@ -1038,26 +1061,22 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 width="stretch",
             )
 
-    suggested_questions = [
-        "이번 주 코스피 변동 원인",
-        "금리와 은행주의 관계",
-        "환율 상승과 물가",
-        "반도체 주가 상승 이유",
-    ]
-
     with st.container(horizontal=True, key="suggestions", gap="small"):
-        for suggested_question in suggested_questions:
-            if st.button(
+        for index, suggested_question in enumerate(SUGGESTED_QUESTIONS):
+            st.button(
                 suggested_question,
-                key=f"suggestion_{suggested_question}",
+                key=f"suggestion_{index}",
                 width="content",
-            ):
-                st.session_state["pending_suggestion"] = suggested_question
-                st.rerun()
+                on_click=choose_suggestion,
+                args=(index,),
+            )
 
     st.caption(
         f"뉴스 제공 범위: 최근 {get_news_retention_days()}일 안에 발행된 기사"
     )
+
+    if suggestion_index is not None:
+        submitted = True
 
     if submitted:
         cleaned_question = question.strip()
@@ -1072,6 +1091,11 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 page="finflow-search",
                 properties={
                     "question_length": len(cleaned_question),
+                    **(
+                        {"origin": "suggestion", "suggestion_index": suggestion_index}
+                        if suggestion_index is not None
+                        else {"origin": "typed"}
+                    ),
                 },
             )
 
