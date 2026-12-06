@@ -37,7 +37,9 @@ class SearchSpy:
 
     streamed: list[str] = field(default_factory=list)
 
-    def __call__(self, question: str, on_answer_chunk=None) -> Any:
+    sources_shown: list[tuple[list, list]] = field(default_factory=list)
+
+    def __call__(self, question: str, on_answer_chunk=None, on_sources=None) -> Any:
         self.calls.append(question)
         response = self.responses.get(
             question,
@@ -46,6 +48,12 @@ class SearchSpy:
 
         if isinstance(response, Exception):
             raise response
+
+        # 실제 흐름처럼 근거를 먼저 넘긴 뒤 답변을 조각으로 넘긴다.
+        if on_sources is not None and isinstance(response, dict):
+            shown = (response.get("sources", []), response.get("news_sources", []))
+            self.sources_shown.append(shown)
+            on_sources(*shown)
 
         # 실제 스트리밍처럼 답변을 조각으로 나눠 콜백에 넘긴다.
         if on_answer_chunk is not None and isinstance(response, dict):
@@ -199,3 +207,25 @@ def test_answer_is_streamed_then_replaced_by_formatted_result(search_app):
     assert len(spy.streamed) > 1
     assert "".join(spy.streamed) == "기준금리가 오르면 대출 이자가 늘어납니다."
     assert page_text(at).count("기준금리가 오르면 대출 이자가 늘어납니다.") == 1
+
+
+def test_sources_are_shown_before_answer_then_replaced(search_app):
+    """근거를 먼저 그린 뒤 최종 결과로 바뀌고, 미리보기 문구는 남지 않는다."""
+    at, spy, _ = search_app
+    question = "기준금리 인상 효과"
+    spy.responses[question] = {
+        "answer": "기준금리가 오르면 대출 이자가 늘어납니다.",
+        "sources": [{"rank": 1, "term": "기준금리", "document": "한국은행이 정하는 정책금리"}],
+        "news_sources": [{"rank": 1, "title": "한은, 기준금리 인상", "summary": "0.25%p 인상", "original_url": "http://example.com/a"}],
+    }
+
+    at.text_input(key="search_question").input(question)
+    at.button(key="analyze_button").click()
+    at.run()
+
+    assert not at.exception
+    assert len(spy.sources_shown) == 1
+    text = page_text(at)
+    assert "먼저 보여 드려요" not in text
+    # '기준금리'는 근거 용어라 강조 표시가 들어가므로 나머지 부분으로 확인한다.
+    assert text.count("오르면 대출 이자가 늘어납니다.") == 1

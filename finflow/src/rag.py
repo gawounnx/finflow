@@ -17,6 +17,9 @@ from .reranker import rerank_financial_terms
 from .retriever import search_financial_terms
 from .timing import StageTimer
 
+# (금융용어 출처, 뉴스 출처)를 받는 콜백.
+SourcesCallback = Callable[[list[dict[str, Any]], list[dict[str, Any]]], None]
+
 
 DEFAULT_TOP_K = 3
 
@@ -149,6 +152,7 @@ def ask_finflow(
     top_k: int = DEFAULT_TOP_K,
     news_top_k: int = 5,
     on_answer_chunk: Callable[[str], None] | None = None,
+    on_sources: SourcesCallback | None = None,
 ) -> dict[str, Any]:
     """질문을 분석하고 금융용어와 뉴스를 검색해 답변을 생성한다.
 
@@ -158,11 +162,17 @@ def ask_finflow(
     on_answer_chunk를 주면 답변을 스트리밍으로 받아 조각마다 호출한다.
     이때 timings_ms의 answer_first_chunk_at에 요청 시작부터 첫 조각까지의 시간을 남긴다.
     반환값은 스트리밍 여부와 관계없이 같은 형태다.
+
+    on_sources를 주면 검색이 끝나고 답변 생성을 시작하기 직전에
+    (금융용어 출처, 뉴스 출처)를 넘긴다. 반환값의 sources·news_sources와 같은 형태다.
+    timings_ms의 sources_ready_at에 요청 시작부터 그 시점까지의 시간을 남긴다.
     """
     timer = StageTimer()
 
     try:
-        return _run_pipeline(query, top_k, news_top_k, timer, on_answer_chunk)
+        return _run_pipeline(
+            query, top_k, news_top_k, timer, on_answer_chunk, on_sources
+        )
     except Exception as error:
         error.timings_ms = timer.as_dict()  # type: ignore[attr-defined]
         raise
@@ -174,6 +184,7 @@ def _run_pipeline(
     news_top_k: int,
     timer: StageTimer,
     on_answer_chunk: Callable[[str], None] | None = None,
+    on_sources: SourcesCallback | None = None,
 ) -> dict[str, Any]:
     clean_query = validate_rag_input(
         query=query,
@@ -252,6 +263,18 @@ def _run_pipeline(
             ),
         )
 
+    sources = extract_sources(
+        search_results=search_results,
+    )
+
+    news_sources = extract_news_sources(
+        news_results=news_results,
+    )
+
+    if on_sources is not None:
+        timer.mark("sources_ready_at")
+        on_sources(sources, news_sources)
+
     with timer.stage("answer_generation"):
         prompt = build_rag_prompt(
             query=clean_query,
@@ -272,14 +295,6 @@ def _run_pipeline(
                 prompt,
                 forward,
             )
-
-    sources = extract_sources(
-        search_results=search_results,
-    )
-
-    news_sources = extract_news_sources(
-        news_results=news_results,
-    )
 
     return {
         "query": clean_query,
