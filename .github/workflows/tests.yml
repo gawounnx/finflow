@@ -40,7 +40,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: 고정 revision 임베딩 모델 캐시
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/huggingface/hub
           key: hf-${{ hashFiles('finflow/src/static_embedding.py') }}
@@ -74,7 +74,7 @@ jobs:
           pip install -r requirements-embedding-reference.txt
 
       - name: 고정 revision 임베딩 모델 캐시
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/huggingface/hub
           key: hf-${{ hashFiles('finflow/src/static_embedding.py') }}
