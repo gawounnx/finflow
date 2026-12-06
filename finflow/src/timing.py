@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from time import perf_counter
 
@@ -10,12 +10,16 @@ from time import perf_counter
 class StageTimer:
     """with timer.stage("이름"): 블록의 실행 시간을 밀리초로 기록한다."""
 
-    def __init__(self) -> None:
+    def __init__(self, on_stage: Callable[[str], None] | None = None) -> None:
         self._started = perf_counter()
         self._stages: dict[str, float] = {}
+        # 단계에 들어갈 때 이름을 알린다. 화면의 진행 문구를 바꾸는 데 쓴다.
+        self._on_stage = on_stage
 
     @contextmanager
     def stage(self, name: str) -> Iterator[None]:
+        if self._on_stage is not None:
+            self._on_stage(name)
         started = perf_counter()
         try:
             yield
