@@ -29,8 +29,8 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | --- | --- | --- |
 | 금융용어 색인 | 한국은행 PDF → 용어 **770건**, 벡터 청크 **1,121건** 재현 | [재현 결과](finflow/scripts/terms/README.md#4-검증-방법과-결과) |
 | 뉴스 갱신 | 하루 3회(08·12·18시) 자동 수집, 최근 7일 보관, 재실행 시 중복 **0건** | [평가 기록](docs/evaluation.md) |
-| 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
-| 회귀 테스트 | **198건** 통과 (앱·뉴스·스냅샷·용어 파이프라인) | [PR #6](https://github.com/gawounnx/finflow/pull/6) |
+| 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/) |
+| 회귀 테스트 | **225건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정) | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
 | 응답 시간 | warm 평균 **29.0s → 17.1s (-41%)**, p95 41.7s → 23.0s | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
 
 ## 개선 기록
@@ -73,10 +73,9 @@ flowchart TD
 
 | 결정 | 이유 | 대가 |
 | --- | --- | --- |
-| BigQuery(정형)와 ChromaDB(의미 검색) 분리 | 수치 조회와 문장 의미 검색은 요구가 다름 | 두 저장소의 버전 관리 필요 |
+| 원본 테이블(BigQuery)과 검색 색인(ChromaDB) 분리 | BigQuery는 `article_id`로 이미 적재된 기사를 걸러 중복 적재를 막고, 색인 단계는 여기서 최근 7일 기사를 읽어 청크를 만듦. 색인을 다시 만들 때도 같은 테이블을 기준으로 씀 | 두 저장소의 버전 관리 필요 |
 | ChromaDB를 **GCS 스냅샷**으로 배포 | Cloud Run은 디스크가 휘발성이라 색인을 이미지와 분리해 재배포 없이 교체 | 앱이 화면 요청 시 직전 확인 후 5분이 지났으면 새 세대를 확인하고, 내려받아 검증한 뒤 교체하는 로직 필요 |
 | 뉴스 검색 = 키워드 + 벡터 하이브리드 | 금통위·환율처럼 고유명사와 시점이 중요한 질문에서 키워드 일치를 반영하기 위함 (벡터 단독과의 비교는 측정 예정) | 점수 가중치 튜닝 필요 |
-| 문장 단위 청킹 | 고정 길이 분할에서 문장이 끊겨 "ETF" 검색이 실패한 사례를 확인 | 청크 수 증가 |
 | 빈 DB·인증 실패를 정상으로 보지 않음 | clone 직후 빈 색인이 "정상"으로 보이던 버그 발견 | 상태 점검·예외 처리 코드 추가 ([트러블슈팅](docs/troubleshooting.md)) |
 
 ## 다음 단계
@@ -99,7 +98,7 @@ python scripts/vectorstores/download_chroma_snapshot.py
 streamlit run app_ui.py
 ```
 
-자세한 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고하세요.
+자세한 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고하세요. 현재 운영 중인 2026-11-28 배포의 이미지, 검증 범위, 롤백 방법은 [배포 기록](finflow/docs/deployments/2026-11-28-cda098a/README.md)에 있습니다.
 
 ## 만든 사람과 배경
 
