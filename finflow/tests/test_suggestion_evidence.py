@@ -50,8 +50,10 @@ def test_every_news_suggestion_has_an_evidence_rule():
 
 
 def test_report_flags_news_suggestion_when_evidence_ages_out():
-    fresh = [article("한국은행, 기준금리 인상") for _ in range(3)] + [
-        article("예금금리", "한국은행 기준금리 결정 뒤") for _ in range(5)
+    rule = next(s.evidence for s in SUGGESTIONS if s.evidence is not None)
+    words = " ".join(group[0] for group in rule.keyword_groups)
+    fresh = [article(f"{words} 기사") for _ in range(rule.min_strong)] + [
+        article("무관한 제목", f"본문에 {words}") for _ in range(rule.min_any)
     ]
     aged = [dict(a, published_at=(NOW - timedelta(days=9)).isoformat()) for a in fresh]
 
@@ -78,18 +80,22 @@ def load_script():
 def test_job_check_logs_one_json_line_per_news_suggestion(isolated, capsys, with_evidence, severity):
     """방금 만든 ChromaDB를 읽어 기준 충족 여부를 JSON 한 줄로 남기고, 미달이어도 실패하지 않는다."""
     _, local_chroma = isolated
+    rule = next(s.evidence for s in SUGGESTIONS if s.evidence is not None)
+    count_needed = max(rule.min_strong, rule.min_any)
+    # 규칙의 각 묶음에서 첫 키워드를 모아 제목을 만든다(예시가 바뀌어도 테스트는 그대로).
+    matching_title = " ".join(group[0] for group in rule.keyword_groups) + " 기사"
+    titles = [matching_title if with_evidence else "무관한 기사"] * count_needed
     now = datetime.now(timezone.utc)
-    titles = ["한국은행 기준금리 인상"] * 6 if with_evidence else ["코스피 마감"] * 6
     collection = chromadb.PersistentClient(path=str(local_chroma)).get_or_create_collection(
         news_retriever.NEWS_COLLECTION_NAME
     )
     # 한 기사가 청크 두 개로 나뉘어도 한 번만 센다.
     collection.add(
-        ids=[f"news-{i}-{part}" for i in range(6) for part in (0, 1)],
-        documents=[f"{titles[i]} 본문 {part}" for i in range(6) for part in (0, 1)],
+        ids=[f"news-{i}-{part}" for i in range(count_needed) for part in (0, 1)],
+        documents=[f"{titles[i]} 본문 {part}" for i in range(count_needed) for part in (0, 1)],
         metadatas=[{"article_id": f"a{i}", "title": titles[i], "published_at": now.isoformat()}
-                   for i in range(6) for _ in (0, 1)],
-        embeddings=[[0.1] * EMBEDDING_DIM for _ in range(12)],
+                   for i in range(count_needed) for _ in (0, 1)],
+        embeddings=[[0.1] * EMBEDDING_DIM for _ in range(count_needed * 2)],
     )
 
     assert load_script().main() == 0
@@ -99,5 +105,5 @@ def test_job_check_logs_one_json_line_per_news_suggestion(isolated, capsys, with
     record = lines[0]
     assert record["severity"] == severity
     assert record["message"].startswith("[예시 질문 근거]")
-    assert record["indexed_articles"] == 6
-    assert record["any"] == (6 if with_evidence else 0)
+    assert record["indexed_articles"] == count_needed
+    assert record["any"] == (count_needed if with_evidence else 0)
