@@ -6,7 +6,12 @@ import json
 import re
 from typing import Any
 
-from .llm import STRUCTURED_THINKING_LEVEL, generate_answer
+from .llm import (
+    STRUCTURED_THINKING_LEVEL,
+    STRUCTURED_TIMEOUT_SECONDS,
+    GeminiTimeoutError,
+    generate_answer,
+)
 
 
 def build_query_analysis_prompt(query: str) -> str:
@@ -185,6 +190,7 @@ def analyze_user_query(query: str) -> dict[str, Any]:
         response = generate_answer(
             prompt=prompt,
             thinking_level=STRUCTURED_THINKING_LEVEL,
+            timeout_seconds=STRUCTURED_TIMEOUT_SECONDS,
         )
         parsed = extract_json_object(response)
 
@@ -215,5 +221,6 @@ def analyze_user_query(query: str) -> dict[str, Any]:
             "used_fallback": False,
         }
 
-    except (ValueError, TypeError, json.JSONDecodeError):
+    # 응답이 늦으면 답변까지 막지 않고 대체 동작으로 넘어간다.
+    except (ValueError, TypeError, json.JSONDecodeError, GeminiTimeoutError):
         return create_fallback_analysis(clean_query)

@@ -18,6 +18,7 @@ import pytest
 from src import llm
 
 FAKE_KEY = "test-key-not-real"
+TIMEOUT = "timeout"  # fake_gemini에 넣으면 전송 계층이 시간 초과 예외를 낸다.
 
 
 @pytest.fixture(autouse=True)
@@ -52,6 +53,8 @@ def fake_gemini(monkeypatch):
             request.read()
             sent.append(request)
             status, body = responses.pop(0)
+            if status == TIMEOUT:
+                raise _module.ReadTimeout("가짜 시간 초과", request=request)
             return _module.Response(status, json=body, request=request)
 
         monkeypatch.setattr(module.HTTPTransport, "handle_request", handle_request)
@@ -206,4 +209,77 @@ def test_structured_calls_use_low_thinking(monkeypatch):
     query_analyzer.analyze_user_query("기준금리가 뭐야?")
     reranker.rerank_financial_terms("기준금리가 뭐야?", [{"metadata": {"term": "기준금리"}, "document": "d"}])
 
-    assert calls == [{"thinking_level": llm.STRUCTURED_THINKING_LEVEL}] * 2
+    assert calls == [{
+        "thinking_level": llm.STRUCTURED_THINKING_LEVEL,
+        "timeout_seconds": llm.STRUCTURED_TIMEOUT_SECONDS,
+    }] * 2
+
+
+# ---------- 호출 시간 제한 ----------
+
+
+def read_timeout(request) -> float:
+    return request.extensions["timeout"]["read"]
+
+
+def test_answer_call_waits_at_most_answer_timeout(fake_gemini):
+    _, sent = fake_gemini((200, ok_body()))
+
+    assert read_timeout(sent[0]) == llm.ANSWER_TIMEOUT_SECONDS
+
+
+def test_given_timeout_is_sent(fake_gemini):
+    _, sent = fake_gemini((200, ok_body()), timeout_seconds=llm.STRUCTURED_TIMEOUT_SECONDS)
+
+    assert read_timeout(sent[0]) == llm.STRUCTURED_TIMEOUT_SECONDS
+
+
+def test_retry_without_thinking_keeps_timeout(fake_gemini):
+    rejected = {"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                          "message": "Thinking level LOW is not supported for this model."}}
+
+    _, sent = fake_gemini((400, rejected), (200, ok_body()), thinking_level="low", timeout_seconds=30)
+
+    assert [read_timeout(request) for request in sent] == [30, 30]
+
+
+def test_timeout_raises_gemini_timeout_error_once(fake_gemini):
+    error, sent = fake_gemini((TIMEOUT, {}), timeout_seconds=30)
+
+    assert isinstance(error, llm.GeminiTimeoutError)
+    assert "30초" in str(error)
+    assert len(sent) == 1
+
+
+def test_timeout_exceptions_cover_installed_http_libraries():
+    for module in _transport_modules():
+        assert module.TimeoutException in llm.TIMEOUT_EXCEPTIONS
+
+
+def test_structured_calls_fall_back_on_timeout(monkeypatch):
+    from src import query_analyzer, reranker
+
+    def too_slow(prompt, **kwargs):
+        raise llm.GeminiTimeoutError("늦음")
+
+    monkeypatch.setattr(query_analyzer, "generate_answer", too_slow)
+    monkeypatch.setattr(reranker, "generate_answer", too_slow)
+    candidates = [{"metadata": {"term": "기준금리"}, "document": "d"}]
+
+    analysis = query_analyzer.analyze_user_query("기준금리가 뭐야?")
+    rerank = reranker.rerank_financial_terms("기준금리가 뭐야?", candidates)
+
+    assert analysis["used_fallback"] is True
+    assert rerank["used_fallback"] is True and rerank["results"] == candidates
+
+
+def test_structured_calls_still_raise_other_errors(monkeypatch):
+    from src import query_analyzer
+
+    def quota(prompt, **kwargs):
+        raise RuntimeError("RESOURCE_EXHAUSTED")
+
+    monkeypatch.setattr(query_analyzer, "generate_answer", quota)
+
+    with pytest.raises(RuntimeError, match="RESOURCE_EXHAUSTED"):
+        query_analyzer.analyze_user_query("기준금리가 뭐야?")
