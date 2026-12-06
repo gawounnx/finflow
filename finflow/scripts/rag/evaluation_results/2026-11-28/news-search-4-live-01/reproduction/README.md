@@ -5,7 +5,7 @@
 | 파일 | 용도 |
 | --- | --- |
 | [trace_search.py](trace_search.py) | 저장 검색어와 시각을 기준으로 후보와 순위를 추적하는 오프라인 스크립트. 검색에 사용하는 ChromaDB는 해시를 확인한 임시 복제본이다. |
-| [run_live.py](run_live.py) | 4문항 실제 실행에 사용한 스크립트 보존본. 당시 임시 오프라인 입력은 [저장된 순위 기록](../offline-rankings.json)과 동일하다. 결과 폴더의 덮어쓰기를 막는다. |
+| [run_live.py](run_live.py) | 4문항 실제 실행에 사용한 스크립트 보존본. 당시 임시 오프라인 입력은 [저장된 순위 기록](../offline-rankings.json)과 동일하다. 결과 폴더의 덮어쓰기를 막는다. 아래 '보존 스크립트의 실행 조건'을 참고한다. |
 | [generate_report.py](generate_report.py) | 저장된 두 실행의 결과와 오프라인 순위를 읽어 보고서를 생성하는 스크립트. |
 | [ai-review-notes.json](ai-review-notes.json) | 기존 보고서 생성에 사용한 AI 검토 기록. |
 | [live-news-search.patch](live-news-search.patch) | 이전 18문항 실행 소스에 적용한, 4문항 실평가 시점의 뉴스 검색 변경분. |
@@ -15,3 +15,14 @@
 보고서는 임시 폴더에 `full-18-live-01/live-raw.json`과 `news-search-4-live-01/`의 `live-raw.json`, `run-metadata.json`, `offline-rankings.json`을 배치하고, `generate_report.py`에 임시 `news-search-4-live-01` 경로와 `ai-review-notes.json` 경로를 넘겨 재생했다. 생성된 `report.md`가 기존 보고서와 바이트 단위로 일치했다. [원래 보고서](../report.md)
 
 공개 저장소에 올리며 `run-metadata.json`의 로컬 홈 경로를 `~/`로 바꿨다. 다른 값은 그대로이고, 바꾼 파일로도 보고서가 원본과 바이트 단위로 같게 재생된다. 원본과 공개본의 해시는 [매니페스트](manifest.json)의 `published_redaction`에 있다.
+
+## 보존 스크립트의 실행 조건
+
+`run_live.py`는 당시 파일을 바이트 그대로 보존한 기록이라, 지금 저장소에서 그대로 실행하면 멈춘다. 다음 조건을 실행 시작 시 확인한다.
+
+- 오프라인 입력을 고정 경로 `/tmp/finflow_news_offline_verification_20261128.json`에서 읽는다. 저장소에는 이 파일이 없으므로 먼저 `cp ../offline-rankings.json /tmp/finflow_news_offline_verification_20261128.json`으로 복사한다. 내용은 같다.
+- 프로젝트의 git HEAD가 18문항 실행 당시 커밋(`../../full-18-live-01/run-metadata.json`의 `git_commit`)과 같아야 한다.
+- `data/chroma`의 파일 해시가 당시 스냅샷 세대 `1795834875310250`과 같아야 하고, 프로젝트 `.env`에 Gemini 키가 있어야 한다.
+- 결과 폴더 `news-search-4-live-01`이 이미 있으면 덮어쓰지 않고 멈춘다. 지금 저장소에는 이 폴더가 있다.
+
+실제 Gemini를 다시 호출하지 않고 결과를 확인하려면 위의 보고서 재생 절차를 쓴다.

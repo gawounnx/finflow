@@ -57,7 +57,7 @@ python scripts/vectorstores/download_chroma_snapshot.py
 streamlit run app_ui.py
 ```
 
-2026년 11월 28일 배포를 확인한 [공개 앱](https://finflow-app-742422896041.asia-northeast3.run.app)과 화면 검증을 기록한 [PR #11](https://github.com/gawounnx/finflow/pull/11), 11월 28일 [배포 기록](finflow/docs/deployments/2026-11-28-cda098a/README.md)을 확인할 수 있습니다. 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고합니다.
+현재 배포된 [공개 앱](https://finflow-app-742422896041.asia-northeast3.run.app)과 11월 28일 [배포 기록](finflow/docs/deployments/2026-11-28-cda098a/README.md), 이전 11월 26일 배포의 화면 검증을 기록한 [PR #11](https://github.com/gawounnx/finflow/pull/11)을 확인할 수 있습니다. 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고합니다.
 
 ## 학습 배경과 참고 자료
 
