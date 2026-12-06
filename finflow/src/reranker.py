@@ -6,7 +6,12 @@ import json
 import re
 from typing import Any
 
-from .llm import STRUCTURED_THINKING_LEVEL, generate_answer
+from .llm import (
+    STRUCTURED_THINKING_LEVEL,
+    STRUCTURED_TIMEOUT_SECONDS,
+    GeminiTimeoutError,
+    generate_answer,
+)
 
 
 def get_term_name(result: dict[str, Any]) -> str:
@@ -171,6 +176,7 @@ def rerank_financial_terms(
         response = generate_answer(
             prompt=prompt,
             thinking_level=STRUCTURED_THINKING_LEVEL,
+            timeout_seconds=STRUCTURED_TIMEOUT_SECONDS,
         )
         parsed = extract_json_object(response)
 
@@ -196,7 +202,8 @@ def rerank_financial_terms(
             "used_fallback": False,
         }
 
-    except (ValueError, TypeError, json.JSONDecodeError):
+    # 응답이 늦으면 답변까지 막지 않고 대체 동작으로 넘어간다.
+    except (ValueError, TypeError, json.JSONDecodeError, GeminiTimeoutError):
         return {
             "results": candidates[:top_k],
             "reason": "재정렬에 실패하여 기존 검색 순서를 사용했습니다.",

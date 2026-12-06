@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import os
 from functools import lru_cache
 
@@ -19,6 +20,34 @@ DEFAULT_API_VERSION = "v1beta"
 # JSON만 돌려받는 호출(질문 분석·재정렬)의 사고 수준.
 # 기본값 대비 응답이 약 40% 빨라지고 출력 길이는 비슷했다(gemini-3.8-flash, 2026-12-06).
 STRUCTURED_THINKING_LEVEL = "low"
+# 호출 한 번을 기다리는 최대 시간(초). 응답 없이 멈춘 호출이 화면을 무한히 붙잡지 않게 한다.
+# 2026-11-28~12-06 평가에서 관측한 최대치(질문 분석 9.3초, 재정렬 15.0초, 답변 생성 30.9초)의 약 2배다.
+# 세 호출이 모두 제한에 걸려도 120초로 Cloud Run 요청 제한(300초) 안에 끝난다.
+STRUCTURED_TIMEOUT_SECONDS = 30
+ANSWER_TIMEOUT_SECONDS = 60
+
+
+class GeminiTimeoutError(RuntimeError):
+    """Gemini 호출이 제한 시간 안에 응답하지 않았다."""
+
+
+def _timeout_exception_types() -> tuple[type[BaseException], ...]:
+    """SDK가 쓰는 HTTP 라이브러리의 시간 초과 예외를 모은다.
+
+    google-genai 2.x는 httpx, 3.x는 httpx2의 ReadTimeout을 낸다.
+    두 라이브러리의 예외는 서로 상속 관계가 아니라 둘 다 등록한다.
+    """
+    exception_types = []
+    for module_name in ("httpx", "httpx2"):
+        try:
+            module = importlib.import_module(module_name)
+        except ImportError:
+            continue
+        exception_types.append(module.TimeoutException)
+    return tuple(exception_types)
+
+
+TIMEOUT_EXCEPTIONS = _timeout_exception_types()
 
 
 def validate_prompt(prompt: str) -> str:
@@ -80,13 +109,19 @@ def load_gemini_client() -> genai.Client:
 
 def build_generate_config(
     thinking_level: str | None,
-) -> types.GenerateContentConfig | None:
-    """thinking 수준을 지정한 생성 설정을 만든다. 없으면 모델 기본값을 쓴다."""
-    if thinking_level is None:
-        return None
+    timeout_seconds: float,
+) -> types.GenerateContentConfig:
+    """호출 제한 시간과 thinking 수준을 담은 생성 설정을 만든다.
 
+    thinking_level이 None이면 모델 기본 사고 수준을 쓴다.
+    """
     return types.GenerateContentConfig(
-        thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
+        http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)),
+        thinking_config=(
+            None
+            if thinking_level is None
+            else types.ThinkingConfig(thinking_level=thinking_level)
+        ),
     )
 
 
@@ -100,6 +135,7 @@ def generate_answer(
     prompt: str,
     *,
     thinking_level: str | None = None,
+    timeout_seconds: float = ANSWER_TIMEOUT_SECONDS,
 ) -> str:
     """프롬프트를 Gemini에 전달하고 답변을 반환한다.
 
@@ -107,11 +143,13 @@ def generate_answer(
     JSON만 돌려받는 질문 분석·재정렬처럼 깊은 추론이 필요 없는 호출에 쓴다.
     gemini-flash-latest 별칭이 그 수준을 지원하지 않는 모델로 바뀌면
     한 번만 기본 설정으로 다시 호출한다.
+
+    timeout_seconds 안에 응답이 없으면 GeminiTimeoutError를 낸다.
     """
     clean_prompt = validate_prompt(prompt)
     client = load_gemini_client()
     model_name = get_model_name()
-    config = build_generate_config(thinking_level)
+    config = build_generate_config(thinking_level, timeout_seconds)
 
     try:
         try:
@@ -121,12 +159,17 @@ def generate_answer(
                 config=config,
             )
         except Exception as error:
-            if config is None or not is_thinking_config_rejected(error):
+            if thinking_level is None or not is_thinking_config_rejected(error):
                 raise
             response = client.models.generate_content(
                 model=model_name,
                 contents=clean_prompt,
+                config=build_generate_config(None, timeout_seconds),
             )
+    except TIMEOUT_EXCEPTIONS as error:
+        raise GeminiTimeoutError(
+            f"Gemini가 {timeout_seconds:g}초 안에 응답하지 않았습니다."
+        ) from error
     except Exception as error:
         raise RuntimeError(
             f"Gemini 답변 생성 중 오류가 발생했습니다: {error}"
