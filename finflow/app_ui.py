@@ -738,6 +738,33 @@ def render_reference(
     cited_terms: set[str] | None = None,
 ) -> None:
     """금융용어 근거 한 건. 카드 안에 상자를 겹치지 않습니다."""
+    term, description, preview = describe_reference(reference, index)
+
+    cited = bool(cited_terms) and term in cited_terms
+    badge = '<span class="ff-badge">답변에 사용</span>' if cited else ""
+
+    with st.container(key=f"term_item_{index}"):
+        st.markdown(
+            compact_html(f"""
+            <div class="ff-item-head">
+                <span class="ff-item-title">{html.escape(term)}</span>{badge}
+            </div>
+            <p class="ff-item-meta">한국은행 경제금융용어</p>
+            {f'<p class="ff-item-body">{html.escape(preview)}</p>' if preview else ''}
+            """),
+            unsafe_allow_html=True,
+        )
+
+        if len(description) > len(preview.rstrip("…")):
+            with st.expander("설명 전체 보기"):
+                st.write(description)
+
+
+def describe_reference(
+    reference: dict[str, Any],
+    index: int,
+) -> tuple[str, str, str]:
+    """금융용어 근거의 (용어, 설명 전체, 160자 미리보기)를 만듭니다."""
     metadata = reference.get("metadata", {})
 
     if not isinstance(metadata, dict):
@@ -761,24 +788,44 @@ def render_reference(
     if len(preview) > 160:
         preview = f"{preview[:160].rstrip()}…"
 
-    cited = bool(cited_terms) and term in cited_terms
-    badge = '<span class="ff-badge">답변에 사용</span>' if cited else ""
+    return term, description, preview
 
-    with st.container(key=f"term_item_{index}"):
-        st.markdown(
-            compact_html(f"""
-            <div class="ff-item-head">
-                <span class="ff-item-title">{html.escape(term)}</span>{badge}
-            </div>
+
+def render_sources_preview(
+    references: list[dict[str, Any]],
+    news_sources: list[dict[str, Any]],
+) -> None:
+    """답변을 만드는 동안 먼저 보여 주는 근거 목록입니다.
+
+    답변이 끝나면 같은 실행 안에서 최종 결과로 바뀌므로, key가 있는 요소를 쓰지 않습니다.
+    답변이 어떤 근거를 인용했는지는 답변이 끝나야 알 수 있어 표시하지 않습니다.
+    """
+    st.caption(
+        f"답변을 작성하는 동안 찾은 근거를 먼저 보여 드려요 · "
+        f"금융용어 {len(references)}건 · 뉴스 {len(news_sources)}건"
+    )
+
+    term_items = "".join(
+        compact_html(f"""
+        <li class="ff-news-item">
+            <div class="ff-item-head"><span class="ff-item-title">{html.escape(term)}</span></div>
             <p class="ff-item-meta">한국은행 경제금융용어</p>
-            {f'<p class="ff-item-body">{html.escape(preview)}</p>' if preview else ''}
-            """),
-            unsafe_allow_html=True,
+            {f'<p class="ff-item-body ff-clamp">{html.escape(preview)}</p>' if preview else ''}
+        </li>
+        """)
+        for term, _, preview in (
+            describe_reference(reference, index)
+            for index, reference in enumerate(references, start=1)
         )
+    )
+    news_items = "".join(
+        render_news_article(article=article, index=index)
+        for index, article in enumerate(news_sources[:6], start=1)
+    )
 
-        if len(description) > len(preview.rstrip("…")):
-            with st.expander("설명 전체 보기"):
-                st.write(description)
+    for items in (term_items, news_items):
+        if items:
+            st.markdown(f'<ul class="ff-news-list">{items}</ul>', unsafe_allow_html=True)
 
 
 def render_news_article(
@@ -1024,11 +1071,20 @@ def render_search(status: NewsSnapshotStatus) -> None:
 
             # 답변이 생성되는 대로 먼저 보여 주고, 완성되면 아래의 서식 있는 결과로 바꾼다.
             streaming_answer = st.empty()
+            early_sources = st.empty()
             answer_so_far: list[str] = []
 
             def show_answer_so_far(piece: str) -> None:
                 answer_so_far.append(piece)
                 streaming_answer.markdown("".join(answer_so_far))
+
+            # 검색이 끝나면 답변을 기다리지 않고 근거부터 보여 준다.
+            def show_sources_first(
+                sources: list[dict[str, Any]],
+                news: list[dict[str, Any]],
+            ) -> None:
+                with early_sources.container():
+                    render_sources_preview(sources, news)
 
             try:
                 with st.spinner(
@@ -1038,9 +1094,11 @@ def render_search(status: NewsSnapshotStatus) -> None:
                         result = ask_finflow(
                             cleaned_question,
                             on_answer_chunk=show_answer_so_far,
+                            on_sources=show_sources_first,
                         )
                     finally:
                         streaming_answer.empty()
+                        early_sources.empty()
 
                 st.session_state.search_result = result
                 st.session_state.answered_question = cleaned_question

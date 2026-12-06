@@ -174,3 +174,35 @@ def test_stage_timer_mark_keeps_first_time():
     timer.mark("first")
 
     assert timer.as_dict()["first"] < 5
+
+
+def test_sources_are_passed_before_answer_generation(monkeypatch):
+    fake_pipeline(monkeypatch)
+    order: list[str] = []
+
+    def fake_stream(prompt, on_chunk, **kwargs):
+        order.append("answer")
+        on_chunk("답변")
+        return "답변"
+
+    monkeypatch.setattr(rag, "generate_answer_stream", fake_stream)
+    shown: list = []
+
+    def on_sources(sources, news_sources):
+        order.append("sources")
+        shown.append((sources, news_sources))
+
+    result = rag.ask_finflow("기준금리가 뭐야?", on_answer_chunk=lambda piece: None, on_sources=on_sources)
+    timings = result["timings_ms"]
+
+    assert order == ["sources", "answer"]
+    assert shown == [(result["sources"], result["news_sources"])]
+    assert timings["sources_ready_at"] <= timings["answer_first_chunk_at"] <= timings["total"]
+
+
+def test_without_callbacks_result_has_no_marks(monkeypatch):
+    fake_pipeline(monkeypatch)
+
+    timings = rag.ask_finflow("기준금리가 뭐야?")["timings_ms"]
+
+    assert "sources_ready_at" not in timings and "answer_first_chunk_at" not in timings
