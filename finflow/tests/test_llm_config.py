@@ -56,10 +56,10 @@ def fake_gemini(monkeypatch):
 
         monkeypatch.setattr(module.HTTPTransport, "handle_request", handle_request)
 
-    def run(*queued: tuple[int, dict]):
+    def run(*queued: tuple[int, dict], **kwargs):
         responses.extend(queued)
         try:
-            return llm.generate_answer("기준금리가 뭐야?"), sent
+            return llm.generate_answer("기준금리가 뭐야?", **kwargs), sent
         except RuntimeError as error:
             return error, sent
 
@@ -146,3 +146,64 @@ def test_client_receives_api_version(monkeypatch):
     kwargs = client_cls.call_args.kwargs
     assert kwargs["api_key"] == FAKE_KEY
     assert kwargs["http_options"].api_version == "v1alpha"
+
+
+
+# ---------- thinking 수준 ----------
+
+
+def thinking_config(request) -> dict | None:
+    return json.loads(request.content).get("generationConfig", {}).get("thinkingConfig")
+
+
+def test_default_call_sends_no_thinking_config(fake_gemini):
+    _, sent = fake_gemini((200, ok_body()))
+
+    assert thinking_config(sent[0]) is None
+
+
+def test_thinking_level_sent_in_generation_config(fake_gemini):
+    answer, sent = fake_gemini((200, ok_body()), thinking_level="low")
+
+    assert answer == "확인"
+    assert len(sent) == 1
+    config = thinking_config(sent[0])
+    # SDK 버전에 따라 thinkingLevel 또는 thinking_level로 직렬화된다.
+    assert (config.get("thinkingLevel") or config.get("thinking_level")).lower() == "low"
+
+
+def test_rejected_thinking_level_retries_once_without_it(fake_gemini):
+    rejected = {"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                          "message": "Thinking level LOW is not supported for this model."}}
+
+    answer, sent = fake_gemini((400, rejected), (200, ok_body()), thinking_level="low")
+
+    assert answer == "확인"
+    assert len(sent) == 2
+    assert thinking_config(sent[0]) is not None
+    assert thinking_config(sent[1]) is None
+
+
+def test_other_invalid_argument_is_not_retried(fake_gemini):
+    error, sent = fake_gemini((400, error_body(400, "INVALID_ARGUMENT")), thinking_level="low")
+
+    assert isinstance(error, RuntimeError)
+    assert len(sent) == 1
+
+
+def test_structured_calls_use_low_thinking(monkeypatch):
+    from src import query_analyzer, reranker
+
+    calls: list = []
+
+    def fake_generate(prompt, **kwargs):
+        calls.append(kwargs)
+        return '{"selected_indices": [0], "reason": "r", "news_query": "q"}'
+
+    monkeypatch.setattr(query_analyzer, "generate_answer", fake_generate)
+    monkeypatch.setattr(reranker, "generate_answer", fake_generate)
+
+    query_analyzer.analyze_user_query("기준금리가 뭐야?")
+    reranker.rerank_financial_terms("기준금리가 뭐야?", [{"metadata": {"term": "기준금리"}, "document": "d"}])
+
+    assert calls == [{"thinking_level": llm.STRUCTURED_THINKING_LEVEL}] * 2

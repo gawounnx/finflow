@@ -6,7 +6,7 @@ import json
 import re
 from typing import Any
 
-from .llm import generate_answer
+from .llm import STRUCTURED_THINKING_LEVEL, generate_answer
 
 
 def build_query_analysis_prompt(query: str) -> str:
@@ -182,7 +182,10 @@ def analyze_user_query(query: str) -> dict[str, Any]:
     prompt = build_query_analysis_prompt(clean_query)
 
     try:
-        response = generate_answer(prompt=prompt)
+        response = generate_answer(
+            prompt=prompt,
+            thinking_level=STRUCTURED_THINKING_LEVEL,
+        )
         parsed = extract_json_object(response)
 
         intent = str(parsed.get("intent", "")).strip()
