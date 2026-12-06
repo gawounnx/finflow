@@ -26,6 +26,7 @@ from typing import Any
 
 
 JUDGE_VERSION = "2026-12-06.1"
+JUDGE_TIMEOUT_MS = 120_000  # 응답 없이 멈춘 호출이 채점 전체를 막지 않도록 한 번에 2분까지만 기다린다.
 
 Judge = Callable[[str], str]
 
@@ -123,7 +124,8 @@ def judge_case(
     prompt = build_judge_prompt(case, case_report["result"])
     runs: list[dict[str, Any]] = []
 
-    for _ in range(repeats):
+    for attempt in range(1, repeats + 1):
+        print(f"[채점] {case.get('id')} {attempt}/{repeats}", file=sys.stderr, flush=True)
         try:
             runs.append(parse_judgement(judge(prompt)))
         except Exception as error:  # 채점 실패는 0점이 아니라 오류로 남긴다.
@@ -186,10 +188,22 @@ def judge_report(
 
 
 def gemini_judge(prompt: str) -> str:
-    """기본 채점기: 답변 생성과 같은 Gemini 설정으로 호출한다."""
-    from src.llm import generate_answer
+    """기본 채점기: 답변 생성과 같은 모델을 호출하되, 호출마다 시간 제한을 둔다."""
+    from google.genai import types
 
-    return generate_answer(prompt)
+    from src.llm import get_model_name, load_gemini_client, validate_prompt
+
+    response = load_gemini_client().models.generate_content(
+        model=get_model_name(),
+        contents=validate_prompt(prompt),
+        config=types.GenerateContentConfig(
+            http_options=types.HttpOptions(timeout=JUDGE_TIMEOUT_MS),
+        ),
+    )
+    text = (response.text or "").strip()
+    if not text:
+        raise RuntimeError("채점 모델이 빈 응답을 반환했습니다.")
+    return text
 
 
 def main() -> int:

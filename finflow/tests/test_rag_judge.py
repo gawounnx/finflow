@@ -139,3 +139,33 @@ def test_cli_rejects_bad_report(tmp_path, content):
     )
 
     assert completed.returncode == 2
+
+
+def test_gemini_judge_sets_per_call_timeout(monkeypatch):
+    from types import SimpleNamespace
+
+    from src import llm
+
+    calls = []
+
+    def generate_content(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(text=" {\"claims\": [], \"relevance\": 5} ")
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    monkeypatch.setattr(llm, "load_gemini_client", lambda: client)
+
+    assert judge.gemini_judge("채점해 주세요") == '{"claims": [], "relevance": 5}'
+    assert calls[0]["config"].http_options.timeout == judge.JUDGE_TIMEOUT_MS
+
+
+def test_gemini_judge_rejects_empty_reply(monkeypatch):
+    from types import SimpleNamespace
+
+    from src import llm
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **_: SimpleNamespace(text="")))
+    monkeypatch.setattr(llm, "load_gemini_client", lambda: client)
+
+    with pytest.raises(RuntimeError):
+        judge.gemini_judge("채점해 주세요")

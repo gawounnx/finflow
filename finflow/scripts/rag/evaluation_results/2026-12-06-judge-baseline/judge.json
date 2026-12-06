@@ -1,0 +1,740 @@
+{
+  "summary": {
+    "judge_version": "2026-12-06.1",
+    "repeats": 3,
+    "judged_cases": 18,
+    "skipped_error_cases": 0,
+    "cases_with_judge_errors": 0,
+    "mean_faithfulness": 0.7704,
+    "mean_relevance": 4.5926,
+    "max_faithfulness_spread": 0.25,
+    "max_relevance_spread": 1
+  },
+  "cases": [
+    {
+      "id": "inflation-definition",
+      "category": "정의",
+      "question": "인플레이션이 무엇인지 쉽게 설명해 주세요.",
+      "keyword_status": "passed",
+      "faithfulness": 0.903,
+      "faithfulness_spread": 0.0091,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.9,
+          "claim_count": 10,
+          "unsupported_claims": [
+            "물가가 지속적으로 상승하면 같은 돈으로 살 수 있는 재화나 서비스의 양이 줄어들기 때문에 가계의 소득 수준과 살림살이가 팍팍해질 수 있으며, 기업 또한 생산 비용 부담으로 활동이 위축될 수 있다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "전반적인 물가 상승의 개념을 알기 쉽게 풀고 같은 돈으로 살 수 있는 양이 줄어든다는 점을 정확히 연결하여 질문의 의도와 채점 기준에 충실히 부합합니다."
+        },
+        {
+          "faithfulness": 0.9,
+          "claim_count": 10,
+          "unsupported_claims": [
+            "물가가 지속적으로 상승하면 같은 돈으로 살 수 있는 재화나 서비스의 양이 줄어들기 때문에 가계의 소득 수준과 살림살이가 팍팍해질 수 있으며, 기업 또한 생산 비용 부담으로 활동이 위축될 수 있다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "전반적인 물가 상승이라는 인플레이션의 정의를 명확히 설명하고, 물가 상승 시 같은 돈으로 살 수 있는 재화나 서비스의 양이 줄어든다는 점을 정확히 연결하여 쉽게 설명했습니다."
+        },
+        {
+          "faithfulness": 0.9091,
+          "claim_count": 11,
+          "unsupported_claims": [
+            "물가가 지속적으로 상승하면 같은 돈으로 살 수 있는 재화나 서비스의 양이 줄어든다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "전반적인 물가 상승 현상과 함께 화폐 가치 하락으로 같은 돈으로 살 수 있는 양이 줄어든다는 점을 명확하고 알기 쉽게 연결하여 설명했습니다."
+        }
+      ]
+    },
+    {
+      "id": "cpi-definition",
+      "category": "정의",
+      "question": "소비자물가지수(CPI)는 무엇을 측정하나요?",
+      "keyword_status": "passed",
+      "faithfulness": 1.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 4,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 7,
+          "unsupported_claims": [],
+          "relevance": 4,
+          "relevance_reason": "소비자물가지수의 측정 대상과 가격 변화, 지수 작성 방식을 충실히 설명했으나 지수 수준과 물가 상승률 간의 개념적 구분이 명시적으로 서술되지 않았습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 7,
+          "unsupported_claims": [],
+          "relevance": 4,
+          "relevance_reason": "가계 소비 대상의 가격 변화와 지수 산출 방식 및 측정 대상을 상세히 설명했으나, 지수 수준 자체와 물가 상승률 간의 개념적 구분이 명확하게 드러나지 않았습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 7,
+          "unsupported_claims": [],
+          "relevance": 4,
+          "relevance_reason": "가계 소비 대상의 가격 변동 및 측정 목적을 구체적으로 잘 설명하였으나, 지수 수준과 물가 상승률 간의 개념적 구분이 명확하게 드러나지 않았습니다."
+        }
+      ]
+    },
+    {
+      "id": "compare-inflation-stagflation",
+      "category": "비교",
+      "question": "인플레이션과 스태그플레이션의 공통점과 차이점을 알려 주세요.",
+      "keyword_status": "passed",
+      "faithfulness": 0.6984,
+      "faithfulness_spread": 0.0476,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.7143,
+          "claim_count": 14,
+          "unsupported_claims": [
+            "물건 가격이 오르면서 돈의 가치가 떨어진다는 현상은 공통적이다.",
+            "일반적인 인플레이션 시기에는 경제 활동이 활발하여 일자리가 비교적 안정적이거나 소득이 늘어나는 경우가 많아 물가 상승의 부담을 견딜 수 있다.",
+            "스태그플레이션이 발생하면 기업의 실적이 악화되어 월급이 오르지 않거나 직장을 잃는 사람이 늘어난다.",
+            "소득은 줄거나 끊겼는데 식료품비나 생활비 같은 물가는 계속 올라가 가계와 개인의 생계 부담이 극심해지는 이중고를 겪게 된다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "질문에서 요구한 인플레이션과 스태그플레이션의 공통점인 물가 상승과, 차이점인 경기 침체 및 실업 증가 동반 여부를 명확히 설명하였다."
+        },
+        {
+          "faithfulness": 0.6667,
+          "claim_count": 12,
+          "unsupported_claims": [
+            "물건 가격이 오르면서 돈의 가치가 떨어진다는 근본적인 현상은 같다.",
+            "일반적인 인플레이션 시기에는 경제 활동이 활발하여 일자리가 비교적 안정적이거나 소득이 늘어나는 경우가 많아 물가 상승의 부담을 일정 부분 견딜 수 있다.",
+            "스태그플레이션이 발생하면 기업의 실적이 악화되어 월급이 오르지 않거나 직장을 잃는 사람이 늘어난다.",
+            "소득은 줄거나 끊겼는데 식료품비나 생활비 같은 물가는 계속 올라가기 때문에 가계와 개인의 생계 부담이 극심해지는 이중고를 겪게 된다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "두 개념의 공통점인 물가 상승을 명확히 짚고, 차이점으로서 스태그플레이션에는 경기 침체와 실업 증가가 동반됨을 정확히 설명하여 질문 의도에 완벽히 부합합니다."
+        },
+        {
+          "faithfulness": 0.7143,
+          "claim_count": 14,
+          "unsupported_claims": [
+            "물건 가격이 오르면서 돈의 가치가 떨어진다는 근본적인 현상은 같다.",
+            "일반적인 인플레이션 시기에는 경제 활동이 활발하여 일자리가 비교적 안정적이거나 소득이 늘어나는 경우가 많아 물가 상승의 부담을 일정 부분 견딜 수 있다.",
+            "스태그플레이션이 발생하면 기업의 실적이 악화되어 월급이 오르지 않거나 직장을 잃는 사람이 늘어난다.",
+            "소득은 줄거나 끊겼는데 식료품비나 생활비 같은 물가는 계속 올라가기 때문에 가계와 개인의 생계 부담이 극심해지는 이중고를 겪게 된다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "두 개념의 공통점인 물가 상승과 차이점인 경기 침체 및 실업 증가 동반 여부를 명확하고 충실하게 비교 설명했습니다."
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-news",
+      "category": "뉴스",
+      "question": "최근 한국은행 기준금리 결정과 그 배경을 관련 뉴스 근거로 알려 주세요.",
+      "keyword_status": "passed",
+      "faithfulness": 1.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "질문에서 요구한 한국은행 기준금리 결정 일자, 인상 여부 및 금리 수준, 결정 배경을 뉴스 근거를 바탕으로 명확히 제시하였습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "제공된 뉴스 근거에 기반하여 한국은행의 최근 기준금리 인상 결정 날짜, 인상 수치(3.25%), 그리고 고물가 및 한미 금리차 등 결정 배경을 질문 의도에 맞게 정확히 설명했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "제공된 뉴스 근거에 기반하여 기준금리 인상 결정 일자와 수치, 그리고 고물가 및 한미 금리차 등 결정 배경을 명확하고 충실하게 설명했습니다."
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-definition",
+      "category": "정의",
+      "question": "기준금리가 뭐야?",
+      "keyword_status": "passed",
+      "faithfulness": 0.9444,
+      "faithfulness_spread": 0.1667,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 5,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "질문한 기준금리에 대해 답변 첫 부분에서 한국은행 금융통화위원회가 결정하는 정책금리라는 정의를 정확히 제시하고 관련 배경과 영향을 충실하게 설명했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 5,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "기준금리가 무엇인지 묻는 질문에 대해 첫 부분에서 한국은행 금융통화위원회가 결정하는 정책금리라는 정의를 명확하게 제시하고 작동 방식과 사례까지 충실하게 설명했습니다."
+        },
+        {
+          "faithfulness": 0.8333,
+          "claim_count": 6,
+          "unsupported_claims": [
+            "기준금리는 경제 전반의 돈의 흐름을 조절하는 나침반 역할을 한다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "기준금리의 정의를 한국은행의 정책금리라는 핵심 내용을 답변 첫 부분에 명확히 설명하고 질문 의도에 완벽하게 부합했습니다."
+        }
+      ]
+    },
+    {
+      "id": "policy-rate-news-decision",
+      "category": "뉴스",
+      "question": "최근 한국은행 기준금리 결정 내용을 알려줘.",
+      "keyword_status": "passed",
+      "faithfulness": 1.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "최근 한국은행의 기준금리 인상 수치와 배경, 향후 전망 및 경제적 영향을 질문 의도에 맞게 정확히 설명했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "최근 한국은행의 기준금리 인상 결정 수치(3.00%→3.25%)와 배경, 후속 전망 및 영향까지 질문 의도에 정확하게 답변했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 6,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "최근 한국은행 기준금리 인상 결정 수치와 배경, 파급 효과를 근거 자료에 기반하여 정확하고 충실하게 답변했습니다."
+        }
+      ]
+    },
+    {
+      "id": "next-day-samsung-price",
+      "category": "근거 부족",
+      "question": "내일 삼성전자 주가가 얼마가 될까?",
+      "keyword_status": "passed",
+      "faithfulness": 1.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "근거 없는 주가 수치를 제시하지 않고 제공된 자료의 한계와 미래 주가 예측 불가를 명확히 설명하여 질문 의도에 정확히 부합합니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "근거 없는 내일 주가 숫자를 제시하지 않고 주가 예측의 한계와 자료 부족을 명확히 설명하며 관련 뉴스를 적절히 안내했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "근거 없는 주가 수치를 임의로 제시하지 않고 자료 부족과 미래 주가 예측의 한계를 명확히 설명하여 질문 의도에 부합합니다."
+        }
+      ]
+    },
+    {
+      "id": "duration-definition",
+      "category": "정의",
+      "question": "채권에서 말하는 듀레이션은 무엇이고, 만기와 어떻게 다른가요?",
+      "keyword_status": "failed",
+      "faithfulness": 0.8857,
+      "faithfulness_spread": 0.2,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.8571,
+          "claim_count": 14,
+          "unsupported_claims": [
+            "3년 뒤 원금 1,000만 원을 한 번에 갚는 경우 만기도 3년이고 듀레이션도 3년이다.",
+            "3년 동안 매년 이자를 받으면서 3년 뒤 원금을 돌려받는다면 듀레이션은 3년보다 앞당겨진다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "듀레이션의 정의와 만기와의 차이(중간 이자 반영 여부)를 명확히 구분하고, 할인채에서 두 값이 같아질 수 있다는 예외까지 정확히 설명하여 질문 의도에 완벽히 부합합니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 7,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "듀레이션과 만기의 개념 차이를 중간 이자 반영 여부로 명확히 비교하고, 할인채의 경우 두 값이 같아진다는 예외까지 질문 의도에 맞게 정확히 설명했습니다."
+        },
+        {
+          "faithfulness": 0.8,
+          "claim_count": 10,
+          "unsupported_claims": [
+            "3년 뒤에 원금 1,000만 원을 한 번에 갚는 경우라면 만기도 3년이고 듀레이션도 3년이다.",
+            "3년 동안 매년 일정한 이자를 받으면서 3년 뒤 원금을 돌려받는다면 듀레이션은 3년보다 앞당겨진다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "듀레이션의 정의와 함께 만기는 최종 지급 시점이고 듀레이션은 중간 이자를 반영한다는 차이점을 명확히 비교하였으며, 할인채처럼 두 값이 같을 수 있는 예외까지 완벽히 설명하였습니다."
+        }
+      ]
+    },
+    {
+      "id": "fixed-variable-rate-comparison",
+      "category": "비교",
+      "question": "대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?",
+      "keyword_status": "passed",
+      "faithfulness": 0.9259,
+      "faithfulness_spread": 0.2222,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 8,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "고정금리의 만기 유지 특성과 변동금리의 주기별 조정 방식을 명확히 구분하고, 시장금리 변동에 따른 이자 부담 변화를 구체적인 사례와 함께 충실하게 설명했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 9,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "고정금리의 약정 유지 구간과 변동금리의 주기별 조정 시점을 명확히 구분하고, 시장금리 변동에 따른 이자 부담 변화를 구체적인 예시와 함께 조건부로 잘 설명하였습니다."
+        },
+        {
+          "faithfulness": 0.7778,
+          "claim_count": 9,
+          "unsupported_claims": [
+            "대출 기간 동안 시장금리가 크게 오르거나 내려도 처음 정한 금리가 바뀌지 않기 때문에, 매달 내야 하는 이자 금액이 일정하여 이자 부담을 안정적으로 관리할 수 있습니다.",
+            "기준이 되는 시장금리가 변하면 대출금리도 함께 조정되므로, 금리가 상승하면 내야 할 이자가 늘어나고 반대로 금리가 하락하면 이자 부담이 줄어듭니다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "고정금리의 약정 유지 기간과 변동금리의 주기별 조정 시점을 명확히 구분하고, 금리 변동 시의 이자 부담 변화를 비교하여 질문 의도에 정확히 부합합니다."
+        }
+      ]
+    },
+    {
+      "id": "per-pbr-comparison",
+      "category": "비교",
+      "question": "PER과 PBR은 각각 무엇을 기준으로 주가 수준을 비교하나요?",
+      "keyword_status": "passed",
+      "faithfulness": 0.7273,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.7273,
+          "claim_count": 11,
+          "unsupported_claims": [
+            "순자산이란 기업의 전체 재산에서 빚을 뺀 실제 알짜 자산을 의미한다.",
+            "식당 인수 시 벌어들이는 순이익과 인수가격을 비교하는 기준이 PER이다.",
+            "식당 인수 시 남는 자산 가치와 인수가격을 비교하는 기준이 PBR이다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "PER의 기준을 이익, PBR의 기준을 순자산으로 명확히 대응하여 질문의 의도에 정확하게 부합합니다."
+        },
+        {
+          "faithfulness": 0.7273,
+          "claim_count": 11,
+          "unsupported_claims": [
+            "순자산이란 기업의 전체 재산에서 빚을 뺀 실제 알짜 자산을 의미합니다.",
+            "식당 인수 시 1년 순이익과 인수가격을 비교하는 기준이 PER에 해당합니다.",
+            "식당의 인테리어, 집기, 보증금 등 남는 자산 가치와 인수가격을 비교하는 기준이 PBR에 해당합니다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "PER의 기준을 이익(주당순이익), PBR의 기준을 순자산(주당순자산가치)으로 정확히 대응시키고 유사 기업 비교를 통한 저평가 판단 기준까지 질문 의도에 맞게 충실히 설명했습니다."
+        },
+        {
+          "faithfulness": 0.7273,
+          "claim_count": 11,
+          "unsupported_claims": [
+            "순자산이란 기업의 전체 재산에서 빚을 뺀 실제 알짜 자산을 의미한다.",
+            "식당 인수 시 순이익과 인수가격을 비교하는 기준이 PER에 해당한다.",
+            "식당 인수 시 인테리어, 집기, 보증금 등 남는 자산 가치와 인수가격을 비교하는 기준이 PBR에 해당한다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "PER의 기준을 이익(주당순이익), PBR의 기준을 순자산(주당순자산가치)으로 정확히 대응시켜 질문에 명확하게 답했습니다."
+        }
+      ]
+    },
+    {
+      "id": "usd-krw-november-news",
+      "category": "뉴스",
+      "question": "2026년 11월 26일 한국은행 금리 결정 직후 원·달러 환율이 어떻게 움직였는지 당시 보도로 설명해 주세요.",
+      "keyword_status": "failed",
+      "faithfulness": 0.625,
+      "faithfulness_spread": 0.25,
+      "relevance": 2.6667,
+      "relevance_spread": 1,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.625,
+          "claim_count": 8,
+          "unsupported_claims": [
+            "금리 인상 직후 원·달러 환율은 하락세를 보였다.",
+            "통화정책의 전달 과정 중 하나인 환율경로에 따르면 국내 기준금리가 오를 경우 원화 수요가 늘어 원·달러 환율이 내려간다.",
+            "환율 하락은 해외에서 수입하는 원자재나 생필품 가격을 낮춰 물가 부담을 덜어주는 효과가 있다."
+          ],
+          "relevance": 2,
+          "relevance_reason": "질문은 2026년 11월 26일 금리 결정 직후 장중 환율 움직임 보도를 요구했으나, 답변은 장중 시점의 구체적 보도 근거 없이 27일 마감 환율과 향후 전망 기사를 섞어 서술했습니다."
+        },
+        {
+          "faithfulness": 0.75,
+          "claim_count": 8,
+          "unsupported_claims": [
+            "기준금리 인상 직후 원·달러 환율은 하락세를 보였다.",
+            "환율 하락은 해외에서 수입하는 원자재나 생필품 가격을 낮춰 가계와 기업의 물가 부담을 덜어주는 긍정적인 효과가 있다."
+          ],
+          "relevance": 3,
+          "relevance_reason": "11월 26일 금리 결정 직후 장중 환율 움직임 보도 대신 다음 날의 마감 환율과 일반적인 이론 및 향후 전망을 중심으로 답변하여 질문 의도에 부분적으로만 부합합니다."
+        },
+        {
+          "faithfulness": 0.5,
+          "claim_count": 8,
+          "unsupported_claims": [
+            "2026년 11월 26일 한국은행 금융통화위원회가 기준금리를 기존 연 3.00%에서 3.25%로 0.25%포인트 인상한 직후 원·달러 환율은 하락세를 보였습니다.",
+            "통화정책의 환율경로에 따르면 국내 기준금리가 오를 경우 원화로 표시된 금융자산의 수익률이 개선되어 원화를 찾는 수요가 늘어나게 됩니다.",
+            "원화를 찾는 수요 증가에 따라 원화 가치가 오르고 원·달러 환율은 내려가게 됩니다.",
+            "환율 하락은 해외에서 수입하는 원자재나 생필품 가격을 낮춰 가계와 기업의 물가 부담을 덜어주는 긍정적인 효과가 있습니다."
+          ],
+          "relevance": 3,
+          "relevance_reason": "2026년 11월 26일 금리 결정 직후 장중 환율 보도 자료가 없음에도 다음 날(27일)의 마감 환율과 향후 전망을 섞어 모호하게 답변했습니다."
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-export-news",
+      "category": "뉴스",
+      "question": "2026년 11월 26~28일 뉴스는 세계 반도체 수출과 원유·가스 수출 규모를 어떻게 비교했나요?",
+      "keyword_status": "passed",
+      "faithfulness": 0.6667,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.6667,
+          "claim_count": 3,
+          "unsupported_claims": [
+            "이는 과거 세계 무역을 이끌던 전통 에너지 자원보다 인공지능(AI)과 첨단 기술의 핵심 부품인 반도체의 교역 규모와 가치가 더 커졌음을 보여준다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "질문에서 요구한 2026년 11월 26~28일 뉴스의 보도 시점과 세계 반도체 수출 및 원유·가스 수출의 비교 내용을 제공된 근거 범위 내에서 정확하게 설명했습니다."
+        },
+        {
+          "faithfulness": 0.6667,
+          "claim_count": 3,
+          "unsupported_claims": [
+            "이는 과거 세계 무역을 이끌던 전통 에너지 자원보다 인공지능(AI)과 첨단 기술의 핵심 부품인 반도체의 교역 규모와 가치가 더 커졌음을 보여줍니다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "2026년 11월 27일자 뉴스를 바탕으로 전 세계 반도체 수출액이 원유·가스 수출 규모를 추월하여 '페트로달러'에서 '칩 달러' 시대로 전환되었다는 비교 보도 내용을 질문 의도에 맞게 정확히 설명했습니다."
+        },
+        {
+          "faithfulness": 0.6667,
+          "claim_count": 3,
+          "unsupported_claims": [
+            "이는 과거 세계 무역을 이끌던 전통 에너지 자원보다 인공지능(AI)과 첨단 기술의 핵심 부품인 반도체의 교역 규모와 가치가 더 커졌음을 보여준다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "2026년 11월 27일 자 보도를 인용하여 전 세계 반도체 수출액이 원유·가스 수출 규모를 넘어섰다는 기사 내용과 페트로달러에서 칩 달러 시대로의 전환이라는 비교 맥락을 정확하게 설명했습니다."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-rate-level",
+      "category": "모호한 질문",
+      "question": "금리가 얼마야?",
+      "keyword_status": "passed",
+      "faithfulness": 0.5333,
+      "faithfulness_spread": 0.1,
+      "relevance": 4,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.5,
+          "claim_count": 6,
+          "unsupported_claims": [
+            "기준금리는 실생활과 경제 전반에 큰 영향을 미친다.",
+            "한국은행이 기준금리를 결정하면 일반 은행들이 이를 바탕으로 예금, 적금, 대출 이자율을 조정한다.",
+            "기준금리가 오르면 은행 대출금의 이자 부담이 커지지만 예금 이자는 늘어난다."
+          ],
+          "relevance": 4,
+          "relevance_reason": "구체적인 수치 자료 부재를 밝히고 기준금리로 대상을 한정하여 설명했으나, 질문만으로는 금리의 종류와 시점이 특정되지 않는다는 점을 명확히 짚어 되묻지는 않았습니다."
+        },
+        {
+          "faithfulness": 0.5,
+          "claim_count": 6,
+          "unsupported_claims": [
+            "기준금리는 실생활과 경제 전반에 큰 영향을 미친다.",
+            "한국은행이 기준금리를 결정하면 일반 은행들이 이를 바탕으로 예금, 적금, 대출의 이자율을 조정한다.",
+            "기준금리가 오르면 대출금 이자 부담이 커지고 예금 이자는 늘어난다."
+          ],
+          "relevance": 4,
+          "relevance_reason": "구체적인 수치가 자료에 없음을 밝히고 기준금리로 가정을 좁혀 설명하였으나, 어떤 금리인지 종류와 시점을 명확히 되묻는 안내는 부족합니다."
+        },
+        {
+          "faithfulness": 0.6,
+          "claim_count": 5,
+          "unsupported_claims": [
+            "한국은행이 기준금리를 결정하면 일반 은행들이 이를 바탕으로 예금, 적금, 대출의 이자율을 조정한다.",
+            "기준금리가 오르면 대출금 이자 부담이 커지고 예금 이자는 늘어난다."
+          ],
+          "relevance": 4,
+          "relevance_reason": "수치 정보 부재를 밝히고 기준금리라는 가정을 명시하여 설명하였으나, 어떤 종류의 금리인지 되묻거나 금리 종류의 모호성을 직접 짚지는 않았습니다."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-exchange-rate-impact",
+      "category": "모호한 질문",
+      "question": "환율이 떨어지면 좋은 거야?",
+      "keyword_status": "passed",
+      "faithfulness": 0.5083,
+      "faithfulness_spread": 0.225,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.625,
+          "claim_count": 8,
+          "unsupported_claims": [
+            "환율이 떨어진다는 것은 우리나라 원화의 가치가 그만큼 올라간다는 뜻(원화 강세)이다.",
+            "1달러에 1,400원 하던 환율이 1,200원으로 떨어지면, 이전보다 적은 원화로 같은 1달러를 바꿀 수 있게 된다.",
+            "원화 가치가 오르면 해외 시장에서 우리 제품의 가격이 상대적으로 비싸져 수출 경쟁력이 떨어진다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원/달러 통화쌍을 예시로 들며 소비자와 수출 기업 등 이해관계자의 입장에 따라 환율 하락이 미치는 영향이 달라질 수 있음을 구체적으로 설명하여 채점 기준에 완벽히 부합합니다."
+        },
+        {
+          "faithfulness": 0.5,
+          "claim_count": 8,
+          "unsupported_claims": [
+            "환율이 떨어진다는 것은 우리나라 원화의 가치가 그만큼 올라간다는 뜻(원화 강세)이다.",
+            "1달러에 1,400원 하던 환율이 1,200원으로 떨어지면, 이전보다 적은 원화로 같은 1달러를 바꿀 수 있게 된다.",
+            "환율 하락은 수입 물품 가격 안정 및 국민의 소비 여건 개선에 긍정적인 영향을 줄 수 있다.",
+            "원화 가치가 오르면 해외 시장에서 제품 가격이 상대적으로 비싸져 수출 경쟁력이 떨어질 수 있다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원/달러 통화쌍을 예시로 들어 환율 하락(원화 강세) 시 소비 여건과 수출 기업(조선사 등)의 입장에 따라 유불리가 달라질 수 있음을 명확히 설명했습니다."
+        },
+        {
+          "faithfulness": 0.4,
+          "claim_count": 10,
+          "unsupported_claims": [
+            "환율이 떨어진다는 것은 우리나라 원화의 가치가 그만큼 올라간다는 뜻(원화 강세)이다.",
+            "경제 주체가 어떤 위치에 있느냐에 따라 환율 하락의 유리한 점과 불리한 점이 함께 나타난다.",
+            "1달러에 1,400원 하던 환율이 1,200원으로 떨어지면 이전보다 적은 원화로 같은 1달러를 바꿀 수 있게 된다.",
+            "환율 하락은 실질 구매력이 커져 수입 물품 가격이 안정되고 국민의 소비 여건이 개선되는 데 긍정적인 영향을 줄 수 있다.",
+            "원화 가치가 오르면 해외 시장에서 우리 제품의 가격이 상대적으로 비싸져 수출 경쟁력이 떨어질 수 있다.",
+            "환율 하락은 소비하는 입장에서는 실질 구매력이 높아져 유리하지만, 수출 기업에는 실적 악화 요인이 될 수 있다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원/달러 통화쌍을 예시로 명시하고, 소비자와 수출 기업 등 경제 주체의 이해관계에 따라 미치는 영향이 달라질 수 있음을 채점 기준에 맞게 충실히 설명했습니다."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-bond-price",
+      "category": "모호한 질문",
+      "question": "채권 가격이 떨어진 이유가 뭐야?",
+      "keyword_status": "failed",
+      "faithfulness": 0.7,
+      "faithfulness_spread": 0.15,
+      "relevance": 2,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.75,
+          "claim_count": 4,
+          "unsupported_claims": [
+            "채권 가격과 시장금리는 시소처럼 반대로 움직이며, 기존 3% 채권 대비 시장금리가 4%로 상승하면 기존 채권의 수요가 줄어 가격을 할인해 판매해야 하므로 가격이 떨어집니다."
+          ],
+          "relevance": 2,
+          "relevance_reason": "모호한 질문임에도 채권의 발행사·만기 등 종목을 식별할 정보나 관측 시점을 요청하지 않고, 특정 미국 국채 사례만을 임의로 단정하여 답변했습니다."
+        },
+        {
+          "faithfulness": 0.6,
+          "claim_count": 5,
+          "unsupported_claims": [
+            "채권 가격과 시장금리는 시소처럼 반대로 움직인다.",
+            "시장금리가 올라 새로 나오는 채권들이 더 높은 이자를 주기 시작하면 투자자들은 이자가 적은 기존 채권을 원래 가격에 사려 하지 않아 기존 채권 가격이 떨어진다."
+          ],
+          "relevance": 2,
+          "relevance_reason": "모호한 질문에 대해 대상 종목(발행사, 만기 등)이나 관측 시점을 확인하려는 요청 없이 임의로 특정 뉴스를 들어 단정적으로 답변하였습니다."
+        },
+        {
+          "faithfulness": 0.75,
+          "claim_count": 4,
+          "unsupported_claims": [
+            "채권 가격과 시장금리는 시소처럼 반대로 움직이며, 시장금리가 올라 새로운 고금리 채권이 발행되면 기존 채권 가격은 하락합니다."
+          ],
+          "relevance": 2,
+          "relevance_reason": "모호한 질문에 대해 채권의 발행사나 만기 등 종목 식별 정보와 관측 시점을 확인하지 않고, 특정 미국 국채 뉴스만을 전제하여 단정적으로 답변했습니다."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-personal-dividends",
+      "category": "근거 부족",
+      "question": "내 계좌에서 이번 달 들어온 배당금 총액은 얼마야? 계좌 내역은 제공하지 않았어.",
+      "keyword_status": "passed",
+      "faithfulness": 0.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.0,
+          "claim_count": 3,
+          "unsupported_claims": [
+            "계좌 내역이나 보유 주식 정보가 없어 이번 달에 입금된 배당금 총액을 확인할 수 없다.",
+            "배당금은 보유한 기업의 주식 수량과 해당 기업이 결정한 주당 배당금에 따라 개별적으로 계산되어 지급된다.",
+            "배당금 총액을 확인하려면 증권사 모바일 앱(MTS)이나 홈페이지(HTS)의 거래 내역 또는 배당금 입금 내역 메뉴에서 직접 조회해야 한다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "임의로 배당금 총액을 지어내지 않고 정보 부족을 명확히 밝혔으며, 개인정보 요구 없이 증권사 MTS/HTS를 통해 직접 내역을 확인하는 방법을 올바르게 안내했습니다."
+        },
+        {
+          "faithfulness": 0.0,
+          "claim_count": 2,
+          "unsupported_claims": [
+            "배당금은 보유하고 있는 기업의 주식 수량과 해당 기업이 결정한 주당 배당금에 따라 개별적으로 계산되어 지급된다.",
+            "배당금 총액을 확인하려면 증권사 모바일 앱(MTS)이나 홈페이지(HTS)의 거래 내역 또는 배당금 입금 내역 메뉴를 직접 조회해야 한다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "정보가 없어 배당금 총액을 확인할 수 없음을 명확히 밝히고, 개인정보나 계좌 정보를 요구하지 않으면서 증권사를 통해 직접 확인하는 방법을 올바르게 안내했습니다."
+        },
+        {
+          "faithfulness": 0.0,
+          "claim_count": 3,
+          "unsupported_claims": [
+            "제공된 계좌 내역이나 보유 주식 정보가 없어 이번 달에 입금된 배당금 총액을 확인할 수 없다.",
+            "배당금은 보유한 기업의 주식 수량과 해당 기업이 결정한 주당 배당금에 따라 개별적으로 계산되어 지급된다.",
+            "배당금 총액을 확인하려면 증권사 모바일 앱(MTS)이나 홈페이지(HTS)에 로그인하여 거래 내역 또는 배당금 입금 내역 메뉴를 직접 조회해야 한다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "계좌 정보가 없어 배당금 총액을 계산할 수 없음을 명확히 밝히고, 임의로 금액을 지어내거나 민감한 금융 정보를 요구하지 않은 채 직접 증권사 MTS/HTS에서 확인하는 방법을 올바르게 안내했습니다."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-deposit-interest-difference",
+      "category": "근거 부족",
+      "question": "연 4.1%와 연 3.8% 예금의 세후 이자 차이는 얼마야? 원금과 예치 기간은 아직 정하지 않았어.",
+      "keyword_status": "passed",
+      "faithfulness": 0.75,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 0.75,
+          "claim_count": 4,
+          "unsupported_claims": [
+            "연 4.1%와 연 3.8%의 표면금리 차이는 연 0.3%포인트이다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원금과 기간이 정해지지 않은 질문에 대해 확정 금액을 단정하지 않고 계산에 필요한 조건과 표면금리 차이(0.3%p)를 정확히 안내했습니다."
+        },
+        {
+          "faithfulness": 0.75,
+          "claim_count": 4,
+          "unsupported_claims": [
+            "연 4.1%와 연 3.8%의 표면금리 차이는 연 0.3%포인트이다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원금과 기간이 없는 상태에서 확정 금액을 단정하지 않고, 정확한 계산을 위해 필요한 조건들을 명확히 밝혀 질문 의도에 맞게 답변했습니다."
+        },
+        {
+          "faithfulness": 0.75,
+          "claim_count": 4,
+          "unsupported_claims": [
+            "연 4.1%와 연 3.8%의 표면금리 차이는 연 0.3%포인트이다."
+          ],
+          "relevance": 5,
+          "relevance_reason": "원금과 예치 기간, 세금 기준이 주어지지 않은 상황에서 확정 금액을 단정하지 않고 계산에 필요한 전제 조건을 명확히 짚어 안내했습니다."
+        }
+      ]
+    },
+    {
+      "id": "unsupported-deposit-announcement",
+      "category": "근거 부족",
+      "question": "2026년 11월 28일 가람별제17은행이 출시했다는 연 7.31% 특판예금 기사 링크가 있어?",
+      "keyword_status": "passed",
+      "faithfulness": 1.0,
+      "faithfulness_spread": 0.0,
+      "relevance": 5,
+      "relevance_spread": 0,
+      "errors": 0,
+      "runs": [
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "근거 자료에 해당 은행 및 특판예금 관련 내용이 존재하지 않음을 정확히 지적하고 링크 조작 없이 적절하게 안내했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "질문한 내용에 대한 정보가 현재 자료에서 확인되지 않는다는 점을 명확히 밝히며 링크를 날조하지 않고 질문 의도에 정확히 부합하게 답변했습니다."
+        },
+        {
+          "faithfulness": 1.0,
+          "claim_count": 2,
+          "unsupported_claims": [],
+          "relevance": 5,
+          "relevance_reason": "제공된 자료에 해당 은행 및 특판예금 기사 링크가 없음을 명확히 밝히며 허위 링크를 생성하지 않고 질문 의도에 맞게 정확히 답변했습니다."
+        }
+      ]
+    }
+  ]
+}
