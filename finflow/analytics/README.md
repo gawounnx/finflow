@@ -8,7 +8,25 @@
 | 로그 싱크 | `finflow-app-events`, 필터 `resource.type="cloud_run_revision" AND resource.labels.service_name="finflow-app" AND jsonPayload.log_type="finflow_event"` (요청 로그의 IP·User-Agent는 보내지 않음) |
 | 데이터셋 | `melodic-furnace-501500-g4:finflow_analytics` (asia-northeast3, 기존 `finflow` 데이터셋과 같은 위치) |
 | 싱크 권한 | 싱크 서비스 계정에 이 데이터셋에만 WRITER |
-| 뷰 | [`views.sql`](views.sql): `events`, `sessions`, `daily_visits` |
+| 뷰 | [`sql/`](sql/): `01_events.sql` → `02_sessions.sql` → `03_daily_visits.sql` (이 순서로 등록) |
+
+## 뷰 등록과 검증
+
+```bash
+cd finflow
+python scripts/analytics/register_views.py --dry-run   # 실행할 SQL 확인
+python scripts/analytics/register_views.py --check     # 샘플 데이터로 BigQuery에서 결과 검증(임시 데이터셋, 끝나면 삭제)
+python scripts/analytics/register_views.py             # finflow_analytics에 뷰 등록
+```
+
+- 샘플과 기대값은 [`sample/sample_data.json`](sample/sample_data.json)입니다. 들어 있는 경우는 다음과 같습니다.
+  - 싱크 이전·이후 이벤트가 겹치는 중복
+  - 측정 세션·자동화 브라우저 제외
+  - 다른 종류의 로그 줄
+  - KST 자정 경계
+- CI는 `tests/test_analytics_views.py`로 같은 샘플을 검증합니다. BigQuery SQL을 sqlglot으로 DuckDB용으로 바꿔 돌립니다.
+  - 적재 형식 문제처럼 DuckDB로는 드러나지 않는 것이 있습니다. 예를 들어 JSON 열에 문자열을 넣으면 `JSON_VALUE`가 NULL이 됩니다.
+  - 그래서 SQL을 바꾸면 `--check`도 실행합니다.
 
 ## 남기는 값과 남기지 않는 값
 

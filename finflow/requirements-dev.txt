@@ -1,2 +1,5 @@
 -r requirements.txt
 pytest
+# 방문 집계 뷰(BigQuery SQL)를 CI에서 DuckDB로 검증하는 데만 쓴다(tests/test_analytics_views.py).
+sqlglot==30.38.0
+duckdb==2.0.1
