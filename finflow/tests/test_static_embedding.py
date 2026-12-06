@@ -125,3 +125,18 @@ def test_embedding_scripts_do_not_import_pytorch(script):
     )
 
     assert completed.stdout.strip().splitlines()[-1] == "[]"
+
+
+def test_reference_uses_pinned_model_revision():
+    """앱이 내려받는 모델 revision과 기준값을 계산한 revision이 같다."""
+    assert static_embedding.PINNED_REVISIONS[REFERENCE["model"]] == REFERENCE["model_revision"]
+
+
+def test_app_image_bakes_model_and_runs_offline():
+    """앱 이미지는 모델을 빌드 때 받아 두고, 실행 중에는 Hugging Face에 접속하지 않는다."""
+    dockerfile = (PROJECT / "Dockerfile.app").read_text(encoding="utf-8")
+
+    download = dockerfile.index("download_model(")
+    offline = dockerfile.index("ENV HF_HUB_OFFLINE=1")
+    command = dockerfile.index("CMD [")
+    assert download < offline < command
