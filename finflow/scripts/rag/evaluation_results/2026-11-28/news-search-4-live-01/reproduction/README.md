@@ -18,11 +18,20 @@
 
 ## 보존 스크립트의 실행 조건
 
-`run_live.py`는 당시 파일을 바이트 그대로 보존한 기록이라, 지금 저장소에서 그대로 실행하면 멈춘다. 다음 조건을 실행 시작 시 확인한다.
+`run_live.py`는 당시 파일을 바이트 그대로 보존한 기록이라, 지금 저장소에서 그대로 실행하면 멈춘다. 아래 목록은 스크립트의 `assert`와 파일 읽기를 순서대로 옮긴 것이다. 명령은 FinFlow 프로젝트 디렉터리 기준이다.
 
-- 오프라인 입력을 고정 경로 `/tmp/finflow_news_offline_verification_20261128.json`에서 읽는다. 저장소에는 이 파일이 없으므로 먼저 `cp ../offline-rankings.json /tmp/finflow_news_offline_verification_20261128.json`으로 복사한다. 내용은 같다.
-- 프로젝트의 git HEAD가 18문항 실행 당시 커밋(`../../full-18-live-01/run-metadata.json`의 `git_commit`)과 같아야 한다.
-- `data/chroma`의 파일 해시가 당시 스냅샷 세대 `1795834875310250`과 같아야 하고, 프로젝트 `.env`에 Gemini 키가 있어야 한다.
-- 결과 폴더 `news-search-4-live-01`이 이미 있으면 덮어쓰지 않고 멈춘다. 지금 저장소에는 이 폴더가 있다.
+1. 실행 인자로 프로젝트 경로를 받는다: `python <이 폴더>/run_live.py <프로젝트 경로>`. 인자가 없으면 `IndexError`로 멈춘다.
+2. 오프라인 입력을 고정 경로에서 읽는다. 저장소에는 이 파일이 없으므로 먼저 복사한다. 내용은 같다.
+   `cp scripts/rag/evaluation_results/2026-11-28/news-search-4-live-01/offline-rankings.json /tmp/finflow_news_offline_verification_20261128.json`
+3. 프로젝트 안에 `scripts/rag/evaluation_results/2026-11-28/`과 `full-18-live-01/`의 `cases.json`, `run-metadata.json`이 있어야 한다. 기준 커밋에는 이 기록이 없으므로 복사해 넣되, `news-search-4-live-01/`은 넣지 않는다(5번 참고).
+4. 다음이 18문항 실행 당시와 같아야 한다.
+   - `scripts/rag/evaluation_cases.json`의 SHA-256이 `feb02d67…`
+   - git HEAD가 `9e8dc05`(`full-18-live-01/run-metadata.json`의 `git_commit`)
+   - `src/news_retriever.py`와 `src/rag.py`만 당시 코드 해시와 다르고 나머지는 같음. 기준 커밋에 [18문항 소스 패치](../../full-18-live-01/reproduction/frozen-code.patch)를 적용한 뒤 [live-news-search.patch](live-news-search.patch)를 적용한 상태다.
+   - `data/raw/naver_financial_news.json`이 없음
+   - `data/chroma`의 파일 해시가 스냅샷 세대 `1795834875310250`의 기록과 같음
+   - 프로젝트 `.env`에 `GEMINI_API_KEY`가 있고, 모델 설정이 `gemini-flash-latest`
+   - Gemini 클라이언트의 재시도 횟수가 1회. 설치한 `google-genai` 버전에 따라 달라질 수 있다.
+5. 결과 폴더 `news-search-4-live-01`을 `exist_ok=False`로 만든다. 이 검사는 시작 직후가 아니라 코드·ChromaDB를 임시 폴더로 복사하고 모듈을 불러온 뒤에 일어난다. 지금 저장소에는 이 폴더가 있으므로 먼저 다른 곳으로 옮겨 두어야 한다.
 
 실제 Gemini를 다시 호출하지 않고 결과를 확인하려면 위의 보고서 재생 절차를 쓴다.
