@@ -17,7 +17,6 @@
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install --index-url https://download.pytorch.org/whl/cpu torch   # CPU 환경
 pip install -r requirements.txt
 cp .env.example .env               # 값 채우기 (.env는 Git에 올리지 않음)
 gcloud auth application-default login   # GCS·BigQuery 접근 시
