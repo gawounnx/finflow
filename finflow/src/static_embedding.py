@@ -23,6 +23,11 @@ STATIC_EMBEDDING_MODULE = (
     "sentence_transformers.sentence_transformer.modules.static_embedding.StaticEmbedding"
 )
 MODEL_FILES = ("modules.json", "tokenizer.json", "model.safetensors")
+# 모델 저장소가 바뀌어도 같은 벡터를 만들도록 revision을 고정한다.
+# tests/fixtures/static_embedding/reference.json의 기준값도 이 revision으로 계산했다.
+PINNED_REVISIONS = {
+    "kekeappa/kor-static-embedding-128": "8e3db42ad24d54cb4125558033fd89be2b8cd232",
+}
 WEIGHT_KEY = "embedding.weight"
 
 
@@ -89,10 +94,18 @@ class StaticEmbeddingModel:
 
 
 def download_model(model_name: str) -> Path:
-    """Hugging Face 캐시에서 모델 파일 경로를 찾고, 없으면 내려받는다."""
+    """Hugging Face 캐시에서 모델 파일 경로를 찾고, 없으면 내려받는다.
+
+    앱 이미지는 빌드할 때 이 함수로 모델을 미리 받아 두고 HF_HUB_OFFLINE=1로 실행한다.
+    그래서 새 인스턴스의 첫 질문도 네트워크 없이 캐시에서 바로 읽는다(Dockerfile.app).
+    """
     from huggingface_hub import snapshot_download
 
-    return Path(snapshot_download(repo_id=model_name, allow_patterns=list(MODEL_FILES)))
+    return Path(snapshot_download(
+        repo_id=model_name,
+        revision=PINNED_REVISIONS.get(model_name),
+        allow_patterns=list(MODEL_FILES),
+    ))
 
 
 @lru_cache(maxsize=2)

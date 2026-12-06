@@ -12,6 +12,14 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir \
     -r requirements.txt
 
+# 검색 임베딩 모델(약 16 MB)을 빌드할 때 받아 둔다. 새 인스턴스의 첫 질문에서
+# Hugging Face로부터 내려받느라 기다리지 않게 하고, 실행 중에는 네트워크로 확인하지 않는다.
+ENV HF_HOME=/app/.cache/huggingface
+COPY src/__init__.py src/static_embedding.py ./src/
+RUN python -c "from src.static_embedding import download_model; \
+print(download_model('kekeappa/kor-static-embedding-128'))"
+ENV HF_HUB_OFFLINE=1
+
 COPY app_ui.py .
 COPY src ./src
 COPY scripts ./scripts
