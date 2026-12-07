@@ -1,0 +1,22 @@
+{
+  "judge_errors": 0,
+  "overall": {
+    "answers": 3,
+    "answers_with_unsupported": 0,
+    "unsupported_claims": 0,
+    "general_claims": 0,
+    "news_claims_mean": 6.33,
+    "states_insufficient": 0
+  },
+  "cases": [
+    {
+      "question": "최근 반도체 주가가 움직인 이유",
+      "answers": 3,
+      "answers_with_unsupported": 0,
+      "unsupported_claims": 0,
+      "general_claims": 0,
+      "news_claims_mean": 6.33,
+      "states_insufficient": 0
+    }
+  ]
+}

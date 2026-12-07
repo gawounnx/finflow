@@ -42,11 +42,25 @@ def test_counts_title_and_body_matches_inside_retention_only():
     assert count(articles) == {"strong": 1, "any": 2}
 
 
+def test_six_suggestions_without_duplicate_topics():
+    assert len(SUGGESTIONS) == 6
+    assert "최근 원·달러 환율 흐름을 알려줘." not in [s.question for s in SUGGESTIONS]
+
+
 def test_every_news_suggestion_has_an_evidence_rule():
     for suggestion in SUGGESTIONS:
-        if suggestion.kind == "뉴스":
+        if suggestion.kind in ("뉴스", "원인"):
             assert suggestion.evidence is not None, suggestion.question
             assert suggestion.evidence.min_strong >= 1 and suggestion.evidence.min_any >= 1
+
+
+def test_cause_examples_are_cause_questions():
+    """원인 예시는 원인 질문 순위 조정과 답변 규칙(#101)이 적용되는 질문이어야 한다."""
+    from src.news_retriever import has_cause_intent
+
+    causes = [s.question for s in SUGGESTIONS if s.kind == "원인"]
+    assert causes == ["이번 주 코스피 변동 원인", "최근 반도체 주가가 움직인 이유", "최근 원·달러 환율이 움직인 이유"]
+    assert all(has_cause_intent(q) for q in causes)
 
 
 def test_report_flags_news_suggestion_when_evidence_ages_out():
@@ -64,7 +78,8 @@ def test_report_flags_news_suggestion_when_evidence_ages_out():
 
     news_indexes = [i for i, s in enumerate(SUGGESTIONS) if s.evidence is not None]
     assert [r["suggestion_index"] for r in ok] == news_indexes
-    assert all(r["ok"] for r in ok)
+    # 근거 기사를 만든 첫 규칙의 예시는 기준을 채우고, 기간이 지나면 모든 예시가 기준 미달이다.
+    assert ok[0]["ok"]
     assert not any(r["ok"] for r in low)
     assert all(r["strong"] == 0 and r["any"] == 0 for r in low)
 
