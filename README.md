@@ -110,7 +110,7 @@ python scripts/vectorstores/download_chroma_snapshot.py
 streamlit run app_ui.py
 ```
 
-자세한 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고하세요. 현재 운영 중인 2026-12-07 배포(앱·뉴스 Job)의 이미지, 검증 범위, 롤백 방법은 [배포 기록](finflow/docs/deployments/2026-12-07-5b61568/README.md)에 있습니다.
+자세한 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고하세요. 현재 운영 중인 2026-12-07 배포(앱·뉴스 Job)의 이미지, 검증 범위, 롤백 방법은 [배포 기록](finflow/docs/deployments/2026-12-07-35671a4-6391028-72e6efb/README.md)에 있습니다.
 
 ## 만든 사람
 
