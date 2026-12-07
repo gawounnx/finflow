@@ -14,6 +14,7 @@
   - `general`: 일반론임을 밝힌 문장
   - `unsupported`: 근거 없이 이번 일의 원인으로 단정한 문장
   - 분류기 확인: '외국인 순매도' 6개, 코스피·환율과 물가 각 1개, 브랜치 `unsupported` 2건은 사람이 직접 읽고 분류가 맞는지 확인했다.
+- 답변 원본(근거 자료 포함): [runs-main.json](runs-main.json), [runs-branch.json](runs-branch.json). 분류만 다시 돌릴 때는 이 파일을 쓴다(답변을 새로 만들지 않음).
 
 ## 결과
 

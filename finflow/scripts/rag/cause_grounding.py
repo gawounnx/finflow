@@ -5,13 +5,17 @@
 
 세 단계로 나눈다. 같은 질문 분석·같은 색인·같은 기준 시각으로 코드만 바꿔 비교하기 위해서다.
 
-1. run   : 고정 색인에서 ask_finflow를 문항마다 여러 번 돌려 답변과 근거를 저장한다.
+1. run   : 고정 색인에서 ask_finflow를 문항마다 여러 번 돌려 답변과 근거를 --out 파일에 저장한다.
+           답변 하나를 만들 때마다 저장한다. 파일에 이미 있는 (질문, 회차)는 다시 만들지 않는다.
            질문 분석은 저장한 파일(--analysis)을 쓴다. 파일에 없는 질문만 Gemini로 분석해 더한다.
-2. judge : 답변의 원인 문장을 하나씩 뽑아 news / general / unsupported로 나눈다(LLM 채점).
+2. judge : 저장한 답변을 읽어 원인 문장을 news / general / unsupported로 나눈다(LLM 채점).
+           답변은 새로 만들지 않는다. --reuse로 이전 분류 결과를 주면, 답변이 같고 분류에 성공한
+           항목은 그대로 쓰고 나머지만 다시 분류한다.
 3. score : 문항별·전체 지표를 계산한다.
 
-    python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 > runs.json
-    python -m scripts.rag.cause_grounding judge --runs runs.json > judged.json
+    python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 --out runs.json
+    python -m scripts.rag.cause_grounding judge --runs runs.json --out judged.json
+    python -m scripts.rag.cause_grounding judge --runs runs.json --reuse judged.json --out judged.json   # 실패한 항목만 다시
     python -m scripts.rag.cause_grounding score --judged judged.json > summary.json
 
 분류:
@@ -57,7 +61,47 @@ def cause_questions(cases: list[dict[str, Any]]) -> list[str]:
 
 # ---------------------------------------------------------------- 1. run
 
-def run(chroma: Path, analysis_path: Path, questions: list[str], repeats: int, as_of: datetime) -> dict[str, Any]:
+def write_json(path: Path, data: dict[str, Any]) -> None:
+    """중간에 끊겨도 파일이 반쯤 쓰인 채로 남지 않게 임시 파일에 쓴 뒤 바꾼다."""
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    temp.replace(path)
+
+
+def load_runs(path: Path | None, as_of: datetime, repeats: int) -> dict[str, Any]:
+    """저장된 답변 파일을 읽는다. 없으면 빈 묶음. 기준 시각이 다르면 섞지 않는다."""
+    if path is None or not path.exists():
+        return {"as_of": as_of.isoformat(), "repeats": repeats, "runs": []}
+    saved = json.loads(path.read_text())
+    if saved["as_of"] != as_of.isoformat():
+        raise ValueError(
+            f"{path}의 기준 시각({saved['as_of']})이 --as-of({as_of.isoformat()})와 다릅니다. "
+            "다른 조건의 답변을 섞지 않도록 다른 파일을 주세요."
+        )
+    saved["repeats"] = max(saved.get("repeats", 0), repeats)
+    return saved
+
+
+def missing_runs(saved: dict[str, Any], questions: list[str], repeats: int) -> list[tuple[str, int]]:
+    """아직 답변이 없는 (질문, 회차)만."""
+    done = {(row["question"], row["attempt"]) for row in saved["runs"]}
+    return [(q, a) for q in questions for a in range(1, repeats + 1) if (q, a) not in done]
+
+
+def run(
+    chroma: Path,
+    analysis_path: Path,
+    questions: list[str],
+    repeats: int,
+    as_of: datetime,
+    out: Path | None = None,
+) -> dict[str, Any]:
+    saved = load_runs(out, as_of, repeats)
+    todo = missing_runs(saved, questions, repeats)
+    print(f"저장된 답변 {len(saved['runs'])}개, 새로 만들 답변 {len(todo)}개", file=sys.stderr)
+    if not todo:
+        return saved
+
     from src import news_retriever, query_analyzer, rag, retriever
 
     analyses = json.loads(analysis_path.read_text()) if analysis_path.exists() else {}
@@ -74,7 +118,6 @@ def run(chroma: Path, analysis_path: Path, questions: list[str], repeats: int, a
         def now(cls, tz=None):
             return as_of.astimezone(tz) if tz is not None else as_of.replace(tzinfo=None)
 
-    rows = []
     with TemporaryDirectory(prefix="finflow-cause-grounding-") as temp:
         copied = shutil.copytree(chroma, Path(temp) / "chroma")
         with (
@@ -86,19 +129,20 @@ def run(chroma: Path, analysis_path: Path, questions: list[str], repeats: int, a
             redirect_stdout(sys.stderr),
         ):
             news_retriever.load_news_articles.cache_clear()
-            for question in questions:
-                for attempt in range(1, repeats + 1):
-                    result = rag.ask_finflow(question)
-                    rows.append({
-                        "question": question,
-                        "attempt": attempt,
-                        "news_query": analyses[question]["news_query"],
-                        "answer": result["answer"],
-                        "sources": result["sources"],
-                        "news_sources": result["news_sources"],
-                    })
+            for question, attempt in todo:
+                result = rag.ask_finflow(question)
+                saved["runs"].append({
+                    "question": question,
+                    "attempt": attempt,
+                    "news_query": analyses[question]["news_query"],
+                    "answer": result["answer"],
+                    "sources": result["sources"],
+                    "news_sources": result["news_sources"],
+                })
+                if out is not None:
+                    write_json(out, saved)
             news_retriever.load_news_articles.cache_clear()
-    return {"as_of": as_of.isoformat(), "repeats": repeats, "runs": rows}
+    return saved
 
 
 # ---------------------------------------------------------------- 2. judge
@@ -160,9 +204,30 @@ def parse_judgement(text: str) -> dict[str, Any]:
     }
 
 
-def judge(runs: dict[str, Any], call) -> dict[str, Any]:
-    judged = []
+def judge(runs: dict[str, Any], call, previous: dict[str, Any] | None = None) -> dict[str, Any]:
+    """저장한 답변을 분류한다. 답변은 새로 만들지 않는다.
+
+    previous(이전 분류 결과)가 있으면 같은 분류 기준으로 같은 답변을 분류에 성공한 항목은 그대로 쓴다.
+    """
     for row in runs["runs"]:
+        if "news_sources" not in row or "sources" not in row:
+            raise ValueError(
+                "답변 파일에 근거 자료(sources, news_sources)가 없습니다. "
+                "분류 결과(judged) 파일이 아니라 run이 저장한 답변 파일을 주세요."
+            )
+    reusable: dict[tuple[str, int], dict[str, Any]] = {}
+    if previous is not None and previous.get("judge_version") == JUDGE_VERSION:
+        reusable = {
+            (r["question"], r["attempt"]): r for r in previous["judged"] if r.get("verdict") is not None
+        }
+
+    judged, reused = [], 0
+    for row in runs["runs"]:
+        old = reusable.get((row["question"], row["attempt"]))
+        if old is not None and old["answer"] == row["answer"]:
+            judged.append(old)
+            reused += 1
+            continue
         error = None
         for _ in range(2):
             try:
@@ -178,6 +243,7 @@ def judge(runs: dict[str, Any], call) -> dict[str, Any]:
             "verdict": verdict,
             "error": None if verdict else error,
         })
+    print(f"분류 재사용 {reused}개, 새로 분류 {len(judged) - reused}개", file=sys.stderr)
     return {"judge_version": JUDGE_VERSION, "as_of": runs["as_of"], "judged": judged}
 
 
@@ -220,19 +286,29 @@ def main() -> int:
     r.add_argument("--question", action="append", help="세트 대신 이 질문만 돌린다(여러 번 줄 수 있음)")
     r.add_argument("--repeats", type=int, default=3)
     r.add_argument("--as-of", default=DEFAULT_AS_OF)
-    j = sub.add_parser("judge", help="원인 문장 분류(Gemini 호출)")
-    j.add_argument("--runs", type=Path, required=True)
+    r.add_argument("--out", type=Path, help="답변 파일. 답변마다 저장하고, 이미 있는 답변은 다시 만들지 않는다")
+    j = sub.add_parser("judge", help="저장한 답변의 원인 문장 분류(Gemini 호출, 답변은 새로 만들지 않음)")
+    j.add_argument("--runs", type=Path, required=True, help="run이 저장한 답변 파일")
+    j.add_argument("--reuse", type=Path, help="이전 분류 결과. 같은 답변을 분류에 성공한 항목은 그대로 쓴다")
+    j.add_argument("--out", type=Path, help="분류 결과 파일(없으면 표준 출력)")
     s = sub.add_parser("score", help="지표 계산")
     s.add_argument("--judged", type=Path, required=True)
     args = parser.parse_args()
 
     if args.command == "run":
         questions = args.question or cause_questions(load_cases(args.cases))
-        out = run(args.chroma, args.analysis, questions, args.repeats, datetime.fromisoformat(args.as_of))
+        out = run(args.chroma, args.analysis, questions, args.repeats, datetime.fromisoformat(args.as_of), args.out)
+        if args.out is not None:
+            write_json(args.out, out)
+            return 0
     elif args.command == "judge":
         from .judge import gemini_judge
 
-        out = judge(json.loads(args.runs.read_text()), gemini_judge)
+        previous = json.loads(args.reuse.read_text()) if args.reuse and args.reuse.exists() else None
+        out = judge(json.loads(args.runs.read_text()), gemini_judge, previous)
+        if args.out is not None:
+            write_json(args.out, out)
+            return 0
     else:
         out = score(json.loads(args.judged.read_text()))
     print(json.dumps(out, ensure_ascii=False, indent=2))
