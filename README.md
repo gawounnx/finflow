@@ -97,7 +97,6 @@ flowchart TD
 1. **측정 먼저**: 단계별 응답 시간과 검색 지표(Hit@5, MRR) 기준선 기록
 2. **품질**: 평가 세트를 40문항 이상으로 확장하고, 생성 품질(Faithfulness, Answer Relevance)은 LLM-as-a-Judge로 측정
 3. **속도**: 병목 구간 병렬화·LLM 호출 축소, 개선 전후 수치 기록
-
 4. **근거 품질 → 첫 응답 속도**: 원인 질문의 뉴스 근거를 출처 등급·템플릿 중복 기준으로 순위 조정([#86](https://github.com/gawounnx/finflow/issues/86)) → 예시 질문 답변을 뉴스 Job에서 미리 만들어 바로 표시([#91](https://github.com/gawounnx/finflow/issues/91))
 5. **사용자 검증**: 금융 입문자 5~10명 대상, 포털 검색 대비 사용성 테스트
 
