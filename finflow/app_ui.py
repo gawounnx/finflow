@@ -687,6 +687,61 @@ def render_answer_html(answer: str, terms: list[str]) -> str:
     return "".join(f"<p>{part}</p>" for part in paragraphs if part)
 
 
+ANSWER_ANCHOR_ID = "ff-answer-anchor"
+
+# 답변 자리의 위쪽 끝이 화면 높이의 이 비율보다 아래에 있으면 스크롤한다.
+# 데스크톱처럼 답변 자리가 이미 잘 보이면 화면을 움직이지 않는다.
+SCROLL_WHEN_BELOW_RATIO = 0.6
+# 제출 직후에는 답변 자리 아래에 내용이 없어 스크롤할 거리가 없다.
+# 근거·답변이 그려지며 페이지가 길어질 때까지 이 시간 동안 다시 시도한다.
+SCROLL_RETRY_MS = 300
+SCROLL_GIVE_UP_MS = 60_000
+
+
+def scroll_to_answer(target: Any = st) -> None:
+    """질문 제출 직후, 답변이 나올 자리로 화면을 옮긴다.
+
+    제출할 때 한 번(진행 상황·근거·답변이 나오는 자리), 답변이 완성되어 결과 카드를
+    그리기 직전에 한 번 부른다. 완성 직전에 진행용 요소를 비우면서 페이지가 잠깐
+    짧아져 스크롤이 되돌아가기 때문이다.
+
+    - 답변 자리가 이미 화면 위쪽에 보이면 움직이지 않는다.
+    - 사용자가 먼저 화면을 움직이면(터치·휠·키) 더 시도하지 않는다.
+    - 같은 HTML이면 다시 실행되지 않을 수 있어, 부를 때마다 다른 값(nonce)을 넣는다.
+      나중에 부른 스크립트가 있으면 앞의 스크립트는 멈춘다.
+    """
+    nonce = uuid4().hex
+    target.html(
+        f"""<div id="{ANSWER_ANCHOR_ID}" data-nonce="{nonce}" style="scroll-margin-top: 4rem"></div>
+<script>
+(() => {{
+  const selector = '#{ANSWER_ANCHOR_ID}[data-nonce="{nonce}"]';
+  const started = Date.now();
+  window.ffScrollNonce = "{nonce}";
+  let stopped = false;
+  const stop = () => {{
+    stopped = true;
+    for (const name of ["touchstart", "wheel", "keydown"]) document.removeEventListener(name, stop, true);
+  }};
+  for (const name of ["touchstart", "wheel", "keydown"]) document.addEventListener(name, stop, true);
+  const attempt = () => {{
+    const anchor = document.querySelector(selector);
+    if (stopped || !anchor || window.ffScrollNonce !== "{nonce}" || Date.now() - started > {SCROLL_GIVE_UP_MS}) return stop();
+    // 제출 직후에는 위쪽 요소가 아직 다시 그려지는 중일 수 있어, 위치만 보고 멈추지 않는다.
+    // 스크롤해서 답변 자리가 위쪽에 올라온 뒤에만 멈춘다.
+    if (anchor.getBoundingClientRect().top > window.innerHeight * {SCROLL_WHEN_BELOW_RATIO}) {{
+      anchor.scrollIntoView({{block: "start"}});
+      if (anchor.getBoundingClientRect().top <= window.innerHeight * {SCROLL_WHEN_BELOW_RATIO}) return stop();
+    }}
+    setTimeout(attempt, {SCROLL_RETRY_MS});
+  }};
+  attempt();
+}})();
+</script>""",
+        unsafe_allow_javascript=True,
+    )
+
+
 def render_search_results(result: Any, *, question: str = "") -> None:
     """검색 결과: 답변 → 출처(금융용어·뉴스) → 검색 과정 순으로 보여줍니다."""
     query_analysis = extract_query_analysis(result)
@@ -1068,6 +1123,9 @@ def render_search(status: NewsSnapshotStatus) -> None:
     if suggestion_index is not None:
         submitted = True
 
+    # 이번 실행에서 답변을 새로 만들었는지(결과 카드 앞에서 한 번 더 스크롤하기 위해).
+    just_answered = False
+
     if submitted:
         cleaned_question = question.strip()
 
@@ -1094,6 +1152,11 @@ def render_search(status: NewsSnapshotStatus) -> None:
             # 이 질문의 결과처럼 아래에 남지 않게 한다.
             st.session_state.search_result = None
             st.session_state.pop("answered_question", None)
+
+            # 모바일에서는 입력창·예시 아래 답변 자리가 화면 밖에 있어, 질문을 내도
+            # 진행 상황이 안 보인다. 답변 자리가 화면 아래쪽에 있을 때만 그 자리로 올린다(#84).
+            answer_anchor = st.empty()
+            scroll_to_answer(answer_anchor)
 
             # 답변이 생성되는 대로 먼저 보여 주고, 완성되면 아래의 서식 있는 결과로 바꾼다.
             streaming_answer = st.empty()
@@ -1132,11 +1195,13 @@ def render_search(status: NewsSnapshotStatus) -> None:
                     )
                 finally:
                     progress.empty()
+                    answer_anchor.empty()
                     streaming_answer.empty()
                     early_sources.empty()
 
                 st.session_state.search_result = result
                 st.session_state.answered_question = cleaned_question
+                just_answered = True
 
                 references = extract_references(result)
                 news_sources = extract_news_sources(result)
@@ -1187,6 +1252,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                     },
                 )
 
+                scroll_to_answer()
                 st.error(
                     "답변을 생성하는 중 오류가 발생했습니다. "
                     "잠시 후 다시 시도해 주세요."
@@ -1198,6 +1264,8 @@ def render_search(status: NewsSnapshotStatus) -> None:
     result = st.session_state.search_result
 
     if result is not None:
+        if just_answered:
+            scroll_to_answer()
         render_search_results(
             result, question=st.session_state.get("answered_question", "")
         )
