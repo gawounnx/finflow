@@ -1,0 +1,6 @@
+{
+  "source": "gs://dbai-2026-project/finflow/vectorstore/chroma/latest.tar.gz",
+  "generation": "1796612454094442",
+  "tar_sha256": "414d5bf7fee9da74cf4873b7759b0ee5c6612a1a65ab797a2f55f2c58fd93646",
+  "note": "버킷에 버전 관리가 없어 이 세대는 latest가 바뀌면 사라진다. 평가용으로 로컬 data/eval-snapshots/1796612454094442/에 보관했다(저장소에는 올리지 않음)."
+}

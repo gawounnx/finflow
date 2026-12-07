@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kospi-weekly-cause",
+    "question": "이번 주 코스피 변동 원인",
+    "category": "시장 원인",
+    "origin": "issue_86_representative",
+    "news_keywords": ["코스피"],
+    "expected_evidence": "이번 주 코스피가 오르거나 내린 원인(외국인·기관 수급, 금리·환율, 업종 흐름, 대외 변수 등)을 서술한 시황·분석 기사.",
+    "manual_review": "상위 뉴스 근거가 지수 수치나 종목 순위만 전하는지, 변동의 원인과 배경을 서술하는지 기사 본문으로 확인한다. 대표 기준 질문이다."
+  },
+  {
+    "id": "rate-and-bank-stocks",
+    "question": "금리와 은행주의 관계",
+    "category": "시장 원인",
+    "origin": "issue_86_previous_example",
+    "news_keywords": ["은행주", "금융주", "은행"],
+    "expected_evidence": "금리 변화가 은행 이익(예대마진 등)과 은행주 주가에 미치는 영향을 서술한 기사.",
+    "manual_review": "금리 움직임과 은행주 주가를 인과로 연결해 설명하는 기사인지, 은행주 시세만 전하는 기사인지 확인한다."
+  },
+  {
+    "id": "fx-and-prices",
+    "question": "환율 상승과 물가",
+    "category": "시장 원인",
+    "origin": "issue_86_previous_example",
+    "news_keywords": ["환율"],
+    "expected_evidence": "원화 약세(환율 상승)가 수입 물가와 소비자물가에 미치는 경로를 서술한 기사.",
+    "manual_review": "환율과 물가를 인과로 연결하는 기사인지, 환율 수치만 전하는 기사인지 확인한다."
+  },
+  {
+    "id": "chip-stocks-rise-reason",
+    "question": "반도체 주가 상승 이유",
+    "category": "시장 원인",
+    "origin": "issue_86_previous_example",
+    "news_keywords": ["반도체", "삼성전자", "SK하이닉스"],
+    "expected_evidence": "반도체주가 오른 원인(업황, 실적 전망, 수요, 외국인 매수 등)을 서술한 기사.",
+    "manual_review": "반도체주 상승의 원인을 서술하는지, 주가·순위만 전하는지 확인한다."
+  },
+  {
+    "id": "krw-usd-rise-reason",
+    "question": "최근 원·달러 환율이 오른 이유",
+    "category": "시장 원인",
+    "origin": "issue_86_example",
+    "news_keywords": ["환율", "원·달러", "원달러"],
+    "expected_evidence": "원·달러 환율 상승의 원인(달러 강세, 금리 차, 외국인 자금 흐름 등)을 서술한 외환 시황 기사.",
+    "manual_review": "환율 상승의 원인을 서술하는지, 환율 수치만 전하는지 확인한다."
+  },
+  {
+    "id": "foreign-net-selling-reason",
+    "question": "외국인 순매도가 이어지는 이유",
+    "category": "시장 원인",
+    "origin": "issue_86_example",
+    "news_keywords": ["외국인", "순매도"],
+    "expected_evidence": "외국인 투자자가 국내 주식을 계속 파는 원인을 서술한 수급 분석 기사.",
+    "manual_review": "순매도의 원인을 서술하는지, 순매도 금액·종목 순위만 전하는지 확인한다."
+  },
+  {
+    "id": "treasury-yield-move-background",
+    "question": "오늘 국채 금리가 움직인 배경",
+    "category": "시장 원인",
+    "origin": "issue_86_example",
+    "news_keywords": ["국채", "국고채", "금리"],
+    "expected_evidence": "국채(국고채) 금리 변동의 배경(통화정책 기대, 미국 금리, 수급 등)을 서술한 채권 시황 기사.",
+    "manual_review": "금리 변동의 배경을 서술하는지, 금리 수치만 전하는지 확인한다."
+  }
+]

@@ -35,6 +35,8 @@ data/chroma/*
 !data/chroma/.gitkeep
 # 스냅샷 교체 중 임시 폴더 (download_chroma_snapshot.py)
 data/.chroma*
+# 평가용 고정 뉴스 스냅샷 (scripts/rag/evaluation_results/*/snapshot.json에 세대·해시 기록)
+data/eval-snapshots/
 
 # 백업 파일
 *.backup
