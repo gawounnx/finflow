@@ -336,3 +336,21 @@ def test_suggestions_do_not_ask_for_market_causes_yet():
     assert SUGGESTED_QUESTIONS
     for question in SUGGESTED_QUESTIONS:
         assert not any(word in question for word in cause_words), question
+
+
+def answer_anchor_count(at: AppTest) -> int:
+    """답변 자리로 스크롤하는 요소(#84) 수. 진행용 자리는 답변이 끝나면 비워진다."""
+    return sum("ff-answer-anchor" in e.proto.body for e in at.get("html"))
+
+
+def test_scrolls_to_answer_only_on_the_run_that_answers(search_app):
+    """모바일에서 답변 자리가 화면 밖이라, 답을 만든 실행에서만 그 자리로 스크롤한다(#84)."""
+    at, _, _ = search_app
+    assert answer_anchor_count(at) == 0          # 첫 화면은 움직이지 않는다.
+
+    at.button(key=SUGGESTION_KEY).click().run()
+    assert not at.exception
+    assert answer_anchor_count(at) == 1          # 결과 카드 바로 위
+
+    at.run()                                     # 탭 이동 같은 다른 조작
+    assert answer_anchor_count(at) == 0          # 이미 본 답으로 다시 끌어당기지 않는다.
