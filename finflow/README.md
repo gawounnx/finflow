@@ -94,6 +94,10 @@ python scripts/pipelines/run_news_pipeline.py
 - 7단계 ChromaDB 적재의 기본 저장 경로는 서비스 DB(`data/chroma`)와 분리된 `data/terms/chroma`입니다. 서비스 DB에 쓰려면 `--allow-service-db`가 필요하고, 기존 컬렉션을 초기화하려면 `--replace`가 필요합니다.
 - 추가 의존성은 `requirements-terms.txt`(pdfplumber)에 있습니다. 원본 PDF는 저작권 확인 전까지 저장소에 넣지 않습니다.
 
+### 2-D. 기준금리 결정 카드 데이터
+
+'기준금리 결정 카드' 화면의 데이터(`data/rate_decisions/cards.json`)와 BigQuery `finflow.rate_decisions`는 `scripts/rate_decisions/`로 만듭니다. 실행 방법과 규칙은 [scripts/rate_decisions/README.md](scripts/rate_decisions/README.md)를 참고합니다.
+
 ### 앱의 데이터 상태 판단
 
 `src/news_snapshot.py`는 화면을 그릴 때마다 데이터 상태를 확인합니다.
@@ -154,6 +158,7 @@ python -m pytest tests -v
 | `tests/test_term_ranking.py` | 키워드 정확 일치 용어가 병합 결과 상위에 오는지 확인 |
 | `tests/test_env_defaults.py` | 빈 환경 변수가 스크립트 기본값을 덮어쓰지 않는지 확인 |
 | `tests/test_news_incremental.py` | 청킹 진행 위치(같은 수집 시각 기사가 2000건 경계에 걸쳐도 누락·반복 없음, 첫 복구 때 최신 기사 우선, 무작위 수집량에서도 누락 없음; 실제 SQL을 SQLite로 실행해 검증), 실패 후 재실행 시 미반영 기사를 건너뛰지 않는지, 컬렉션 교체·정리 후 스냅샷을 복원해 새 프로세스에서 금융용어 ID·내용·벡터와 검색 결과가 같은지, 새 뉴스가 없을 때 임베딩 모델을 불러오지 않는지, ChromaDB 7일 보관과 금융용어 보존, 실패 시 기존 컬렉션 유지, 반복 실행 시 저장 공간이 늘지 않는지, 빈 컬렉션 업로드 거부, 앱의 뉴스 검색 범위와 안내 문구. BigQuery·GCS·임베딩 모델은 mock으로 대체 |
+| `tests/test_rate_decisions.py` | 기준금리 결정 카드. 사건 날짜가 적용일이 아니라 결정회의 날짜인지, 결정문 형식별 결정 이유 문단 고르기, 장중·장 마감 뒤 발표의 변화율 기준값과 끝나지 않은 기간 비우기, 요약을 한 번만 만들고 원문이 바뀌면 거부하는지, 저장된 카드 52건, 화면에 같은 방향 최근 3건과 안내 문구가 나오는지 |
 | `tests/test_llm_config.py` | Gemini 요청이 기본 `v1beta` 경로로 가는지 확인. `GOOGLE_GENAI_API_VERSION`이 빈 값이면 `v1beta`, 값이 있으면 그 버전을 쓰는지 확인. 키를 헤더로 보내는지, 오류 응답을 재시도 없이 한 번만 보내는지 확인. HTTP 전송 계층은 가짜 응답으로 대체 |
 
 테스트는 매번 임시 폴더에 작은 ChromaDB를 새로 만듭니다. 그래서 실제 데이터, GCS 인증, Gemini 키 없이 실행됩니다. GCS와 Gemini HTTP 전송은 mock으로 대체하고, 이벤트 로그 전송도 막습니다. 실제 Gemini 응답 품질과 질문 제출부터 답변까지의 화면 흐름은 자동 테스트에 포함하지 않습니다.

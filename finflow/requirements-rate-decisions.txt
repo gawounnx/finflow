@@ -1,0 +1,4 @@
+# 기준금리 결정 카드 수집(scripts/rate_decisions/) 전용 의존성
+# 앱·뉴스 Job 이미지에는 넣지 않는다.
+-r requirements.txt
+olefile==0.47

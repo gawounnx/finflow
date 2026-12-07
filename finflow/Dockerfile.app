@@ -28,6 +28,8 @@ COPY styles ./styles
 # 테마(색·서체·모서리). 비밀값(secrets.toml)은 .dockerignore로 제외한다.
 COPY .streamlit/config.toml ./.streamlit/config.toml
 COPY data/chroma ./data/chroma
+# 기준금리 결정 카드. scripts/rate_decisions/build.py가 만든 파일을 읽기만 한다.
+COPY data/rate_decisions/cards.json ./data/rate_decisions/cards.json
 
 CMD ["streamlit", "run", "app_ui.py", \
      "--server.port=8080", \
