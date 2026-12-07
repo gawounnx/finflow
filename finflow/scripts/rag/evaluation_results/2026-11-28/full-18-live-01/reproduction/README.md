@@ -34,3 +34,24 @@ cmp "$finflow_run/summary.json" "$finflow_rebuild/summary.json"
 사용자는 18문항 실제 평가 완료와 결과를 확인했다고 알렸다. 문항별 수동 판정이나 원문 근거 대조에 대한 사용자 기록은 제공되지 않았다. 보존한 문항별 관찰과 후속 개선 검토는 AI가 작성했다. [후속 검토](../priority-review.md)
 
 공개 저장소에 올리며 `run-metadata.json`의 로컬 홈 경로를 `~/`로 바꿨다. 다른 값은 그대로이고, 바꾼 파일로도 보고서가 원본과 바이트 단위로 같게 재생된다. 원본과 공개본의 해시는 [매니페스트](manifest.json)의 `published_redaction`에 있다.
+
+## 보존 스크립트의 실행 조건
+
+`run_live.py`는 당시 파일을 바이트 그대로 보존한 기록이라, 지금 저장소에서 그대로 실행하면 멈춘다. 아래 목록은 스크립트의 `assert`와 파일 읽기를 순서대로 옮긴 것이다. 명령은 FinFlow 프로젝트 디렉터리 기준이다.
+
+1. 실행 인자로 프로젝트 경로를 받는다: `python <이 폴더>/run_live.py <프로젝트 경로>`. 인자가 없으면 `IndexError`로 멈춘다.
+2. 프로젝트 안에 `scripts/rag/evaluation_results/2026-11-28/post-keyword-distance/live-metadata.json`이 있어야 한다. 아래 해시와 커밋 비교의 기준값을 이 파일에서 읽는다. 기준 커밋에는 이 기록이 없으므로 복사해 넣되, `full-18-live-01/`은 넣지 않는다(6번 참고).
+3. 다음이 당시와 같아야 한다.
+   - `scripts/rag/evaluation_cases.json`의 SHA-256이 `feb02d67…`. 기준 커밋에는 이 파일이 없다. 같은 해시인 [`full-18-live-01/cases.json`](../cases.json)을 그 경로에 복사한다.
+   - `data/chroma/chroma.sqlite3`의 SHA-256이 `post-keyword-distance/live-metadata.json`의 `chroma_sqlite_sha256_after`(`2bb40930…`)와 같음. 앞선 실행이 끝난 뒤 기록한 값이다. 스냅샷 세대 `1795834875310250`을 새로 받은 파일이 이 값과 같은지는 확인하지 않았다.
+   - 같은 파일 `code_sha256`에 적힌 코드 9개(`app_ui.py`, `scripts/rag/evaluate.py`, `src/`의 `rag.py`·`llm.py`·`prompt.py`·`query_analyzer.py`·`retriever.py`·`reranker.py`·`news_retriever.py`)의 해시가 같음. 기준 커밋에 [frozen-code.patch](frozen-code.patch)를 적용한 상태다. `scripts/rag/evaluate.py`도 이 패치로 생긴다.
+   - `data/raw/naver_financial_news.json`이 없음
+   - git HEAD가 `9e8dc05`
+4. ChromaDB 무결성 검사(`PRAGMA quick_check`)를 통과해야 한다. 프로젝트 `.env`에 `GEMINI_API_KEY`가 있어야 하고, 비어 있으면 멈춘다.
+5. 코드와 ChromaDB를 임시 폴더로 복사하고 모듈을 불러온 뒤, 다음을 확인한다.
+   - 모델 설정이 `gemini-flash-latest`
+   - 질문이 18개이고, 그중 새 문항(`origin: new`)이 11개
+   - Gemini 클라이언트의 재시도 횟수가 1회이고 `retry_options`가 없음. 설치한 `google-genai` 버전에 따라 달라질 수 있다.
+6. 결과 폴더 `full-18-live-01`을 `exist_ok=False`로 만든다. 이 검사는 시작 직후가 아니라 5번까지 마친 뒤에 일어난다. 지금 저장소에는 이 폴더가 있으므로 먼저 다른 곳으로 옮겨 두어야 한다.
+
+실제 Gemini를 다시 호출하지 않고 결과를 확인하려면 위의 오프라인 재현 절차를 쓴다.
