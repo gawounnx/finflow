@@ -22,7 +22,8 @@ def test_market_cause_cases_load_and_include_the_representative_question():
 
     assert cases[0]["question"] == "이번 주 코스피 변동 원인"
     assert {c["category"] for c in cases} == {"시장 원인"}
-    assert 5 <= len(cases) <= 8
+    assert 5 <= len(cases) <= 12
+    assert len({c["id"] for c in cases}) == len(cases)
 
 
 def test_numbers_only_template_titles_share_a_key():

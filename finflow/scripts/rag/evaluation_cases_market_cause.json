@@ -61,5 +61,32 @@
     "news_keywords": ["국채", "국고채", "금리"],
     "expected_evidence": "국채(국고채) 금리 변동의 배경(통화정책 기대, 미국 금리, 수급 등)을 서술한 채권 시황 기사.",
     "manual_review": "금리 변동의 배경을 서술하는지, 금리 수치만 전하는지 확인한다."
+  },
+  {
+    "id": "krw-usd-rise-reason-live",
+    "question": "최근 원·달러 환율이 오른 이유",
+    "category": "시장 원인",
+    "origin": "issue_86_live_e2e",
+    "news_keywords": ["환율", "원·달러", "원달러"],
+    "expected_evidence": "원·달러 환율 상승의 원인(달러 강세, 금리 차, 외국인 자금 흐름 등)을 서술한 외환 시황 기사.",
+    "manual_review": "#99 실제 흐름 검증에서 받은 검색어로 다시 잰다. 이 검색어에서 본문에만 환율이 나오는 항공주 기사가 3위로 올라왔다. 환율이 기사 주제인지 확인한다."
+  },
+  {
+    "id": "foreign-net-selling-reason-live",
+    "question": "외국인 순매도가 이어지는 이유",
+    "category": "시장 원인",
+    "origin": "issue_86_live_e2e",
+    "news_keywords": ["외국인", "순매도"],
+    "expected_evidence": "외국인 투자자가 국내 주식을 계속 파는 원인을 서술한 수급 분석 기사.",
+    "manual_review": "#99 실제 흐름 검증에서 받은 검색어로 다시 잰다. 순매도의 원인을 서술하는지, 외국인 수급과 무관한 시황인지 확인한다."
+  },
+  {
+    "id": "fx-impact-on-prices",
+    "question": "환율 상승이 물가에 미치는 영향",
+    "category": "시장 원인",
+    "origin": "issue_86_example_wording",
+    "news_keywords": ["환율", "물가"],
+    "expected_evidence": "원화 약세(환율 상승)가 수입 물가와 소비자물가에 미치는 경로를 서술한 기사.",
+    "manual_review": "예시 버튼 문구(운영자 결정). 환율과 물가를 인과로 연결하는 기사인지 확인한다."
   }
 ]

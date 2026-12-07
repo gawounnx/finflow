@@ -44,6 +44,7 @@ def test_has_cause_intent(question, expected):
         ("반도체 주가 상승 이유", ["반도체"]),
         ("최근 원·달러 환율이 오른 이유", ["원달러", "환율"]),
         ("외국인 순매도가 이어지는 이유", ["외국인", "순매도"]),
+        ("환율 상승이 물가에 미치는 영향", ["환율", "물가"]),
     ],
 )
 def test_subject_terms_drop_cause_and_movement_words(question, subjects):
@@ -65,6 +66,41 @@ def test_adjustment_prefers_subject_and_cause_and_demotes_others():
 
     assert analysis > 0 > other_subject
     assert ranking < analysis
+
+
+@pytest.mark.parametrize(
+    ("title", "topic"),
+    [
+        ("[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승", "항공주"),
+        ("원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락", "원·달러 환율"),
+        ("美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락", "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락"),
+        # 쉼표 앞이 길면 머리말이 아니라 문장의 일부다
+        ("역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사주 매입",
+         "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사주 매입"),
+    ],
+)
+def test_title_topic_is_short_head_before_comma(title, topic):
+    assert nr.title_topic(title) == topic
+
+
+def test_subject_outside_title_topic_is_demoted():
+    """대상 말이 제목의 원인 부분이나 본문에만 있으면 그 대상을 다룬 기사로 보지 않는다(#86 ①).
+
+    2026-12-07 실제 흐름 검증: '최근 원·달러 환율이 오른 이유'에 항공주 기사가 3위로 올라와 인용됐다.
+    본문에 "원·달러 환율 하락도 항공사에 긍정적인 요인"이 있어 +4를 받았다.
+    """
+    subjects = nr.cause_subject_terms("최근 원·달러 환율이 오른 이유")
+    airline = nr.cause_adjustment(
+        "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+        "원·달러 환율 하락도 항공사에 긍정적인 요인이다.", subjects)
+    fx_market = nr.cause_adjustment(
+        "원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락",
+        "미국 고용 부진에 달러가 약세를 보이며 원·달러 환율이 하락했다. 고용 쇼크 영향이다.", subjects)
+
+    assert airline == 0.0          # 본문 원인 표현(+2)과 제목 주제 밖(-2)
+    assert fx_market == 4.0        # 제목 주제(+2)와 원인 표현(+2)
+    body_only = nr.cause_adjustment("증시 마감 시황", "코스피가 외국인 매도에 하락했다. 우려 영향.", ["코스피"])
+    assert body_only == 0.0
 
 
 def test_long_questions_skip_subject_scoring():
