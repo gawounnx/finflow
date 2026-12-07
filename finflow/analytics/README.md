@@ -36,21 +36,37 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 - **남기지 않음:** 질문 원문, IP, User-Agent 원문, 쿠키 값. `automated`는 User-Agent에 `HeadlessChrome`, `bot` 같은 표시가 있는지만 앱에서 판정해 True/False로 남깁니다.
 - **쿠키:** 앱이 직접 쓰는 쿠키는 운영자가 내부 기기로 표시한 브라우저의 `ff_internal` 하나뿐입니다. 일반 방문자에게는 쓰지 않습니다.
 
-## 운영자 본인 접속 빼기 (내부 기기)
+## 내부 트래픽 제외 방식
 
-운영자가 폰·노트북으로 들어온 세션을 방문 집계에서 뺍니다.
+운영자와 자동화가 만든 접속은 `events` 뷰에서 `internal = TRUE`가 되고, `daily_visits`에서 빠집니다. 판정은 세 가지이고, 하나라도 맞으면 internal입니다.
+
+| 방식 | 대상 | 판정 위치 | 이벤트·표의 값 |
+| --- | --- | --- | --- |
+| 자동화 브라우저 | 헤드리스 브라우저, 크롤러 | 앱이 User-Agent의 `HeadlessChrome`, `bot` 같은 표시를 보고 세션마다 판정 | `automated` |
+| 내부 기기 | 운영자의 폰·노트북 브라우저 | 앱이 비밀 파라미터로 한 번 등록한 브라우저의 쿠키를 보고 세션마다 판정 | `internal_device` |
+| 수동 목록 | 로그 싱크 이전의 배포 검증·측정 세션 | BigQuery `internal_sessions` 표 | `session_id` |
+
+- 판정은 이벤트를 남길 때 정해집니다. 나중에 바꾸지 않으며, 기능 배포 전 이벤트도 소급하지 않습니다. `internal_device`는 2026-12-07 배포부터 남고, 그 전 이벤트는 FALSE로 봅니다.
+- 세션 단위로 묶습니다. 세션의 이벤트 중 하나라도 internal이면 `sessions.internal`이 TRUE입니다.
+
+### 내부 기기 등록
 
 1. 각 브라우저에서 한 번만 `https://<앱 주소>/?internal=<키>`로 들어옵니다.
-   - 키는 Cloud Run 환경 변수 `FINFLOW_INTERNAL_KEY`의 값입니다. 저장소에는 올리지 않습니다.
+   - 키는 Cloud Run 환경 변수 `FINFLOW_INTERNAL_KEY`의 값입니다. 저장소와 문서에는 적지 않습니다.
    - "이 브라우저를 내부 기기로 기억했어요" 알림이 뜨고, 주소창에서 파라미터는 지워집니다.
-2. 이후에는 일반 주소로 들어와도 그 브라우저의 이벤트에 `internal_device=true`가 남습니다. `events` 뷰는 이를 `internal`로 보고 `daily_visits`에서 뺍니다.
+2. 이후에는 일반 주소로 들어와도 그 브라우저의 이벤트에 `internal_device=true`가 남습니다.
 
-- 쿠키에는 키가 아니라 키에서 만든 HMAC 값을 넣습니다(400일).
-- 브라우저마다 따로 표시해야 합니다. 같은 폰이라도 Safari, Chrome, 카카오톡 안 브라우저는 서로 다른 브라우저입니다.
+- 쿠키(`ff_internal`, 400일)에는 키가 아니라 키에서 만든 HMAC 값을 넣습니다.
+- 쿠키는 주소마다 따로입니다. 운영 주소가 둘(`finflow-app-742422896041.asia-northeast3.run.app`, `finflow-app-s4526ureta-du.a.run.app`)이라 주소마다 등록합니다.
+- 브라우저마다 따로 등록합니다. 같은 폰이라도 Safari, Chrome, 카카오톡 안 브라우저는 서로 다른 브라우저입니다.
 - iPhone Safari는 스크립트로 쓴 쿠키를 7일만 유지합니다. 그래서 내부 기기로 들어올 때마다 쿠키를 다시 씁니다. 7일 넘게 들어오지 않았거나 방문 기록을 지웠다면 1번을 다시 합니다.
-- 키를 바꾸면 모든 내부 기기 표시가 풀립니다. 각 기기에서 새 키로 1번을 다시 합니다.
+- 키가 노출되면 새 키로 바꿉니다. 바꾸면 모든 내부 기기 표시가 풀리므로 각 기기에서 새 키로 1번을 다시 합니다.
 - `FINFLOW_INTERNAL_KEY`가 비어 있으면 이 기능은 꺼집니다.
-- 이 기능을 배포하기 전 이벤트에는 `internal_device`가 없어 외부 방문으로 셉니다(소급하지 않음).
+
+### 측정·검증 스크립트
+
+- 헤드리스 브라우저는 `automated`로 빠집니다.
+- 모바일 User-Agent를 흉내 내는 측정은 `automated`로 잡히지 않습니다. 이때는 내부 기기 주소(`?internal=<키>`)로 들어가 `internal_device`로 빠지게 합니다.
 
 ## 이벤트
 
@@ -67,7 +83,7 @@ python scripts/analytics/register_views.py             # finflow_analytics에 �
 - **방문(세션) 수:** 하루(KST)에 시작한 세션 수입니다. 사람 수가 아닙니다. 같은 사람이 새로고침하거나 다른 기기로 들어오면 따로 셉니다.
 - **질문 비율:** 질문을 한 번 이상 한 세션 ÷ 전체 세션입니다.
 - **머문 시간:** 세션의 첫 이벤트부터 마지막 이벤트까지입니다. 1분 단위 근삿값입니다. 조작 없이 열어 둔 탭은 최대 30분까지 세도록 만들었지만, 지금은 약 5분마다 웹소켓이 다시 연결될 때 화면이 다시 실행되면서 이 제한이 지켜지지 않습니다(#85). heartbeat 도입 전 세션(`dwell_tracked_with_heartbeat = false`)은 질문하지 않으면 0초로 잡혀 실제보다 짧습니다.
-- **제외:** `internal` 세션(자동화 브라우저, 운영자 본인 기기, 배포 검증·측정 스크립트)은 `daily_visits`에서 뺍니다. 싱크 이전 세션은 `internal_sessions` 표로 표시했습니다.
+- **제외:** `internal` 세션은 `daily_visits`에서 뺍니다. 판정 방식은 [내부 트래픽 제외 방식](#내부-트래픽-제외-방식)에 있습니다.
 
 ## 자주 쓰는 SQL
 
