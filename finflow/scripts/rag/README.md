@@ -51,6 +51,7 @@ python -m scripts.rag.cause_eval score --ranking ranking.json --labels labels.js
 - `원인 설명`에는 앞으로의 변동 요인(예정된 이벤트, 전망의 근거)도 포함한다.
 - Before: [2026-12-07 보고서](evaluation_results/2026-12-07-market-cause-before/report.md)
 - After ③ 원인 질문 순위 조정: [보고서](evaluation_results/2026-12-07-market-cause-after-cause-intent/report.md)
+- After ① 대상 판정을 제목 주제 위주로: [보고서](evaluation_results/2026-12-07-market-cause-after-title-subject/report.md). 실제 흐름 검증에서 약점이 드러난 검색어 2개와 예시 문구 1개를 더해 10문항으로 쟀다.
 
 ## 기록된 검증 범위
 

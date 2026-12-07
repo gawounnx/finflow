@@ -144,7 +144,7 @@ CAUSE_INTENT = re.compile(r"원인|이유|왜|배경|관계|영향|때문")
 CAUSE_SUBJECT_STOPWORDS = {
     "원인", "이유", "배경", "관계", "영향", "때문",
     "상승", "하락", "변동", "등락", "급등", "급락", "오른", "올린", "내린",
-    "떨어진", "떨어지", "움직인", "움직이", "이어지", "지속", "흐름", "주가",
+    "떨어진", "떨어지", "움직인", "움직이", "이어지", "지속", "흐름", "주가", "미치",
     # 요청 표현
     "근거", "알려", "주세요", "설명", "뭐야", "무엇", "쉽게", "정리",
 }
@@ -169,10 +169,13 @@ LIST_TITLE_DIGIT_RATIO = 0.3
 
 CAUSE_SUBJECT_MISSING_PENALTY = -6.0   # 질문 대상이 제목·본문에 하나도 없음
 CAUSE_SUBJECT_PARTIAL_PENALTY = -2.0   # 대상이 둘 이상인데 일부만 있음(관계 질문)
-CAUSE_SUBJECT_IN_TITLE_BONUS = 2.0     # 대상을 모두 다루고, 제목에도 대상이 있음
+CAUSE_SUBJECT_IN_TITLE_BONUS = 2.0     # 대상을 모두 다루고, 제목 주제에도 대상이 있음
+CAUSE_SUBJECT_BODY_ONLY_PENALTY = -2.0 # 대상이 제목 주제(title_topic)에 없음
 CAUSE_EXPRESSION_BONUS = 2.0           # 대상을 다루면서 원인 표현이 있음
 LIST_ARTICLE_PENALTY = -4.0            # 순위·목록 나열형
 CAUSE_SUBJECT_MAX_TERMS = 2            # 대상 점수를 쓰는 질문의 최대 대상 말 수
+TITLE_TOPIC_MAX_CHARS = 15             # "항공주, …"처럼 쉼표 앞 머리말을 제목 주제로 보는 최대 길이
+TITLE_TAGS = re.compile(r"^\s*(?:\[[^\]]*\]\s*)+")
 
 
 # "원·달러"는 하나의 대상이다. 나누면 "달러"만으로 해외 주가 기사(목표주가 ○○달러)도 대상으로 잡힌다.
@@ -206,9 +209,22 @@ def is_list_article(title: str, summary: str = "") -> bool:
     return bool(visible) and digits / len(visible) >= LIST_TITLE_DIGIT_RATIO
 
 
+def title_topic(title: str) -> str:
+    """제목이 다루는 주제 부분.
+
+    "[특징주] 항공주, 국제유가·환율 하락에 기대감"처럼 짧은 머리말 뒤에 쉼표가 오면 머리말이
+    주제다. 쉼표 뒤의 말(환율)은 주제(항공주)가 움직인 원인으로 나온 것이다.
+    머리말이 없으면 제목 전체를 주제로 본다.
+    """
+    text = TITLE_TAGS.sub("", title)
+    head, comma, _ = text.partition(",")
+    return head if comma and len(head.strip()) <= TITLE_TOPIC_MAX_CHARS else text
+
+
 def cause_adjustment(title: str, summary: str, subject_terms: list[str]) -> float:
     """원인 질문일 때 기사 점수에 더할 값. 음수여도 기사는 후보에 남는다."""
     title_text = _normalize_cause_text(title)
+    topic_text = _normalize_cause_text(title_topic(title))
     text = f"{title_text}\n{_normalize_cause_text(summary)}"
     adjustment = LIST_ARTICLE_PENALTY if is_list_article(title, summary) else 0.0
 
@@ -223,7 +239,12 @@ def cause_adjustment(title: str, summary: str, subject_terms: list[str]) -> floa
         return adjustment + CAUSE_SUBJECT_MISSING_PENALTY
     if len(covered) < len(subject_terms):
         adjustment += CAUSE_SUBJECT_PARTIAL_PENALTY
-    elif any(term in title_text for term in subject_terms):
+    # 대상 말이 제목 주제에 없으면(본문에만 있거나 제목의 원인 부분에만 있으면) 다른 주제의
+    # 기사가 지나가며 언급한 것일 수 있다. 예: "[특징주] 항공주, 국제유가·환율 하락에 기대감"은
+    # 환율이 오른 이유가 아니라 항공주가 오른 이유를 다룬다.
+    if not any(term in topic_text for term in subject_terms):
+        adjustment += CAUSE_SUBJECT_BODY_ONLY_PENALTY
+    elif len(covered) == len(subject_terms):
         adjustment += CAUSE_SUBJECT_IN_TITLE_BONUS
 
     if any(expression in text for expression in CAUSE_EXPRESSIONS):
