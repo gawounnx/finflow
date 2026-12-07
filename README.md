@@ -50,7 +50,6 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 〃 | 검색 임베딩 결과 | 기준 | **동일** (저장된 문서 벡터 3,415건 최대 차이 1.04e-7, 질문 180개 top-10 180/180 동일) | 〃 |
 | 근거(용어·뉴스)를 답변보다 먼저 표시 | 근거가 보이는 시각 (18문항 평균, 로컬 1회씩) | 18.01s | **6.05s (-66%)** | [PR #72](https://github.com/gawounnx/finflow/pull/72) |
 | 임베딩 모델을 이미지에 포함 | 새 인스턴스 첫 질문의 용어 검색 (`term_search`, 트래픽 0% 리비전 각 2회 평균) | 5.37s | **2.27s (-58%)**. 배포 후 운영 1회 2.00s | [PR #80](https://github.com/gawounnx/finflow/pull/80), [배포 기록](finflow/docs/deployments/2026-12-07-dd16fcb-b20fb0c-5665cd3/README.md) |
-
 | 원인 질문 답변은 뉴스 근거로만, 일반론은 "일반적으로는"으로 구분 | 근거 없이 원인을 단정한 답변 (원인 질문 7개 × 3회, 고정 색인) | 9/21 | **2/21** | [PR #102](https://github.com/gawounnx/finflow/pull/102), [보고서](finflow/scripts/rag/evaluation_results/2026-12-07-cause-grounding/report.md) |
 | 〃 | "이번 주 코스피 변동 원인"의 뉴스 근거 원인 문장 (답변당 평균, 3회) | 2.67 | **6.0** (원인 설명 유지) | 〃 |
 <!-- 다음 개선부터 한 줄씩 추가 -->
