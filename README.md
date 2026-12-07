@@ -23,7 +23,6 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 사전 검색 → 기사 재독 → 다른 기사 검색 | 질문 한 번에 **공식 정의 + 관련 기사 + 원문 링크** |
 | 출처가 섞인 일반 LLM 답변 | **한국은행 용어집과 수집된 기사에만 근거**해 답변하고 출처 표시 |
 | 시점이 불분명한 정보 | 기사 날짜를 표시하고, "금통위 직후 환율"처럼 **시점이 있는 질문은 해당 시점 보도를 우선** |
-| 금리 결정의 이유와 이후 시장 움직임을 결정문·시세에서 따로 찾아봄 | **기준금리 결정 카드**: 2004년 이후 금리 변경 52건마다 한국은행 결정문의 결정 이유 요약과 코스피·원/달러 1일·1주·1달 변화율 |
 
 ## 결과 한눈에
 
@@ -32,8 +31,9 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 금융용어 색인 | 한국은행 PDF → 용어 **770건**, 벡터 청크 **1,121건** 재현 | [재현 결과](finflow/scripts/terms/README.md#4-검증-방법과-결과) |
 | 뉴스 갱신 | 하루 3회(08·12·18시) 자동 수집, 최근 7일 보관, 재실행 시 중복 **0건** | [평가 기록](docs/evaluation.md) |
 | 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/) |
-| 회귀 테스트 | GitHub Actions에서 PR마다 **297건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정, 방문 집계 SQL 뷰). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
+| 회귀 테스트 | GitHub Actions에서 PR마다 **381건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정, 방문 집계 SQL 뷰). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
 | 응답 시간 | warm 평균 **29.0s → 17.1s (-41%)**, p95 41.7s → 23.0s | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
+| 기준금리 결정 카드 | 2004년 이후 금리 변경 52건: 한국은행 결정문 요약 + 코스피·원/달러 1일·1주·1달 변화율 (ECOS → BigQuery `finflow.rate_decisions`) | [PR #111](https://github.com/gawounnx/finflow/pull/111) |
 
 ## 개선 기록
 
@@ -53,6 +53,12 @@ FinFlow는 이 이동을 한 화면으로 줄입니다.
 | 원인 질문 답변은 뉴스 근거로만, 일반론은 "일반적으로는"으로 구분 | 근거 없이 원인을 단정한 답변 (원인 질문 7개 × 3회, 고정 색인) | 9/21 | **2/21** | [PR #102](https://github.com/gawounnx/finflow/pull/102), [보고서](finflow/scripts/rag/evaluation_results/2026-12-07-cause-grounding/report.md) |
 | 〃 | "이번 주 코스피 변동 원인"의 뉴스 근거 원인 문장 (답변당 평균, 3회) | 2.67 | **6.0** (원인 설명 유지) | 〃 |
 <!-- 다음 개선부터 한 줄씩 추가 -->
+
+### 사례: 근거 없는 원인 단정 줄이기
+
+- **문제**: 뉴스에 원인이 없는 "외국인 순매도가 이어지는 이유"에 3번 모두 "주요 이유는 환차손 우려와 위험회피심리 때문"처럼 단정했습니다. 뉴스 요약에는 '환차'와 '위험회피'라는 말이 없었습니다.
+- **해결**: 원인 질문일 때만 답변 프롬프트에 [원인 질문 규칙]을 붙였습니다. 원인은 뉴스에 서술된 것만 기사와 함께 말하고, 뉴스에 원인이 없으면 먼저 밝히고, 뉴스에 없는 일반 원리는 "일반적으로는"으로 구분합니다.
+- **결과**: 근거 없이 원인을 단정한 답변 9/21 → 2/21 (원인 질문 7개 × 3회, 고정 색인). "이번 주 코스피 변동 원인"의 뉴스 근거 원인 문장은 2.67 → 6.0으로 원인 설명이 줄지 않았습니다. ([PR #102](https://github.com/gawounnx/finflow/pull/102), [보고서](finflow/scripts/rag/evaluation_results/2026-12-07-cause-grounding/report.md))
 
 ## 구조
 
