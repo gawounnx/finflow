@@ -42,6 +42,11 @@ def test_counts_title_and_body_matches_inside_retention_only():
     assert count(articles) == {"strong": 1, "any": 2}
 
 
+def test_six_suggestions_without_duplicate_topics():
+    assert len(SUGGESTIONS) == 6
+    assert "최근 원·달러 환율 흐름을 알려줘." not in [s.question for s in SUGGESTIONS]
+
+
 def test_every_news_suggestion_has_an_evidence_rule():
     for suggestion in SUGGESTIONS:
         if suggestion.kind in ("뉴스", "원인"):
@@ -54,7 +59,7 @@ def test_cause_examples_are_cause_questions():
     from src.news_retriever import has_cause_intent
 
     causes = [s.question for s in SUGGESTIONS if s.kind == "원인"]
-    assert causes == ["이번 주 코스피 변동 원인", "반도체 주가 상승 이유", "최근 원·달러 환율이 움직인 이유"]
+    assert causes == ["이번 주 코스피 변동 원인", "최근 반도체 주가가 움직인 이유", "최근 원·달러 환율이 움직인 이유"]
     assert all(has_cause_intent(q) for q in causes)
 
 
