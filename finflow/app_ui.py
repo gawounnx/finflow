@@ -29,7 +29,7 @@ from src.pipeline_status import (
     evaluate_pipeline,
     format_kst,
 )
-from src import internal_device, request_timing, startup_timing
+from src import internal_device, rate_decisions, request_timing, startup_timing
 from src.rag import ask_finflow
 from src.suggestions import SUGGESTED_QUESTIONS
 from utils.event_logger import send_event
@@ -84,7 +84,7 @@ def render_sidebar() -> str:
             "메뉴",
             [
                 "AI 금융 검색",
-                "시장 브리핑",
+                RATE_DECISIONS_PAGE,
                 "데이터 파이프라인",
                 "프로젝트 정보",
             ],
@@ -1273,6 +1273,64 @@ def render_search(status: NewsSnapshotStatus) -> None:
         )
 
 
+RATE_DECISIONS_PAGE = "기준금리 결정 카드"
+
+
+@st.cache_data(ttl=3600)
+def load_rate_decision_cards() -> dict[str, Any]:
+    """빌드 때 만든 카드 데이터. 요약도 저장된 것을 읽기만 한다."""
+    return rate_decisions.load_cards()
+
+
+def render_rate_decision_card(card: dict[str, Any]) -> None:
+    with st.container(border=True):
+        st.markdown(f"#### {rate_decisions.format_date(card['decision_date'])}")
+        st.markdown(f"**{rate_decisions.rate_headline(card)}**")
+        notes = []
+        if card["effective_date"] != card["decision_date"]:
+            notes.append(f"적용일 {rate_decisions.format_date(card['effective_date'])}")
+        if card["announced_after_close"]:
+            notes.append("장 마감 뒤 발표라 발표일 종가를 기준으로 계산")
+        if notes:
+            st.caption(" · ".join(notes))
+
+        st.write(card["reason_summary"])
+        st.caption("결정 이유 요약(AI) · 한국은행 결정문에서 만든 요약입니다.")
+
+        st.dataframe(rate_decisions.market_rows(card), hide_index=True)
+        st.caption(rate_decisions.base_caption(card))
+
+        title, body = rate_decisions.decision_text(card)
+        with st.expander(f"결정문 보기 · {title}"):
+            st.text(body)
+            st.link_button("한국은행 결정문(PDF)", card["press_release_pdf_url"], icon=":material/open_in_new:")
+
+
+def render_rate_decisions() -> None:
+    """기준금리 결정 카드: 같은 방향(인상/인하)의 가장 최근 결정 3건(#55)."""
+    st.title(RATE_DECISIONS_PAGE)
+    data = load_rate_decision_cards()
+    cards = data["cards"]
+    st.caption(
+        f"2004년 이후 한국은행이 기준금리를 바꾼 결정 {len(cards)}건({rate_decisions.format_date(data['through'])}까지)입니다. "
+        "결정 이유는 한국은행 결정문, 시장 변화는 한국은행 경제통계(ECOS) 종가로 계산했어요."
+    )
+    direction = st.segmented_control(
+        "결정 방향",
+        rate_decisions.DIRECTIONS,
+        default=rate_decisions.latest_direction(cards),
+        key="rate_direction",
+    ) or rate_decisions.latest_direction(cards)
+    st.info(rate_decisions.DISCLAIMER, icon=":material/info:")
+    for card in rate_decisions.recent_same_direction(cards, direction):
+        render_rate_decision_card(card)
+    st.caption(
+        "변화율 계산: 기준값은 발표 직전 종가(장중 발표는 전 영업일, 장 마감 뒤 발표는 발표일 종가)입니다. "
+        "1일은 발표 뒤 첫 종가, 1주·1달은 발표일로부터 7일·1개월이 되는 날(휴장이면 그 직전 영업일)의 종가입니다. "
+        "원/달러가 오르면(+) 원화 가치가 내린 것입니다."
+    )
+
+
 def render_technology_stack() -> None:
     """프로젝트에 사용한 주요 기술을 표시합니다."""
     st.header("사용 기술")
@@ -1442,9 +1500,8 @@ def main(*, preview: bool = False) -> None:
         render_topbar(pipeline_status)
         render_search(pipeline_status)
 
-    elif selected_page == "시장 브리핑":
-        st.title("시장 브리핑")
-        st.info("시장 브리핑 페이지는 다음 단계에서 구현합니다.")
+    elif selected_page == RATE_DECISIONS_PAGE:
+        render_rate_decisions()
 
     elif selected_page == "데이터 파이프라인":
         render_pipeline(pipeline_status)

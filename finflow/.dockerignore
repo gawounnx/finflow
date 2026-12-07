@@ -9,10 +9,13 @@ dags
 logs
 *.log
 
-# 데이터: ChromaDB만 이미지에 포함한다
+# 데이터: ChromaDB와 기준금리 결정 카드(cards.json)만 이미지에 포함한다
 data/*
 !data/chroma/
 !data/chroma/**
+!data/rate_decisions/
+data/rate_decisions/*
+!data/rate_decisions/cards.json
 
 # 캐시
 **/__pycache__
