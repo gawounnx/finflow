@@ -105,13 +105,15 @@ def test_send_event_writes_one_json_line_for_the_log_sink(fresh_sender, monkeypa
     assert record["log_type"] == event_logger.EVENT_LOG_TYPE == "finflow_event"
     assert set(record) == {
         "log_type", "message", "event_type", "session_id", "page",
-        "properties", "occurred_at", "automated",
+        "properties", "occurred_at", "automated", "internal_device",
     }
     assert record["event_type"] == "record_search"
     assert record["properties"] == {"question_length": 12}
     assert record["automated"] is True
+    assert record["internal_device"] is False   # 기본값. 집계 뷰는 없거나 False면 외부 방문으로 센다.
     # 수집 서버로 보내는 형식은 바꾸지 않는다.
     assert "automated" not in fresh_sender[0] and "log_type" not in fresh_sender[0]
+    assert "internal_device" not in fresh_sender[0]
 
 
 def test_log_line_is_written_even_when_queue_is_full(fresh_sender, monkeypatch, capsys):
