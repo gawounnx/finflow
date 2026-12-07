@@ -135,6 +135,102 @@ STOPWORDS = {
     "분석",
 }
 
+# ---------- 원인 질문 (#86 ③) ----------
+# "이번 주 코스피 변동 원인"처럼 변동의 원인·배경·관계를 묻는 질문이면, 질문 대상을 다루고
+# 원인을 서술하는 기사를 앞으로, 대상이 다르거나 순위만 나열한 기사를 뒤로 보낸다.
+# 기사를 빼지는 않는다(점수만 조정).
+CAUSE_INTENT = re.compile(r"원인|이유|왜|배경|관계|영향|때문")
+# 질문에서 대상이 아닌 말(원인 표현, 움직임 표현, 너무 넓은 말)
+CAUSE_SUBJECT_STOPWORDS = {
+    "원인", "이유", "배경", "관계", "영향", "때문",
+    "상승", "하락", "변동", "등락", "급등", "급락", "오른", "올린", "내린",
+    "떨어진", "떨어지", "움직인", "움직이", "이어지", "지속", "흐름", "주가",
+    # 요청 표현
+    "근거", "알려", "주세요", "설명", "뭐야", "무엇", "쉽게", "정리",
+}
+# 원인·배경을 서술할 때 쓰는 표현
+CAUSE_EXPRESSIONS = (
+    "영향", "우려", "때문", "여파", "기대감", "경계감", "에 따른", "요인", "배경",
+    "이유", "원인", "탓", "힘입", "부담", "압력", "반영", "변수",
+)
+# 순위·목록 나열형 제목
+LIST_TITLE = re.compile(
+    r"(순매수|순매도|거래대금|시가총액|상승률|하락률)\s*액?\s*(상위|하위|top|톱|\d+\s*위)"
+    r"|종목\s*순위|상위\s*종목|top\s*\d+|톱\s*\d+",
+    re.IGNORECASE,
+)
+# 본문 앞부분에 순위 집계가 있으면 제목이 평범해도 나열형으로 본다
+# (예: "외국인, 한 주간 ○○ 816억원 순매도" + 본문 "외국인 순매도액 1위").
+LIST_SUMMARY = re.compile(
+    r"(순매수|순매도)\s*액?\s*(상위|\d+\s*위)|주간\s*집계\s*기준",
+)
+LIST_SUMMARY_CHARS = 300
+LIST_TITLE_DIGIT_RATIO = 0.3
+
+CAUSE_SUBJECT_MISSING_PENALTY = -6.0   # 질문 대상이 제목·본문에 하나도 없음
+CAUSE_SUBJECT_PARTIAL_PENALTY = -2.0   # 대상이 둘 이상인데 일부만 있음(관계 질문)
+CAUSE_SUBJECT_IN_TITLE_BONUS = 2.0     # 대상을 모두 다루고, 제목에도 대상이 있음
+CAUSE_EXPRESSION_BONUS = 2.0           # 대상을 다루면서 원인 표현이 있음
+LIST_ARTICLE_PENALTY = -4.0            # 순위·목록 나열형
+CAUSE_SUBJECT_MAX_TERMS = 2            # 대상 점수를 쓰는 질문의 최대 대상 말 수
+
+
+# "원·달러"는 하나의 대상이다. 나누면 "달러"만으로 해외 주가 기사(목표주가 ○○달러)도 대상으로 잡힌다.
+KRW_USD = re.compile(r"원\s*[·ㆍ/\-]?\s*달러")
+
+
+def _normalize_cause_text(text: str) -> str:
+    # 한은·금통위는 한국은행과 같은 대상으로 본다.
+    return KOREAN_POLICY_ENTITY.sub("한국은행", KRW_USD.sub("원달러", text.lower()))
+
+
+def has_cause_intent(question: str | None) -> bool:
+    """질문이 변동의 원인·배경·관계를 묻는지 판단한다."""
+    return bool(question) and bool(CAUSE_INTENT.search(question))
+
+
+def cause_subject_terms(question: str) -> list[str]:
+    """원인 질문의 대상 말(예: "이번 주 코스피 변동 원인" → ["코스피"])."""
+    return [
+        keyword for keyword in extract_query_keywords(_normalize_cause_text(question))
+        if keyword not in CAUSE_SUBJECT_STOPWORDS
+    ]
+
+
+def is_list_article(title: str, summary: str = "") -> bool:
+    """순위·목록 나열형 기사인지 판단한다(종목 순위, 숫자 위주 제목, 본문 앞 순위 집계)."""
+    if LIST_TITLE.search(title) or LIST_SUMMARY.search(summary[:LIST_SUMMARY_CHARS]):
+        return True
+    visible = [char for char in title if not char.isspace()]
+    digits = sum(char.isdigit() for char in visible)
+    return bool(visible) and digits / len(visible) >= LIST_TITLE_DIGIT_RATIO
+
+
+def cause_adjustment(title: str, summary: str, subject_terms: list[str]) -> float:
+    """원인 질문일 때 기사 점수에 더할 값. 음수여도 기사는 후보에 남는다."""
+    title_text = _normalize_cause_text(title)
+    text = f"{title_text}\n{_normalize_cause_text(summary)}"
+    adjustment = LIST_ARTICLE_PENALTY if is_list_article(title, summary) else 0.0
+
+    # 대상 말이 셋 이상인 긴 질문은 대상 추출이 부정확하다(예: "한국은행 기준금리 결정과
+    # 그 배경"에서 '결정'이 '한국은행'과 같은 무게가 되어 다른 나라 금리 결정 기사가 올라온다).
+    # 그래서 대상 점수는 "코스피 변동 원인", "금리와 은행주의 관계" 같은 짧은 질문에만 쓴다.
+    if not subject_terms or len(subject_terms) > CAUSE_SUBJECT_MAX_TERMS:
+        return adjustment
+
+    covered = [term for term in subject_terms if term in text]
+    if not covered:
+        return adjustment + CAUSE_SUBJECT_MISSING_PENALTY
+    if len(covered) < len(subject_terms):
+        adjustment += CAUSE_SUBJECT_PARTIAL_PENALTY
+    elif any(term in title_text for term in subject_terms):
+        adjustment += CAUSE_SUBJECT_IN_TITLE_BONUS
+
+    if any(expression in text for expression in CAUSE_EXPRESSIONS):
+        adjustment += CAUSE_EXPRESSION_BONUS
+    return adjustment
+
+
 EXCLUDED_TITLE_PATTERNS = [
     r"^\[(포토|mhn포토)\]",
     r"월드컵",
@@ -1077,6 +1173,17 @@ def search_financial_news(
 
         scored_articles.append(result)
         seen_article_ids.add(article_id)
+
+    if has_cause_intent(original_query):
+        subject_terms = cause_subject_terms(str(original_query))
+        for article in scored_articles:
+            adjustment = cause_adjustment(
+                str(article.get("title", "")),
+                str(article.get("summary", "")),
+                subject_terms,
+            )
+            article["cause_adjustment"] = adjustment
+            article["retrieval_score"] = round(article["retrieval_score"] + adjustment, 4)
 
     scored_articles.sort(
         key=lambda article: (

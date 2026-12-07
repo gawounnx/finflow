@@ -1,0 +1,323 @@
+{
+  "complete": true,
+  "unlabeled": [],
+  "overall": {
+    "cases": 7,
+    "cause_ratio_top3": 0.476,
+    "cause_ratio_top5": 0.457,
+    "hit_at_3": 5,
+    "template_duplicates_top5": 0
+  },
+  "domains": {
+    "ziksir.com": 3,
+    "upkoreanews.kr": 2,
+    "edaily.co.kr": 2,
+    "ajunews.com": 2,
+    "view.asiae.co.kr": 2,
+    "thefairnews.co.kr": 2,
+    "chosun.com": 1,
+    "slist.kr": 1,
+    "biz.sbs.co.kr": 1,
+    "choicenews.co.kr": 1,
+    "kukinews.com": 1,
+    "sedaily.com": 1,
+    "news.kbs.co.kr": 1,
+    "sentv.co.kr": 1,
+    "pinpointnews.co.kr": 1,
+    "christiantoday.co.kr": 1,
+    "jeonmae.co.kr": 1,
+    "widedaily.com": 1,
+    "newsway.co.kr": 1,
+    "topstarnews.net": 1,
+    "goodkyung.com": 1,
+    "joseilbo.com": 1,
+    "getnews.co.kr": 1,
+    "newstnt.com": 1,
+    "jemin.com": 1,
+    "g-enews.com": 1,
+    "segye.com": 1,
+    "kizmom.com": 1
+  },
+  "cases": [
+    {
+      "id": "kospi-weekly-cause",
+      "question": "이번 주 코스피 변동 원인",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "원인 설명",
+          "domain": "chosun.com",
+          "title": "5000선 유지할까? 코스피 심층 진단"
+        },
+        {
+          "rank": 2,
+          "label": "원인 설명",
+          "domain": "slist.kr",
+          "title": "코스피, FOMC·옵션 만기 앞두고 변동성 가능성↑…반도체주·외국인 수..."
+        },
+        {
+          "rank": 3,
+          "label": "원인 설명",
+          "domain": "biz.sbs.co.kr",
+          "title": "5100 찍고 반등…코스피 상승 전환"
+        },
+        {
+          "rank": 4,
+          "label": "원인 설명",
+          "domain": "upkoreanews.kr",
+          "title": "[오늘 증시 전망] 코스피 5,200선 회복…외국인 매수세 이어질지가 12월..."
+        },
+        {
+          "rank": 5,
+          "label": "원인 설명",
+          "domain": "choicenews.co.kr",
+          "title": "AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'"
+        }
+      ],
+      "cause_ratio_top3": 1.0,
+      "cause_ratio_top5": 1.0,
+      "hit_at_3": true,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "rate-and-bank-stocks",
+      "question": "금리와 은행주의 관계",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "사실만",
+          "domain": "kukinews.com",
+          "title": "은행권 예금금리 줄인상…농협銀, 주담대 금리 인하"
+        },
+        {
+          "rank": 2,
+          "label": "무관",
+          "domain": "sedaily.com",
+          "title": "AI·양자컴 보안 위협에 ‘비트코인’ 흔들…美 금리인상까지 겹악재"
+        },
+        {
+          "rank": 3,
+          "label": "무관",
+          "domain": "news.kbs.co.kr",
+          "title": "미 금리 인상 유력한데…워시 입에 주목해야 하는 이유는? [잇슈 머니]"
+        },
+        {
+          "rank": 4,
+          "label": "무관",
+          "domain": "ziksir.com",
+          "title": "[이슈 직썰] 트럼프 \"금리 인하\" vs 월가 \"100% 인상\"…FOMC 정면충돌"
+        },
+        {
+          "rank": 5,
+          "label": "사실만",
+          "domain": "sentv.co.kr",
+          "title": "NH농협은행, 내일부터 가계대출 금리 최대 0.35%p 인하"
+        }
+      ],
+      "cause_ratio_top3": 0.0,
+      "cause_ratio_top5": 0.0,
+      "hit_at_3": false,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "fx-and-prices",
+      "question": "환율 상승과 물가",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "무관",
+          "domain": "pinpointnews.co.kr",
+          "title": "금융·법률·기업 데이터에 돈 몰린다…무디스 상승에 국내 수혜주는?"
+        },
+        {
+          "rank": 2,
+          "label": "사실만",
+          "domain": "edaily.co.kr",
+          "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+        },
+        {
+          "rank": 3,
+          "label": "무관",
+          "domain": "ajunews.com",
+          "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승"
+        },
+        {
+          "rank": 4,
+          "label": "사실만",
+          "domain": "christiantoday.co.kr",
+          "title": "일본 엔화 환율 800원대 위협...원달러 환율 1310원대, 엔저 어디까지"
+        },
+        {
+          "rank": 5,
+          "label": "사실만",
+          "domain": "view.asiae.co.kr",
+          "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라"
+        }
+      ],
+      "cause_ratio_top3": 0.0,
+      "cause_ratio_top5": 0.0,
+      "hit_at_3": false,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "chip-stocks-rise-reason",
+      "question": "반도체 주가 상승 이유",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "원인 설명",
+          "domain": "ziksir.com",
+          "title": "반도체주 반등 시도…삼성전자·SK하이닉스 프리마켓서 동반 상승"
+        },
+        {
+          "rank": 2,
+          "label": "원인 설명",
+          "domain": "jeonmae.co.kr",
+          "title": "[특징주] '반도체 소부장주' 삼성전기, AI 투심 개선 조짐 영향 '상승'"
+        },
+        {
+          "rank": 3,
+          "label": "사실만",
+          "domain": "widedaily.com",
+          "title": "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사..."
+        },
+        {
+          "rank": 4,
+          "label": "원인 설명",
+          "domain": "newsway.co.kr",
+          "title": "7거래일 상승 문턱서 급락한 코스피…AI 수익성 우려 재점화"
+        },
+        {
+          "rank": 5,
+          "label": "원인 설명",
+          "domain": "topstarnews.net",
+          "title": "코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍"
+        }
+      ],
+      "cause_ratio_top3": 0.6666666666666666,
+      "cause_ratio_top5": 0.8,
+      "hit_at_3": true,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "krw-usd-rise-reason",
+      "question": "최근 원·달러 환율이 오른 이유",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "원인 설명",
+          "domain": "goodkyung.com",
+          "title": "[다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나"
+        },
+        {
+          "rank": 2,
+          "label": "원인 설명",
+          "domain": "view.asiae.co.kr",
+          "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라"
+        },
+        {
+          "rank": 3,
+          "label": "무관",
+          "domain": "ajunews.com",
+          "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승"
+        },
+        {
+          "rank": 4,
+          "label": "원인 설명",
+          "domain": "joseilbo.com",
+          "title": "원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락"
+        },
+        {
+          "rank": 5,
+          "label": "원인 설명",
+          "domain": "getnews.co.kr",
+          "title": "씨티 \"원-달러 환율 1270원까지 하락할 것\""
+        }
+      ],
+      "cause_ratio_top3": 0.6666666666666666,
+      "cause_ratio_top5": 0.8,
+      "hit_at_3": true,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "foreign-net-selling-reason",
+      "question": "외국인 순매도가 이어지는 이유",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "무관",
+          "domain": "edaily.co.kr",
+          "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+        },
+        {
+          "rank": 2,
+          "label": "원인 설명",
+          "domain": "thefairnews.co.kr",
+          "title": "[더페어 돋보기] 단기 매물 소화 거치는 국내 증시…12월 FOMC·반도체 실..."
+        },
+        {
+          "rank": 3,
+          "label": "원인 설명",
+          "domain": "thefairnews.co.kr",
+          "title": "[심층분석] 단기 매물 소화 거치는 국내 증시…연말·내년 코스피 향방..."
+        },
+        {
+          "rank": 4,
+          "label": "사실만",
+          "domain": "newstnt.com",
+          "title": "[특징주] 외국인 'HMM·삼성전자', 기관 '보안·인증주' 집중"
+        },
+        {
+          "rank": 5,
+          "label": "사실만",
+          "domain": "upkoreanews.kr",
+          "title": "[오늘 증시 전망] 코스피 5,500선 회복…6거래일 연속 상승에 외국인 수..."
+        }
+      ],
+      "cause_ratio_top3": 0.6666666666666666,
+      "cause_ratio_top5": 0.4,
+      "hit_at_3": true,
+      "template_duplicates_top5": 0
+    },
+    {
+      "id": "treasury-yield-move-background",
+      "question": "오늘 국채 금리가 움직인 배경",
+      "labels": [
+        {
+          "rank": 1,
+          "label": "사실만",
+          "domain": "jemin.com",
+          "title": "美 국채금리 움직임에 월가 촉각…12월 연준 통화정책 향방 주목"
+        },
+        {
+          "rank": 2,
+          "label": "원인 설명",
+          "domain": "ziksir.com",
+          "title": "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ..."
+        },
+        {
+          "rank": 3,
+          "label": "무관",
+          "domain": "g-enews.com",
+          "title": "日銀, 금리 1.5% 인상 추진…37년 만에 연 3회 긴축"
+        },
+        {
+          "rank": 4,
+          "label": "무관",
+          "domain": "segye.com",
+          "title": "[김정식칼럼] 금리정책의 딜레마"
+        },
+        {
+          "rank": 5,
+          "label": "무관",
+          "domain": "kizmom.com",
+          "title": "트럼프는 대문자로 \"시간 없다\"…시장은 금리 인상에 100% 베팅"
+        }
+      ],
+      "cause_ratio_top3": 0.3333333333333333,
+      "cause_ratio_top5": 0.2,
+      "hit_at_3": true,
+      "template_duplicates_top5": 0
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "top_k": 5,
+  "cases": [
+    {
+      "id": "kospi-weekly-cause",
+      "question": "이번 주 코스피 변동 원인",
+      "as_of": "2026-12-07T12:03:35+09:00",
+      "news_query": "이번 주 코스피 지수 등락 변동 원인 외국인 매매 동향 환율",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "5000선 유지할까? 코스피 심층 진단",
+          "original_url": "https://www.chosun.com/economy/money/2026/12/07/JPLRF33Y5NDJDNSLUHAW424CLI",
+          "domain": "chosun.com",
+          "published_at": "2026-12-06T15:37:00+00:00",
+          "retrieval_score": 32.7297,
+          "summary": "뉴스 제목: 5000선 유지할까? 코스피 심층 진단\n뉴스 내용: 이번 상승이 추세 복귀인지 일시적 반등인지 짚고, 반도체 대형주 쏠림과 환율 안정이 외국인 수급에 미치는 영향을 살핀다. 끈적한 물가와 고금리 장기화, 통화·재정 정책 엇박자, 세수 변동성 등 거시 변수가 내년..."
+        },
+        {
+          "rank": 2,
+          "title": "코스피, FOMC·옵션 만기 앞두고 변동성 가능성↑…반도체주·외국인 수...",
+          "original_url": "https://www.slist.kr/news/articleView.html?idxno=787620",
+          "domain": "slist.kr",
+          "published_at": "2026-12-06T22:46:00+00:00",
+          "retrieval_score": 32.3893,
+          "summary": "뉴스 제목: 코스피, FOMC·옵션 만기 앞두고 변동성 가능성↑…반도체주·외국인 수...\n뉴스 내용: 연방준비제도(Fed)는 8~9일(현지시간) 기준금리를 결정하며, 10일에는 국내 선물·옵션 만기가 겹치는 이른바 '네 마녀의 날'을 맞는다. 특히 10일에는 미국 11월 소비자물가지수(CPI)도 발표될 예정이어서 시장의..."
+        },
+        {
+          "rank": 3,
+          "title": "5100 찍고 반등…코스피 상승 전환",
+          "original_url": "https://biz.sbs.co.kr/article_hub/20000351167?division=NAVER",
+          "domain": "biz.sbs.co.kr",
+          "published_at": "2026-12-07T02:42:00+00:00",
+          "retrieval_score": 28.4034,
+          "summary": "뉴스 제목: 5100 찍고 반등…코스피 상승 전환\n뉴스 내용: 이번 주 미국의 기준금리 결정 등 주요 이벤트 변수를 앞두고 5100선까지 밀렸다 상승 전환했는데요. 오서영 기자, 코스피가 등락을 반복 중이군요? [기자] 네, 오전 11시 30분 현재 코스피는 전장보다 약 0.6% 상승한..."
+        },
+        {
+          "rank": 4,
+          "title": "[오늘 증시 전망] 코스피 5,200선 회복…외국인 매수세 이어질지가 12월...",
+          "original_url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101475",
+          "domain": "upkoreanews.kr",
+          "published_at": "2026-11-30T22:25:00+00:00",
+          "retrieval_score": 28.2821,
+          "summary": "뉴스 제목: [오늘 증시 전망] 코스피 5,200선 회복…외국인 매수세 이어질지가 12월...\n뉴스 내용: 국내 기업의 실적 전망과 외국인 수급, 환율 등 여러 요인에 따라 실제 시장 흐름은 달라질 수 있다. AI... 원·달러 환율 1,324.8원…외국인 자금 흐름 주목 11월 30일 서울 외환시장에서 원·달러 환율은 전 거래일보다 13...."
+        },
+        {
+          "rank": 5,
+          "title": "AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'",
+          "original_url": "http://www.choicenews.co.kr/news/articleView.html?idxno=173837",
+          "domain": "choicenews.co.kr",
+          "published_at": "2026-12-07T02:40:00+00:00",
+          "retrieval_score": 27.8944,
+          "summary": "뉴스 제목: AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'\n뉴스 내용: 한지영 키움증권 연구원은 \"4일 미국증시는 11월 비농업고용 부진 속에 10년물 국채금리가 내렸음에도... 그는 \"이번 FOMC에서는 기준금리 25bp(0.25%포인트) 인상이 선물시장에 100% 반영된 만큼, 금리 결정 자체보다..."
+        }
+      ]
+    },
+    {
+      "id": "rate-and-bank-stocks",
+      "question": "금리와 은행주의 관계",
+      "as_of": "2026-12-07T12:03:37+09:00",
+      "news_query": "금리 변동 인상 인하 은행주 주가 순이자마진 NIM 영향",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "은행권 예금금리 줄인상…농협銀, 주담대 금리 인하",
+          "original_url": "https://www.kukinews.com/article/view/kuk202612010085",
+          "domain": "kukinews.com",
+          "published_at": "2026-12-01T02:50:00+00:00",
+          "retrieval_score": 30.9857,
+          "summary": "뉴스 제목: 은행권 예금금리 줄인상…농협銀, 주담대 금리 인하\n뉴스 내용: 쿠키뉴스=최은희 기자 | 한국은행이 기준금리를 올린 뒤 은행들이 예금과 대출 금리를 잇따라 조정하고 있다. 예금 금리는 대부분 오르는 가운데, 일부 은행은 실수요자의 이자 부담을 덜기 위해 주담대 대출 금리를..."
+        },
+        {
+          "rank": 2,
+          "title": "AI·양자컴 보안 위협에 ‘비트코인’ 흔들…美 금리인상까지 겹악재",
+          "original_url": "https://www.sedaily.com/article/20123138?ref=naver",
+          "domain": "sedaily.com",
+          "published_at": "2026-12-05T07:08:00+00:00",
+          "retrieval_score": 27.1518,
+          "summary": "뉴스 제목: AI·양자컴 보안 위협에 ‘비트코인’ 흔들…美 금리인상까지 겹악재\n뉴스 내용: 금리인상이 현실화될 경우 2018년 12월 사례처럼 국내 채권·예금 금리 연동 상승과 주가 조정 압력이... 금리인상 확정 시 예적금 금리 상승 기회가 열리는 반면 채권형 펀드 평가손실과 주식형 자산 조정 압력이..."
+        },
+        {
+          "rank": 3,
+          "title": "미 금리 인상 유력한데…워시 입에 주목해야 하는 이유는? [잇슈 머니]",
+          "original_url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8731383&ref=A",
+          "domain": "news.kbs.co.kr",
+          "published_at": "2026-12-06T21:59:00+00:00",
+          "retrieval_score": 27.0387,
+          "summary": "뉴스 제목: 미 금리 인상 유력한데…워시 입에 주목해야 하는 이유는? [잇슈 머니]\n뉴스 내용: 즉 이번 인상은 이미 주가와 환율에 상당 부분 반영돼 있다는 뜻입니다. 점도표는 연준 위원들이 앞으로의... 즉 달러를 보유하는 쪽이 더 유리해져 원·달러 환율이 오를 수 있고, 국내 예금과 대출 금리도 당분간..."
+        },
+        {
+          "rank": 4,
+          "title": "[이슈 직썰] 트럼프 \"금리 인하\" vs 월가 \"100% 인상\"…FOMC 정면충돌",
+          "original_url": "https://www.ziksir.com/news/articleView.html?idxno=155925",
+          "domain": "ziksir.com",
+          "published_at": "2026-12-06T22:44:00+00:00",
+          "retrieval_score": 25.9227,
+          "summary": "뉴스 제목: [이슈 직썰] 트럼프 \"금리 인하\" vs 월가 \"100% 인상\"…FOMC 정면충돌\n뉴스 내용: 기준금리 대폭 인하를 압박하고 나섰다. 반면 글로벌 금융시장은 인플레이션 경계감을 바탕으로 이번 회의에서 기준금리 인상 가능성을 사실상 기정사실화하고 있어 백악관과 월가·중앙은행 간 시각차가 극명하게..."
+        },
+        {
+          "rank": 5,
+          "title": "NH농협은행, 내일부터 가계대출 금리 최대 0.35%p 인하",
+          "original_url": "https://www.sentv.co.kr/article/view/sentv202612020003",
+          "domain": "sentv.co.kr",
+          "published_at": "2026-12-01T22:50:00+00:00",
+          "retrieval_score": 25.4655,
+          "summary": "뉴스 제목: NH농협은행, 내일부터 가계대출 금리 최대 0.35%p 인하\n뉴스 내용: NH농협은행이 금리 인상기 대출 실수요자의 이자 부담을 줄이기 위해 가계대출 금리를 추가 인하한다. 농협은행은 오는 3일부터 비대면 주택담보대출과 전세자금대출의 신규 취급 금리를 최대 0.35%p 인하한다...."
+        }
+      ]
+    },
+    {
+      "id": "fx-and-prices",
+      "question": "환율 상승과 물가",
+      "as_of": "2026-12-07T12:03:39+09:00",
+      "news_query": "최근 원달러 환율 상승 고환율 수입물가 국내 물가 상승 영향",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "금융·법률·기업 데이터에 돈 몰린다…무디스 상승에 국내 수혜주는?",
+          "original_url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511471",
+          "domain": "pinpointnews.co.kr",
+          "published_at": "2026-12-06T22:44:00+00:00",
+          "retrieval_score": 34.5317,
+          "summary": "뉴스 제목: 금융·법률·기업 데이터에 돈 몰린다…무디스 상승에 국내 수혜주는?\n뉴스 내용: 금리와 채권 발행 환경, 기업의 자금조달 수요가 신용평가 사업에 영향을 미치는 만큼 글로벌 금융시장의 흐름을 함께 살펴야 한다. 금융·투자 데이터 기업들의 상승도 이어졌다. MSCI는 0.69% 오른 660.72달러를..."
+        },
+        {
+          "rank": 2,
+          "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑...",
+          "original_url": "https://www.edaily.co.kr/News/Read?newsId=01400566645676224&mediaCodeNo=257",
+          "domain": "edaily.co.kr",
+          "published_at": "2026-12-06T23:18:00+00:00",
+          "retrieval_score": 30.6597,
+          "summary": "뉴스 제목: 美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑...\n뉴스 내용: 환율이 저점을 낮추는 흐름이 이어질 가능성이 크다. 다만 수입업체 결제 수요와 거주자의 해외주식 투자에 따른 달러 저가매수, 국내 증시에서의 외국인 자금 이탈 등은 환율 하단을 지지할 것으로 예상된다."
+        },
+        {
+          "rank": 3,
+          "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+          "original_url": "https://www.ajunews.com/view/20261207113747221",
+          "domain": "ajunews.com",
+          "published_at": "2026-12-07T02:42:00+00:00",
+          "retrieval_score": 29.4031,
+          "summary": "뉴스 제목: [특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승\n뉴스 내용: 원·달러 환율 하락도 항공사에 긍정적인 요인이다. 연초 1440원 수준이던 원·달러 환율은 약 120원(8.8%) 하락한 1310원대를 기록하고 있다. 김영호 삼성증권 연구원은 지난달 27일 보고서를 통해 제주항공에 대해..."
+        },
+        {
+          "rank": 4,
+          "title": "일본 엔화 환율 800원대 위협...원달러 환율 1310원대, 엔저 어디까지",
+          "original_url": "https://www.christiantoday.co.kr/news/379117",
+          "domain": "christiantoday.co.kr",
+          "published_at": "2026-12-07T02:28:00+00:00",
+          "retrieval_score": 29.3408,
+          "summary": "뉴스 제목: 일본 엔화 환율 800원대 위협...원달러 환율 1310원대, 엔저 어디까지\n뉴스 내용: 일본 엔화 가치가 약세를 이어가면서 원·엔 환율과 원·달러 환율에 대한 관심이 커지고 있다. 특히 원·엔 환율은 100엔당 800원선을 위협하면서 일본 여행을 앞둔 소비자들의 환전 관심도 높아지는 모습이다. 7일..."
+        },
+        {
+          "rank": 5,
+          "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라",
+          "original_url": "https://view.asiae.co.kr/article/2026120709595353096",
+          "domain": "view.asiae.co.kr",
+          "published_at": "2026-12-07T02:08:00+00:00",
+          "retrieval_score": 29.3266,
+          "summary": "뉴스 제목: [사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라\n뉴스 내용: 해외 투자의 지속적 확대는 달러 수요를 늘려 원·달러 환율 상승 압력으로 작용한다. 지금은 반도체 슈퍼사이클에 따른 막대한 경상수지 흑자가 환율 안정을 뒷받침하고 있다. 슈퍼사이클이 끝나면 상황이 달라질 수..."
+        }
+      ]
+    },
+    {
+      "id": "chip-stocks-rise-reason",
+      "question": "반도체 주가 상승 이유",
+      "as_of": "2026-12-07T12:03:43+09:00",
+      "news_query": "반도체 주가 상승 이유 삼성전자 SK하이닉스 AI 수요 실적 개선",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "반도체주 반등 시도…삼성전자·SK하이닉스 프리마켓서 동반 상승",
+          "original_url": "https://www.ziksir.com/news/articleView.html?idxno=155928",
+          "domain": "ziksir.com",
+          "published_at": "2026-12-06T23:14:00+00:00",
+          "retrieval_score": 33.9316,
+          "summary": "뉴스 제목: 반도체주 반등 시도…삼성전자·SK하이닉스 프리마켓서 동반 상승\n뉴스 내용: 주식 차트. [연합뉴스] 국내 증시가 전 거래일 급락 이후 삼성전자와 SK하이닉스가 프리마켓에서 상승세를 나타내고 있다. 엔비디아 관련 사법 리스크가 일부 완화됐지만 재무보고 내부통제 문제 등이 남아 있어..."
+        },
+        {
+          "rank": 2,
+          "title": "[특징주] '반도체 소부장주' 삼성전기, AI 투심 개선 조짐 영향 '상승'",
+          "original_url": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1318230",
+          "domain": "jeonmae.co.kr",
+          "published_at": "2026-12-02T02:54:00+00:00",
+          "retrieval_score": 33.8543,
+          "summary": "뉴스 제목: [특징주] '반도체 소부장주' 삼성전기, AI 투심 개선 조짐 영향 '상승'\n뉴스 내용: 하장권 한화투자증권 연구원은 AI 설비투자 축소에 대한 시장의 우려는 과도하다며 \"클라우드 수주 잔고는 설비투자(Capex)의 3배를 웃돈다\"고 설명했다. [전국매일신문] 김주현기자"
+        },
+        {
+          "rank": 3,
+          "title": "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사...",
+          "original_url": "https://www.widedaily.com/news/articleView.html?idxno=305669",
+          "domain": "widedaily.com",
+          "published_at": "2026-12-04T02:12:00+00:00",
+          "retrieval_score": 33.1989,
+          "summary": "뉴스 제목: 역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사...\n뉴스 내용: 증권가에서도 다가오는 4분기 역시 두 반도체 기업이 사상 최대 실적 행진을 이어갈 것으로 내다보고 있다. 이처럼 압도적인 펀더멘털에도 주가가 과도하게 눌려 있다고 판단한 양사 경영진은 주가 저평가 해소와..."
+        },
+        {
+          "rank": 4,
+          "title": "7거래일 상승 문턱서 급락한 코스피…AI 수익성 우려 재점화",
+          "original_url": "https://www.newsway.co.kr/news/view?ud=2026120416234314757",
+          "domain": "newsway.co.kr",
+          "published_at": "2026-12-04T08:02:00+00:00",
+          "retrieval_score": 32.9368,
+          "summary": "뉴스 제목: 7거래일 상승 문턱서 급락한 코스피…AI 수익성 우려 재점화\n뉴스 내용: AI 서비스 기업의 성장 둔화와 수익성에 대한 우려가 데이터센터 등 인프라 투자 축소로 이어질 경우 국내 반도체 기업의 실적에도 영향을 미칠 수 있다. 최근 반도체 업황 개선 기대를 바탕으로 주가가 빠르게..."
+        },
+        {
+          "rank": 5,
+          "title": "코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍",
+          "original_url": "https://www.topstarnews.net/news/articleView.html?idxno=16290052",
+          "domain": "topstarnews.net",
+          "published_at": "2026-11-30T22:24:00+00:00",
+          "retrieval_score": 32.5093,
+          "summary": "뉴스 제목: 코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍\n뉴스 내용: 원·달러 환율 하락도 외국인 수급에 우호적인 변수다. 환율 안정과 미국 반도체주 강세가 맞물리면서 외국인의 국내 반도체 대형주 매수세가 이어질지가 주요 관심사다. ○ 삼성전자·SK하이닉스 추가 상승과..."
+        }
+      ]
+    },
+    {
+      "id": "krw-usd-rise-reason",
+      "question": "최근 원·달러 환율이 오른 이유",
+      "as_of": "2026-12-07T12:03:46+09:00",
+      "news_query": "최근 원 달러 환율 급등 상승 원인 미국 기준금리 달러 강세",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "[다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나",
+          "original_url": "https://www.goodkyung.com/news/articleView.html?idxno=294202",
+          "domain": "goodkyung.com",
+          "published_at": "2026-12-04T22:00:00+00:00",
+          "retrieval_score": 40.4768,
+          "summary": "뉴스 제목: [다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나\n뉴스 내용: 다음주 원·달러 환율은 반도체 기업의 달러 매도세와 미국 연방준비제도(Fed·연준)의 추가 긴축 경계감이 맞물리면서 1310원대 안착 여부가 주요 관전 포인트가 될 전망이다. 4일 서울 외환 시장에서 원·달러 환율은..."
+        },
+        {
+          "rank": 2,
+          "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라",
+          "original_url": "https://view.asiae.co.kr/article/2026120709595353096",
+          "domain": "view.asiae.co.kr",
+          "published_at": "2026-12-07T02:08:00+00:00",
+          "retrieval_score": 38.2966,
+          "summary": "뉴스 제목: [사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라\n뉴스 내용: 해외 투자의 지속적 확대는 달러 수요를 늘려 원·달러 환율 상승 압력으로 작용한다. 지금은 반도체 슈퍼사이클에 따른 막대한 경상수지 흑자가 환율 안정을 뒷받침하고 있다. 슈퍼사이클이 끝나면 상황이 달라질 수..."
+        },
+        {
+          "rank": 3,
+          "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+          "original_url": "https://www.ajunews.com/view/20261207113747221",
+          "domain": "ajunews.com",
+          "published_at": "2026-12-07T02:42:00+00:00",
+          "retrieval_score": 37.3886,
+          "summary": "뉴스 제목: [특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승\n뉴스 내용: 원·달러 환율 하락도 항공사에 긍정적인 요인이다. 연초 1440원 수준이던 원·달러 환율은 약 120원(8.8%) 하락한 1310원대를 기록하고 있다. 김영호 삼성증권 연구원은 지난달 27일 보고서를 통해 제주항공에 대해..."
+        },
+        {
+          "rank": 4,
+          "title": "원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락",
+          "original_url": "http://www.joseilbo.com/news/news_read.php?uid=581203&class=18&grp=",
+          "domain": "joseilbo.com",
+          "published_at": "2026-12-06T22:52:00+00:00",
+          "retrieval_score": 37.2582,
+          "summary": "뉴스 제목: 원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락\n뉴스 내용: 키움증권에 의하면 간밤 미 달러화는 미국 고용지표 부진에 따른 연방준비제도(Fed·연준)의 추가 긴축 우려 완화와 미 국채금리 하락에 약세를 보였다. 미국 11월 비농가 신규고용은 6000명 감소하며 시장 예상치..."
+        },
+        {
+          "rank": 5,
+          "title": "씨티 \"원-달러 환율 1270원까지 하락할 것\"",
+          "original_url": "https://www.getnews.co.kr/news/articleView.html?idxno=889664",
+          "domain": "getnews.co.kr",
+          "published_at": "2026-12-05T02:58:00+00:00",
+          "retrieval_score": 34.0777,
+          "summary": "뉴스 제목: 씨티 \"원-달러 환율 1270원까지 하락할 것\"\n뉴스 내용: 원-달러 환율이 1270원까지 하락할 것으로 내다봤다. 외환당국과 국민연금이 원화 강세 속도를 조절하기 위해 달러 매수에 나설 가능성이 있지만, 경상수지 흑자에 따른 환율 하락 압력을 상쇄하기는 어려울 것이라는..."
+        }
+      ]
+    },
+    {
+      "id": "foreign-net-selling-reason",
+      "question": "외국인 순매도가 이어지는 이유",
+      "as_of": "2026-12-07T12:03:49+09:00",
+      "news_query": "최근 국내 증시 외국인 순매도 지속 원인 환율 금리차",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑...",
+          "original_url": "https://www.edaily.co.kr/News/Read?newsId=01400566645676224&mediaCodeNo=257",
+          "domain": "edaily.co.kr",
+          "published_at": "2026-12-06T23:18:00+00:00",
+          "retrieval_score": 36.0368,
+          "summary": "뉴스 제목: 美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑...\n뉴스 내용: 환율이 저점을 낮추는 흐름이 이어질 가능성이 크다. 다만 수입업체 결제 수요와 거주자의 해외주식 투자에 따른 달러 저가매수, 국내 증시에서의 외국인 자금 이탈 등은 환율 하단을 지지할 것으로 예상된다."
+        },
+        {
+          "rank": 2,
+          "title": "[더페어 돋보기] 단기 매물 소화 거치는 국내 증시…12월 FOMC·반도체 실...",
+          "original_url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96597",
+          "domain": "thefairnews.co.kr",
+          "published_at": "2026-12-06T15:02:00+00:00",
+          "retrieval_score": 33.1918,
+          "summary": "뉴스 제목: [더페어 돋보기] 단기 매물 소화 거치는 국내 증시…12월 FOMC·반도체 실...\n뉴스 내용: 원·달러 환율의 안정 여부가 외국인 수급의 향방을 가를 전망이다. 이어 이달 중순(17일) 예정된 미국... 대신증권(7500선)과 상상인증권(7700선)은 올해 반도체 실적 급증에 따른 역기저 부담과 환율 변동성을 감안해..."
+        },
+        {
+          "rank": 3,
+          "title": "[심층분석] 단기 매물 소화 거치는 국내 증시…연말·내년 코스피 향방...",
+          "original_url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96594",
+          "domain": "thefairnews.co.kr",
+          "published_at": "2026-12-06T15:02:00+00:00",
+          "retrieval_score": 31.1918,
+          "summary": "뉴스 제목: [심층분석] 단기 매물 소화 거치는 국내 증시…연말·내년 코스피 향방...\n뉴스 내용: 원·달러 환율 진정과 함께 외국인 수급이 다시 대형주 중심으로 유입될 여건이 조성될 전망이다. 내년... 이어 내년 상반기 실적 시즌을 통해 실제 메모리 수주 잔고와 판가 흐름이 확인되고 환율 안정이 뒷받침된다면..."
+        },
+        {
+          "rank": 4,
+          "title": "[특징주] 외국인 'HMM·삼성전자', 기관 '보안·인증주' 집중",
+          "original_url": "https://www.newstnt.com/news/articleView.html?idxno=732668",
+          "domain": "newstnt.com",
+          "published_at": "2026-12-07T02:56:00+00:00",
+          "retrieval_score": 27.9599,
+          "summary": "뉴스 제목: [특징주] 외국인 'HMM·삼성전자', 기관 '보안·인증주' 집중\n뉴스 내용: 7일 오전 국내 증시에서 키움증권 창구를 통한 장중 수급을 집계한 결과, 외국인 순매수 상위권에는... 유가증권시장에서는 외국인과 개인이 각각 5,514억 원, 180억 원을 순매도한 반면 기관은 2,048억 원을..."
+        },
+        {
+          "rank": 5,
+          "title": "[오늘 증시 전망] 코스피 5,500선 회복…6거래일 연속 상승에 외국인 수...",
+          "original_url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101554",
+          "domain": "upkoreanews.kr",
+          "published_at": "2026-12-03T22:49:00+00:00",
+          "retrieval_score": 27.6859,
+          "summary": "뉴스 제목: [오늘 증시 전망] 코스피 5,500선 회복…6거래일 연속 상승에 외국인 수...\n뉴스 내용: 국내 주식시장이 외국인과 기관투자자의 동반 매수에 힘입어 강한 상승세를 이어갔다. 코스피는 6거래일... 반면 개인투자자는 2조4,000억원 안팎을 순매도하며 최근 상승 과정에서 보유 주식을 처분하는 움직임을..."
+        }
+      ]
+    },
+    {
+      "id": "treasury-yield-move-background",
+      "question": "오늘 국채 금리가 움직인 배경",
+      "as_of": "2026-12-07T12:03:52+09:00",
+      "news_query": "오늘 국고채 금리 변동 원인 미국 국채금리 통화정책 한국은행",
+      "news_sources": [
+        {
+          "rank": 1,
+          "title": "美 국채금리 움직임에 월가 촉각…12월 연준 통화정책 향방 주목",
+          "original_url": "https://www.jemin.com/news/articleView.html?idxno=849894",
+          "domain": "jemin.com",
+          "published_at": "2026-12-04T08:56:00+00:00",
+          "retrieval_score": 36.4434,
+          "summary": "뉴스 제목: 美 국채금리 움직임에 월가 촉각…12월 연준 통화정책 향방 주목\n뉴스 내용: 4일 월스트리트저널(WSJ)에 따르면 아시아 금융시장 거래 시간대 미국 국채 2년물 수익률은 0.016%포인트 내린 4.845%를 기록했다. 글로벌 금융시장의 주요 지표로 활용되는 10년물 수익률은 0.018%포인트 하락한 5.057%를..."
+        },
+        {
+          "rank": 2,
+          "title": "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ...",
+          "original_url": "https://www.ziksir.com/news/articleView.html?idxno=155800",
+          "domain": "ziksir.com",
+          "published_at": "2026-12-05T21:00:00+00:00",
+          "retrieval_score": 31.9858,
+          "summary": "뉴스 제목: [금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ...\n뉴스 내용: 미국 국채금리 상승세가 국내 채권시장으로 전이되면 은행권의 자금조달 비용은 물론 대출금리에도 추가 상승 압력이 가해질 수 있다. 이경민 대신증권 연구원은 \"수출 호조에 더해 고용과 소비 회복세가 강화될 경우..."
+        },
+        {
+          "rank": 3,
+          "title": "日銀, 금리 1.5% 인상 추진…37년 만에 연 3회 긴축",
+          "original_url": "https://www.g-enews.com/view.php?ud=202612062233557170e7e8286d56_1",
+          "domain": "g-enews.com",
+          "published_at": "2026-12-06T13:38:00+00:00",
+          "retrieval_score": 29.8085,
+          "summary": "뉴스 제목: 日銀, 금리 1.5% 인상 추진…37년 만에 연 3회 긴축\n뉴스 내용: 미·일 통화정책 격차에 따른 환율 부담도 정책 판단에 반영됐다. 미국도 금리 인상 국면에 놓여 있어 양국 금리 격차가 벌어질 수 있다. 금리 차 확대가 엔화 약세를 한층 부추길 수 있다는 우려가 작용했다. 미국..."
+        },
+        {
+          "rank": 4,
+          "title": "[김정식칼럼] 금리정책의 딜레마",
+          "original_url": "https://www.segye.com/newsView/20261206508122?OutUrl=naver",
+          "domain": "segye.com",
+          "published_at": "2026-12-06T14:43:00+00:00",
+          "retrieval_score": 28.5878,
+          "summary": "뉴스 제목: [김정식칼럼] 금리정책의 딜레마\n뉴스 내용: 미국 금리인상과 환율상승도 금리인상에 영향을 미친다. 미국은 물가안정을 위해 현재 4.0%인 정책금리를... 이렇게 될 경우 미국과 한국의 금리 차이는 1%포인트로 벌어지면서 자본유출 증가로 원·달러 환율을 높일 수..."
+        },
+        {
+          "rank": 5,
+          "title": "트럼프는 대문자로 \"시간 없다\"…시장은 금리 인상에 100% 베팅",
+          "original_url": "https://www.kizmom.com/news/articleView.html?idxno=114449",
+          "domain": "kizmom.com",
+          "published_at": "2026-12-06T22:47:00+00:00",
+          "retrieval_score": 28.0616,
+          "summary": "뉴스 제목: 트럼프는 대문자로 \"시간 없다\"…시장은 금리 인상에 100% 베팅\n뉴스 내용: 도널드 트럼프 미국 대통령이 미국 연방준비제도(Fed·연준)의 올해 마지막 기준금리 결정을 앞두고 대폭적인 금리 인하를 요구했다. 금리 선물시장은 이번 회의에서 연준이 기준금리를 올릴 가능성을 100%로 반영했다...."
+        }
+      ]
+    }
+  ]
+}

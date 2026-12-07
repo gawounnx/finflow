@@ -1,0 +1,47 @@
+{
+  "model": "gemini-flash-latest",
+  "queries": [
+    {
+      "id": "kospi-weekly-cause",
+      "question": "이번 주 코스피 변동 원인",
+      "as_of": "2026-12-07T12:03:35+09:00",
+      "news_query": "이번 주 코스피 지수 등락 변동 원인 외국인 매매 동향 환율"
+    },
+    {
+      "id": "rate-and-bank-stocks",
+      "question": "금리와 은행주의 관계",
+      "as_of": "2026-12-07T12:03:37+09:00",
+      "news_query": "금리 변동 인상 인하 은행주 주가 순이자마진 NIM 영향"
+    },
+    {
+      "id": "fx-and-prices",
+      "question": "환율 상승과 물가",
+      "as_of": "2026-12-07T12:03:39+09:00",
+      "news_query": "최근 원달러 환율 상승 고환율 수입물가 국내 물가 상승 영향"
+    },
+    {
+      "id": "chip-stocks-rise-reason",
+      "question": "반도체 주가 상승 이유",
+      "as_of": "2026-12-07T12:03:43+09:00",
+      "news_query": "반도체 주가 상승 이유 삼성전자 SK하이닉스 AI 수요 실적 개선"
+    },
+    {
+      "id": "krw-usd-rise-reason",
+      "question": "최근 원·달러 환율이 오른 이유",
+      "as_of": "2026-12-07T12:03:46+09:00",
+      "news_query": "최근 원 달러 환율 급등 상승 원인 미국 기준금리 달러 강세"
+    },
+    {
+      "id": "foreign-net-selling-reason",
+      "question": "외국인 순매도가 이어지는 이유",
+      "as_of": "2026-12-07T12:03:49+09:00",
+      "news_query": "최근 국내 증시 외국인 순매도 지속 원인 환율 금리차"
+    },
+    {
+      "id": "treasury-yield-move-background",
+      "question": "오늘 국채 금리가 움직인 배경",
+      "as_of": "2026-12-07T12:03:52+09:00",
+      "news_query": "오늘 국고채 금리 변동 원인 미국 국채금리 통화정책 한국은행"
+    }
+  ]
+}
