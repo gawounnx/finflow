@@ -217,6 +217,7 @@ def main() -> int:
     r.add_argument("--chroma", type=Path, required=True)
     r.add_argument("--analysis", type=Path, required=True, help="질문 분석 결과 파일(없으면 만들어 저장)")
     r.add_argument("--cases", type=Path, default=DEFAULT_CASES)
+    r.add_argument("--question", action="append", help="세트 대신 이 질문만 돌린다(여러 번 줄 수 있음)")
     r.add_argument("--repeats", type=int, default=3)
     r.add_argument("--as-of", default=DEFAULT_AS_OF)
     j = sub.add_parser("judge", help="원인 문장 분류(Gemini 호출)")
@@ -226,7 +227,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.command == "run":
-        questions = cause_questions(load_cases(args.cases))
+        questions = args.question or cause_questions(load_cases(args.cases))
         out = run(args.chroma, args.analysis, questions, args.repeats, datetime.fromisoformat(args.as_of))
     elif args.command == "judge":
         from .judge import gemini_judge

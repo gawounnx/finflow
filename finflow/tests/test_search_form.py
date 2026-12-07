@@ -329,13 +329,15 @@ def test_stage_timings_are_logged_and_sent_with_events(search_app, monkeypatch):
     assert failed["properties"]["total_ms"] == 60100.0
 
 
-def test_suggestions_do_not_ask_for_market_causes_yet():
-    """시장 변동의 원인을 묻는 예시는 근거 품질(#86)을 고치기 전까지 넣지 않는다."""
-    cause_words = ("원인", "이유", "왜", "배경")
+def test_cause_suggestions_are_only_the_verified_cause_examples():
+    """원인을 묻는 예시는 근거 없는 단정을 확인한 '원인' 예시만 둔다(#86, #101)."""
+    from src.suggestions import SUGGESTIONS
 
+    cause_words = ("원인", "이유", "왜", "배경")
     assert SUGGESTED_QUESTIONS
-    for question in SUGGESTED_QUESTIONS:
-        assert not any(word in question for word in cause_words), question
+    for suggestion in SUGGESTIONS:
+        asks_cause = any(word in suggestion.question for word in cause_words)
+        assert asks_cause == (suggestion.kind == "원인"), suggestion.question
 
 
 def answer_anchor_count(at: AppTest) -> int:

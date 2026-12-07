@@ -186,14 +186,16 @@ def render_topbar(status: NewsSnapshotStatus) -> None:
     title_col, status_col = st.columns([3, 2], gap="large")
 
     with title_col:
+        # 서비스 차별점 한 줄(설문 의견 "단순 한 분야 AI"): 일반 AI 답변과 달리 공식 정의와
+        # 최근 기사를 근거로 답하고, 쓴 근거를 원문 링크와 함께 보여준다.
         st.markdown(
-            compact_html("""
+            compact_html(f"""
             <section class="ff-hero">
                 <p class="ff-eyebrow">AI 금융 검색</p>
                 <h1>궁금한 금융 개념을 물어보세요</h1>
                 <p class="ff-hero-desc">
-                    한국은행 경제금융용어와 최근 금융 뉴스를 함께 찾아
-                    쉽게 설명해 드려요.
+                    한국은행 공식 용어 정의와 최근 {get_news_retention_days()}일 기사를 근거로 답하고,
+                    쓴 근거를 원문 링크와 함께 보여드려요.
                 </p>
             </section>
             """),
