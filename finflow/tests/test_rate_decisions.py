@@ -13,6 +13,7 @@ import utils.event_logger as event_logger
 from conftest import PROJECT_ROOT, make_chroma
 from scripts.rate_decisions.build import (
     AFTER_CLOSE_ANNOUNCEMENTS,
+    SUMMARY_MAX_CHARS,
     Meeting,
     card,
     choose_reason,
@@ -193,6 +194,36 @@ def test_merge_refuses_summary_made_from_other_text():
 
     with pytest.raises(ValueError, match="다릅니다"):
         merge([decision(reason="바뀐 문단")], summaries)
+
+
+def test_summary_made_with_other_instructions_is_remade():
+    saved = summarize([decision()], {}, lambda prompt: "옛 지침 요약", "m")
+    saved["2024-10-11"]["prompt_digest"] = "old"
+
+    with pytest.raises(ValueError, match="지침"):
+        merge([decision()], saved)
+    remade = summarize([decision()], saved, lambda prompt: "새 지침 요약", "m")
+
+    assert remade["2024-10-11"]["summary"] == "새 지침 요약"
+    merge([decision()], remade)
+
+
+def test_summary_prompt_keeps_degree_words_and_caveats():
+    prompts = []
+    summarize([decision()], {}, lambda prompt: prompts.append(prompt) or "요약", "m")
+
+    assert "정도 표현" in prompts[0]
+    assert "…하지만" in prompts[0]
+    assert f"{SUMMARY_MAX_CHARS}자 이내" in prompts[0]
+
+
+def test_long_summary_is_asked_again_then_refused():
+    replies = iter(["가" * (SUMMARY_MAX_CHARS + 1), "짧은 요약"])
+    made = summarize([decision()], {}, lambda prompt: next(replies), "m")
+    assert made["2024-10-11"]["summary"] == "짧은 요약"
+
+    with pytest.raises(ValueError, match="넘습니다"):
+        summarize([decision()], {}, lambda prompt: "가" * (SUMMARY_MAX_CHARS + 1), "m")
 
 
 def test_old_format_summary_is_made_from_the_whole_statement():

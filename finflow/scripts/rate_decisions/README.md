@@ -13,7 +13,7 @@
 ```bash
 pip install -r requirements-rate-decisions.txt                      # requirements.txt + olefile
 python -m scripts.rate_decisions.build collect                      # 한국은행·ECOS 수집 → data/rate_decisions/work/decisions.json
-python -m scripts.rate_decisions.build summarize                    # 요약이 없는 결정만 요약 → data/rate_decisions/summaries.json
+python -m scripts.rate_decisions.build summarize                    # 요약이 없거나 지침이 바뀐 결정만 요약 → data/rate_decisions/summaries.json
 python -m scripts.rate_decisions.build export                       # 합치고 검증 → cards.json, work/rows.jsonl
 python -m scripts.rate_decisions.build load                         # BigQuery dry-run
 python -m scripts.rate_decisions.build load --execute --confirm-table melodic-furnace-501500-g4.finflow.rate_decisions
@@ -49,7 +49,14 @@ python -m scripts.rate_decisions.build load --execute --confirm-table melodic-fu
 ## 결정 이유 요약: 결정마다 한 번
 - `summarize`는 `summaries.json`에 요약이 없는 결정만 Gemini로 만듭니다. 이미 있는 요약은 다시 만들지 않습니다.
   - 다시 만들려면 `--redo <결정일>`로 직접 지정합니다.
-- 요약마다 원문 해시(`source_digest`)를 저장합니다. 원문이 바뀌었는데 요약이 그대로면 `export`가 실패합니다.
+- 요약 지침(`build.py`의 `SUMMARY_INSTRUCTIONS`)
+  - 결정 이유만 한두 문장, **150자 이내**로 씁니다. 넘으면 한 번 더 요청하고, 그래도 넘으면 실패합니다.
+  - 원문의 정도 표현(둔화 흐름·다소·점진적 등)을 더 센 말로 바꾸지 않습니다.
+  - 결정문이 '…하지만'으로 함께 경계한 위험이 있으면 짧게 덧붙입니다.
+  - 글에 없는 내용(시장 반응·전망·평가)과 금리 수치는 넣지 않습니다.
+- 요약마다 두 해시를 저장합니다.
+  - `source_digest`(요약한 원문): 원문이 바뀌었는데 요약이 그대로면 `export`가 실패합니다. `--redo`로 직접 다시 만듭니다.
+  - `prompt_digest`(요약 지침): 지침이 바뀌면 `summarize`가 그 지침으로 만들지 않은 요약을 모두 다시 만듭니다. 다시 만들기 전에는 `export`가 실패합니다.
 - 앱은 저장된 요약을 읽기만 하고 Gemini를 부르지 않습니다.
 
 ## 시장 변화율

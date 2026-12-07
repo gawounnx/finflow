@@ -8,7 +8,7 @@
 
 단계:
     python -m scripts.rate_decisions.build collect     # 한국은행·ECOS에서 수집 → work/decisions.json
-    python -m scripts.rate_decisions.build summarize   # 요약이 없는 결정만 요약 → summaries.json (Gemini)
+    python -m scripts.rate_decisions.build summarize   # 요약이 없거나 지침이 바뀐 결정만 요약 → summaries.json (Gemini)
     python -m scripts.rate_decisions.build export      # 합쳐서 검증 → cards.json(앱) · work/rows.jsonl(BigQuery)
     python -m scripts.rate_decisions.build load        # BigQuery 적재. 기본 dry-run
     python -m scripts.rate_decisions.build load --execute --confirm-table <project>.<dataset>.<table>
@@ -234,24 +234,35 @@ def reason_digest(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
-def build_summary_prompt(row: dict[str, Any]) -> str:
-    direction = "인상" if row["new_rate"] > row["previous_rate"] else "인하"
-    return f"""
-다음은 한국은행 금융통화위원회가 {row["decision_date"]}에 기준금리를 {row["previous_rate"]:.2f}%에서 {row["new_rate"]:.2f}%로 {direction}하며 발표한 {"결정문의 결정 이유 문단" if row["reason_format"] == "reason_paragraph" else "의결문(통화정책방향)"}입니다.
-
-[결정문]
-{summary_source(row)}
-
-이 글에 쓰인 결정 이유만 금융을 잘 모르는 사람도 이해할 수 있게 한두 문장(120자 이내)으로 요약하세요.
+SUMMARY_MAX_CHARS = 150
+# 요약 지침. 이 글이 바뀌면 PROMPT_DIGEST가 바뀌고, summarize가 저장된 요약을 모두 다시 만든다.
+SUMMARY_INSTRUCTIONS = f"""
+이 글에 쓰인 결정 이유만 금융을 잘 모르는 사람도 이해할 수 있게 한두 문장({SUMMARY_MAX_CHARS}자 이내)으로 요약하세요.
 - 글에 없는 내용(시장 반응, 이후 전망, 평가)은 넣지 마세요.
 - 경기·물가 현황을 나열하지 말고, 금리를 바꾼 까닭이 드러나게 쓰세요.
+- 원문의 정도 표현(예: 둔화 흐름, 다소, 점진적)을 더 센 말로 바꾸지 마세요. 원문이 '둔화 흐름'이면 '안정'으로, '하방 위험'이면 '침체'로 쓰지 마세요.
+- 결정문이 '…하지만', '…지만'처럼 결정과 함께 경계한 위험을 적었다면 그 위험을 짧게 덧붙이세요.
 - 금리 수치는 다시 쓰지 마세요.
 - 요약 문장만 출력하세요.
 """.strip()
+SUMMARY_HEADER = (
+    "다음은 한국은행 금융통화위원회가 {decision_date}에 기준금리를 {previous_rate:.2f}%에서 "
+    "{new_rate:.2f}%로 {direction}하며 발표한 {source_label}입니다."
+)
+PROMPT_DIGEST = reason_digest(SUMMARY_HEADER + "\n" + SUMMARY_INSTRUCTIONS)
+
+
+def build_summary_prompt(row: dict[str, Any]) -> str:
+    header = SUMMARY_HEADER.format(
+        decision_date=row["decision_date"], previous_rate=row["previous_rate"], new_rate=row["new_rate"],
+        direction="인상" if row["new_rate"] > row["previous_rate"] else "인하",
+        source_label="결정문의 결정 이유 문단" if row["reason_format"] == "reason_paragraph" else "의결문(통화정책방향)",
+    )
+    return f"{header}\n\n[결정문]\n{summary_source(row)}\n\n{SUMMARY_INSTRUCTIONS}"
 
 
 def merge(decisions: list[dict[str, Any]], summaries: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """수집 결과에 저장된 요약을 붙인다. 요약이 없거나 이유 문단이 바뀌었으면 실패."""
+    """수집 결과에 저장된 요약을 붙인다. 요약이 없거나 이유 문단·요약 지침이 바뀌었으면 실패."""
     rows = []
     for decision in decisions:
         summary = summaries.get(decision["decision_date"])
@@ -261,6 +272,10 @@ def merge(decisions: list[dict[str, Any]], summaries: dict[str, dict[str, Any]])
             raise ValueError(
                 f"{decision['decision_date']} 결정 이유 문단이 요약을 만든 때와 다릅니다. "
                 "요약을 다시 만들려면 summarize --redo <날짜>로 명시하세요."
+            )
+        if summary.get("prompt_digest") != PROMPT_DIGEST:
+            raise ValueError(
+                f"{decision['decision_date']} 요약 지침이 요약을 만든 때와 다릅니다. summarize를 다시 실행하세요."
             )
         rows.append({
             **decision,
@@ -398,18 +413,33 @@ def collect() -> list[dict[str, Any]]:
 
 # ---------------------------------------------------------------- 요약(Gemini, 결정마다 한 번)
 
+def make_summary(call, prompt: str) -> str:
+    """요약을 만든다. 길이를 넘으면 한 번 더 요청하고, 그래도 넘으면 실패."""
+    summary = " ".join(call(prompt).split())
+    if len(summary) > SUMMARY_MAX_CHARS:
+        retry = f"{prompt}\n\n앞서 만든 요약이 {len(summary)}자라 너무 깁니다. 반드시 {SUMMARY_MAX_CHARS}자 이내로 다시 쓰세요."
+        summary = " ".join(call(retry).split())
+    if len(summary) > SUMMARY_MAX_CHARS:
+        raise ValueError(f"요약이 {SUMMARY_MAX_CHARS}자를 넘습니다({len(summary)}자): {summary}")
+    return summary
+
+
 def summarize(decisions: list[dict[str, Any]], summaries: dict[str, dict[str, Any]], call, model: str,
               redo: set[str] = frozenset()) -> dict[str, dict[str, Any]]:
-    """요약이 없는 결정만 만든다. 이미 있는 요약은 redo에 날짜를 명시해야만 다시 만든다."""
+    """요약이 없거나 다른 지침으로 만든 결정만 만든다.
+
+    결정 이유 문단이 바뀐 요약은 redo에 날짜를 명시해야만 다시 만든다(merge가 실패로 알려 준다).
+    """
     made = 0
     for decision in decisions:
         key = decision["decision_date"]
-        if key in summaries and key not in redo:
+        saved = summaries.get(key)
+        if saved is not None and key not in redo and saved.get("prompt_digest") == PROMPT_DIGEST:
             continue
-        summary = " ".join(call(build_summary_prompt(decision)).split())
         summaries[key] = {
-            "summary": summary,
+            "summary": make_summary(call, build_summary_prompt(decision)),
             "source_digest": reason_digest(summary_source(decision)),
+            "prompt_digest": PROMPT_DIGEST,
             "model": model,
             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
@@ -493,7 +523,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("collect", help="한국은행·ECOS에서 수집")
-    s = sub.add_parser("summarize", help="요약이 없는 결정만 요약(Gemini)")
+    s = sub.add_parser("summarize", help="요약이 없거나 지침이 바뀐 결정만 요약(Gemini)")
     s.add_argument("--redo", action="append", default=[], help="이 결정일의 요약을 다시 만든다(명시할 때만)")
     sub.add_parser("export", help="요약을 합쳐 cards.json과 BigQuery용 rows.jsonl을 만든다")
     ld = sub.add_parser("load", help="BigQuery 적재(기본 dry-run)")
