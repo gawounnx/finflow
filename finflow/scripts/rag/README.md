@@ -53,6 +53,20 @@ python -m scripts.rag.cause_eval score --ranking ranking.json --labels labels.js
 - After ③ 원인 질문 순위 조정: [보고서](evaluation_results/2026-12-07-market-cause-after-cause-intent/report.md)
 - After ① 대상 판정을 제목 주제 위주로: [보고서](evaluation_results/2026-12-07-market-cause-after-title-subject/report.md). 실제 흐름 검증에서 약점이 드러난 검색어 2개와 예시 문구 1개를 더해 10문항으로 쟀다.
 
+## 원인 질문 답변: 원인은 뉴스 근거로만 (#101)
+
+원인 질문의 답변이 금융용어 설명의 일반론을 이번 일의 원인처럼 단정하는지 잰다.
+
+```sh
+python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 > runs.json   # 답변 생성 (Gemini)
+python -m scripts.rag.cause_grounding judge --runs runs.json > judged.json                                         # 원인 문장 분류 (Gemini)
+python -m scripts.rag.cause_grounding score --judged judged.json > summary.json
+```
+
+- 원인 문장마다 `news`(뉴스에 있음) / `general`(일반론임을 밝힘) / `unsupported`(근거 없는 단정)로 나눈다.
+- 뉴스에 원인이 있는 질문(예: 이번 주 코스피 변동 원인)은 뉴스 근거 원인 문장이 줄지 않는지 함께 본다.
+- 2026-12-07 결과: [보고서](evaluation_results/2026-12-07-cause-grounding/report.md)
+
 ## 기록된 검증 범위
 
 | 검증 | 결과 |

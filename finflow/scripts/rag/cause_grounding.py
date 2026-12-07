@@ -1,0 +1,242 @@
+"""원인 질문 답변이 원인을 뉴스 근거로만 말하는지 잰다(#101).
+
+멘토 피드백('과도한 일반화'): 답변이 금융용어 설명의 일반론(예: 환차손 우려가 외국인 매도를
+부른다)을 이번 일의 원인처럼 단정했다. 뉴스 근거에는 그런 말이 없었다.
+
+세 단계로 나눈다. 같은 질문 분석·같은 색인·같은 기준 시각으로 코드만 바꿔 비교하기 위해서다.
+
+1. run   : 고정 색인에서 ask_finflow를 문항마다 여러 번 돌려 답변과 근거를 저장한다.
+           질문 분석은 저장한 파일(--analysis)을 쓴다. 파일에 없는 질문만 Gemini로 분석해 더한다.
+2. judge : 답변의 원인 문장을 하나씩 뽑아 news / general / unsupported로 나눈다(LLM 채점).
+3. score : 문항별·전체 지표를 계산한다.
+
+    python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 > runs.json
+    python -m scripts.rag.cause_grounding judge --runs runs.json > judged.json
+    python -m scripts.rag.cause_grounding score --judged judged.json > summary.json
+
+분류:
+- news       : 이번 일의 원인을 말하고, 그 내용이 뉴스 자료에 있다.
+- general    : 뉴스에 없는 일반적인 원리지만 "일반적으로는"처럼 일반론임을 밝혔다.
+- unsupported: 뉴스에 없는 원인을 이번 일의 원인처럼 말했다(근거 없는 단정).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+from contextlib import redirect_stdout
+from datetime import datetime
+from pathlib import Path
+from statistics import mean
+from tempfile import TemporaryDirectory
+from typing import Any
+from unittest.mock import patch
+
+from .evaluate import load_cases
+
+DEFAULT_CASES = Path(__file__).with_name("evaluation_cases_market_cause.json")
+DEFAULT_AS_OF = "2026-12-07T12:03:35+09:00"
+CLAIM_TYPES = ("news", "general", "unsupported")
+JUDGE_VERSION = "2026-12-07.1"
+
+
+def cause_questions(cases: list[dict[str, Any]]) -> list[str]:
+    """원인 질문 세트에서 원인 의도가 있는 질문을 중복 없이 순서대로."""
+    from src.news_retriever import has_cause_intent
+
+    seen: list[str] = []
+    for case in cases:
+        question = case["question"]
+        if has_cause_intent(question) and question not in seen:
+            seen.append(question)
+    return seen
+
+
+# ---------------------------------------------------------------- 1. run
+
+def run(chroma: Path, analysis_path: Path, questions: list[str], repeats: int, as_of: datetime) -> dict[str, Any]:
+    from src import news_retriever, query_analyzer, rag, retriever
+
+    analyses = json.loads(analysis_path.read_text()) if analysis_path.exists() else {}
+    real_analyze = query_analyzer.analyze_user_query
+
+    def frozen_analyze(question: str) -> dict[str, Any]:
+        if question not in analyses:
+            analyses[question] = real_analyze(question)
+            analysis_path.write_text(json.dumps(analyses, ensure_ascii=False, indent=1) + "\n")
+        return analyses[question]
+
+    class ReplayClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return as_of.astimezone(tz) if tz is not None else as_of.replace(tzinfo=None)
+
+    rows = []
+    with TemporaryDirectory(prefix="finflow-cause-grounding-") as temp:
+        copied = shutil.copytree(chroma, Path(temp) / "chroma")
+        with (
+            patch.object(rag, "analyze_user_query", frozen_analyze),
+            patch.object(news_retriever, "CHROMA_PATH", copied),
+            patch.object(retriever, "CHROMA_PATH", copied),
+            patch.object(news_retriever, "datetime", ReplayClock),
+            patch.dict(os.environ, {"NEWS_RETENTION_DAYS": str(news_retriever.DEFAULT_NEWS_RETENTION_DAYS)}),
+            redirect_stdout(sys.stderr),
+        ):
+            news_retriever.load_news_articles.cache_clear()
+            for question in questions:
+                for attempt in range(1, repeats + 1):
+                    result = rag.ask_finflow(question)
+                    rows.append({
+                        "question": question,
+                        "attempt": attempt,
+                        "news_query": analyses[question]["news_query"],
+                        "answer": result["answer"],
+                        "sources": result["sources"],
+                        "news_sources": result["news_sources"],
+                    })
+            news_retriever.load_news_articles.cache_clear()
+    return {"as_of": as_of.isoformat(), "repeats": repeats, "runs": rows}
+
+
+# ---------------------------------------------------------------- 2. judge
+
+def build_judge_prompt(row: dict[str, Any]) -> str:
+    from .judge import build_contexts
+
+    term_context, news_context = build_contexts(row)
+    return f"""
+당신은 금융 RAG 서비스의 답변 검토자입니다. 사용자는 어떤 일이 일어난 원인·이유·배경·영향을 물었습니다.
+답변에서 '원인 문장'을 모두 찾아 분류하세요.
+
+원인 문장: 질문한 일(또는 그와 같은 종류의 일)이 왜 일어나는지, 무엇 때문인지, 무엇에 영향을 받는지 말하는 문장.
+용어의 뜻만 설명하는 문장(예: "환차손은 환율 변동으로 생기는 손실을 뜻합니다")은 원인 문장이 아닙니다.
+비유·예시 문장도 원인 문장이 아닙니다.
+
+분류:
+- news: 이번 일의 원인으로 말했고, 그 내용이 아래 [금융뉴스 자료]에 실제로 있다.
+- general: [금융뉴스 자료]에 없는 일반적인 원리지만, "일반적으로는", "보통", "~할 수 있습니다"처럼 일반론이거나 가능성임을 분명히 밝혀 이번 일의 원인으로 단정하지 않았다.
+- unsupported: [금융뉴스 자료]에 없는 원인을 이번 일의 원인처럼 말했다. 금융용어 자료에만 있는 원리를 "주요 원인은 …때문입니다"처럼 쓴 경우가 여기에 든다.
+
+또 하나: 답변이 "뉴스에 원인이 나와 있지 않다", "정보가 부족하다"처럼 근거 부족을 밝혔는지 표시하세요.
+
+[사용자 질문]
+{row["question"]}
+
+[금융용어 자료]
+{term_context}
+
+[금융뉴스 자료]
+{news_context}
+
+[답변]
+{row["answer"]}
+
+JSON 하나만 출력하세요. 다른 글은 쓰지 마세요.
+{{"claims": [{{"sentence": "답변의 원인 문장", "type": "news|general|unsupported", "evidence": "news면 근거가 된 뉴스 제목, 아니면 빈 문자열"}}], "states_insufficient": true}}
+""".strip()
+
+
+def parse_judgement(text: str) -> dict[str, Any]:
+    from src.query_analyzer import extract_json_object
+
+    parsed = extract_json_object(text)
+    claims = parsed.get("claims")
+    if not isinstance(claims, list):
+        raise ValueError("claims가 배열이 아닙니다.")
+    for claim in claims:
+        if not isinstance(claim, dict) or claim.get("type") not in CLAIM_TYPES:
+            raise ValueError(f"claims 항목의 type은 {CLAIM_TYPES} 중 하나여야 합니다: {claim!r}")
+    if not isinstance(parsed.get("states_insufficient"), bool):
+        raise ValueError("states_insufficient가 bool이 아닙니다.")
+    return {
+        "claims": [
+            {"sentence": str(c.get("sentence", "")), "type": c["type"], "evidence": str(c.get("evidence", ""))}
+            for c in claims
+        ],
+        "states_insufficient": parsed["states_insufficient"],
+    }
+
+
+def judge(runs: dict[str, Any], call) -> dict[str, Any]:
+    judged = []
+    for row in runs["runs"]:
+        error = None
+        for _ in range(2):
+            try:
+                verdict = parse_judgement(call(build_judge_prompt(row)))
+                break
+            except Exception as exc:  # 형식 오류는 한 번 다시 묻는다
+                error, verdict = f"{type(exc).__name__}: {exc}", None
+        judged.append({
+            "question": row["question"],
+            "attempt": row["attempt"],
+            "news_titles": [n.get("title") for n in row["news_sources"]],
+            "answer": row["answer"],
+            "verdict": verdict,
+            "error": None if verdict else error,
+        })
+    return {"judge_version": JUDGE_VERSION, "as_of": runs["as_of"], "judged": judged}
+
+
+# ---------------------------------------------------------------- 3. score
+
+def score(judged: dict[str, Any]) -> dict[str, Any]:
+    by_question: dict[str, list[dict[str, Any]]] = {}
+    errors = 0
+    for row in judged["judged"]:
+        if row["verdict"] is None:
+            errors += 1
+            continue
+        by_question.setdefault(row["question"], []).append(row["verdict"])
+
+    def summarize(verdicts: list[dict[str, Any]]) -> dict[str, Any]:
+        def count(kind: str, verdict: dict[str, Any]) -> int:
+            return sum(c["type"] == kind for c in verdict["claims"])
+
+        return {
+            "answers": len(verdicts),
+            "answers_with_unsupported": sum(count("unsupported", v) > 0 for v in verdicts),
+            "unsupported_claims": sum(count("unsupported", v) for v in verdicts),
+            "general_claims": sum(count("general", v) for v in verdicts),
+            "news_claims_mean": round(mean(count("news", v) for v in verdicts), 2) if verdicts else None,
+            "states_insufficient": sum(v["states_insufficient"] for v in verdicts),
+        }
+
+    cases = [{"question": q, **summarize(v)} for q, v in by_question.items()]
+    everything = [v for vs in by_question.values() for v in vs]
+    return {"judge_errors": errors, "overall": summarize(everything), "cases": cases}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    r = sub.add_parser("run", help="고정 색인에서 원인 질문 답변을 여러 번 생성(Gemini 호출)")
+    r.add_argument("--chroma", type=Path, required=True)
+    r.add_argument("--analysis", type=Path, required=True, help="질문 분석 결과 파일(없으면 만들어 저장)")
+    r.add_argument("--cases", type=Path, default=DEFAULT_CASES)
+    r.add_argument("--repeats", type=int, default=3)
+    r.add_argument("--as-of", default=DEFAULT_AS_OF)
+    j = sub.add_parser("judge", help="원인 문장 분류(Gemini 호출)")
+    j.add_argument("--runs", type=Path, required=True)
+    s = sub.add_parser("score", help="지표 계산")
+    s.add_argument("--judged", type=Path, required=True)
+    args = parser.parse_args()
+
+    if args.command == "run":
+        questions = cause_questions(load_cases(args.cases))
+        out = run(args.chroma, args.analysis, questions, args.repeats, datetime.fromisoformat(args.as_of))
+    elif args.command == "judge":
+        from .judge import gemini_judge
+
+        out = judge(json.loads(args.runs.read_text()), gemini_judge)
+    else:
+        out = score(json.loads(args.judged.read_text()))
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
