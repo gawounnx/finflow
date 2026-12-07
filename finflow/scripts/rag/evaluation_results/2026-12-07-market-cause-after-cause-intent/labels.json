@@ -1,0 +1,255 @@
+{
+  "criteria": {
+    "원인 설명": "질문이 묻는 대상의 변동 원인이나 배경, 또는 두 대상의 인과 경로를 서술. 앞으로의 변동 요인(예정된 이벤트, 전망의 근거)도 포함",
+    "사실만": "질문 대상은 맞지만 수치·사실만 전하고 원인 서술이 없음",
+    "무관": "질문 대상이 아님"
+  },
+  "basis": "검색 결과의 summary(색인 청크, 답변 생성에 넘기는 것과 같은 본문)만 보고 판정. 기사 원문은 열지 않음.",
+  "labeler": "Claude (LLM). 대표 질문의 Before 상위 5건은 운영자가 검토해 확인함(2026-12-07). 나머지는 사람 검토 전",
+  "labels": {
+    "kospi-weekly-cause": {
+      "https://www.slist.kr/news/articleView.html?idxno=787620": {
+        "label": "원인 설명",
+        "reason": "FOMC·옵션 만기·미국 CPI 발표를 이번 주 코스피 변동성 요인으로 서술",
+        "title": "코스피, FOMC·옵션 만기 앞두고 변동성 가능성↑…반도체주·외국인 수..."
+      },
+      "https://www.edaily.co.kr/News/Read?newsId=01400566645676224&mediaCodeNo=257": {
+        "label": "무관",
+        "reason": "원·달러 환율 하락 원인 기사. 코스피 변동 원인이 아님",
+        "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+      },
+      "https://www.chosun.com/economy/money/2026/12/07/JPLRF33Y5NDJDNSLUHAW424CLI": {
+        "label": "원인 설명",
+        "reason": "반도체 대형주 쏠림, 환율 안정과 외국인 수급 영향 등 코스피 흐름의 배경을 진단",
+        "title": "5000선 유지할까? 코스피 심층 진단"
+      },
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4448230": {
+        "label": "무관",
+        "reason": "신조선가 지수 용어 설명",
+        "title": "[시사금융용어] 클락슨 신조선가 지수"
+      },
+      "https://www.ajunews.com/view/20261207113747221": {
+        "label": "무관",
+        "reason": "항공주 상승 이유. 코스피 지수 변동 원인이 아님",
+        "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승"
+      },
+      "https://biz.sbs.co.kr/article_hub/20000351167?division=NAVER": {
+        "label": "원인 설명",
+        "reason": "미국 기준금리 결정 등 이벤트 변수를 앞두고 밀렸다가 반등한 흐름을 서술",
+        "title": "5100 찍고 반등…코스피 상승 전환"
+      },
+      "https://www.upkoreanews.kr/news/articleView.html?idxno=101475": {
+        "label": "원인 설명",
+        "reason": "실적 전망, 외국인 수급, 환율을 앞으로의 코스피 변동 요인으로 서술",
+        "title": "[오늘 증시 전망] 코스피 5,200선 회복…외국인 매수세 이어질지가 12월..."
+      },
+      "http://www.choicenews.co.kr/news/articleView.html?idxno=173837": {
+        "label": "원인 설명",
+        "reason": "AI 우려와 FOMC 기대를 장중 코스피·대형주 움직임의 배경으로 서술",
+        "title": "AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'"
+      }
+    },
+    "rate-and-bank-stocks": {
+      "https://www.kukinews.com/article/view/kuk202612010085": {
+        "label": "사실만",
+        "reason": "기준금리 인상 뒤 은행 예금·대출 금리 조정 사실. 은행주 주가와의 관계 서술 없음",
+        "title": "은행권 예금금리 줄인상…농협銀, 주담대 금리 인하"
+      },
+      "https://www.sedaily.com/article/20123138?ref=naver": {
+        "label": "무관",
+        "reason": "비트코인 하락과 미국 금리 인상 악재",
+        "title": "AI·양자컴 보안 위협에 ‘비트코인’ 흔들…美 금리인상까지 겹악재"
+      },
+      "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8731383&ref=A": {
+        "label": "무관",
+        "reason": "미국 금리 인상이 환율·예대금리에 미칠 영향. 은행주 아님",
+        "title": "미 금리 인상 유력한데…워시 입에 주목해야 하는 이유는? [잇슈 머니]"
+      },
+      "https://www.ziksir.com/news/articleView.html?idxno=155925": {
+        "label": "무관",
+        "reason": "FOMC를 둘러싼 금리 인하·인상 시각차",
+        "title": "[이슈 직썰] 트럼프 \"금리 인하\" vs 월가 \"100% 인상\"…FOMC 정면충돌"
+      },
+      "https://www.econovill.com/news/articleView.html?idxno=759813": {
+        "label": "사실만",
+        "reason": "은행 예금금리 인상 사실. 은행주와의 관계 서술 없음",
+        "title": "은행권 예금금리 잇단 인상…연 4%대 상품 속속"
+      },
+      "https://www.sentv.co.kr/article/view/sentv202612020003": {
+        "label": "사실만",
+        "reason": "대출 금리 인하 사실. 은행주와의 관계 서술 없음",
+        "title": "NH농협은행, 내일부터 가계대출 금리 최대 0.35%p 인하"
+      }
+    },
+    "fx-and-prices": {
+      "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511471": {
+        "label": "무관",
+        "reason": "무디스 등 금융데이터 기업 주가",
+        "title": "금융·법률·기업 데이터에 돈 몰린다…무디스 상승에 국내 수혜주는?"
+      },
+      "https://www.edaily.co.kr/News/Read?newsId=01400566645676224&mediaCodeNo=257": {
+        "label": "사실만",
+        "reason": "환율 하락 요인 서술. 환율과 물가의 관계는 없음",
+        "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+      },
+      "https://www.ajunews.com/view/20261207113747221": {
+        "label": "무관",
+        "reason": "유가·환율 하락이 항공주에 주는 영향",
+        "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승"
+      },
+      "https://www.christiantoday.co.kr/news/379117": {
+        "label": "사실만",
+        "reason": "엔화·원달러 환율 수준. 물가와의 관계 없음",
+        "title": "일본 엔화 환율 800원대 위협...원달러 환율 1310원대, 엔저 어디까지"
+      },
+      "https://view.asiae.co.kr/article/2026120709595353096": {
+        "label": "사실만",
+        "reason": "해외투자가 환율 상승 압력이 된다는 사설. 물가와의 관계 없음",
+        "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라"
+      }
+    },
+    "chip-stocks-rise-reason": {
+      "https://www.widedaily.com/news/articleView.html?idxno=305669": {
+        "label": "사실만",
+        "reason": "실적 대비 주가 급락과 자사주 매입. 상승 이유 아님",
+        "title": "역대급 실적에도 주가 40~50% 급락…삼성전자·SK하이닉스 경영진, 자사..."
+      },
+      "https://www.ziksir.com/news/articleView.html?idxno=155928": {
+        "label": "원인 설명",
+        "reason": "엔비디아 관련 사법 리스크 완화를 반도체주 반등 이유로 서술",
+        "title": "반도체주 반등 시도…삼성전자·SK하이닉스 프리마켓서 동반 상승"
+      },
+      "http://www.kjdaily.com/article.php?aid=1796286823694368276": {
+        "label": "사실만",
+        "reason": "삼성전자·SK하이닉스 종가 등락률과 거래대금",
+        "title": "삼성전자 2.81%·SK하이닉스 3.56% 주가 상승 마감"
+      },
+      "https://www.newsway.co.kr/news/view?ud=2026120416234314757": {
+        "label": "원인 설명",
+        "reason": "반도체 업황 개선 기대로 오른 주가가 AI 수익성 우려로 급락한 배경 서술",
+        "title": "7거래일 상승 문턱서 급락한 코스피…AI 수익성 우려 재점화"
+      },
+      "https://www.topstarnews.net/news/articleView.html?idxno=16290052": {
+        "label": "원인 설명",
+        "reason": "환율 안정과 미국 반도체주 강세를 외국인 매수·상승 요인으로 서술",
+        "title": "코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍"
+      },
+      "https://www.jeonmae.co.kr/news/articleView.html?idxno=1318230": {
+        "label": "원인 설명",
+        "reason": "AI 투자심리 개선을 반도체 관련주 상승 이유로 서술",
+        "title": "[특징주] '반도체 소부장주' 삼성전기, AI 투심 개선 조짐 영향 '상승'"
+      }
+    },
+    "krw-usd-rise-reason": {
+      "https://www.goodkyung.com/news/articleView.html?idxno=294202": {
+        "label": "원인 설명",
+        "reason": "반도체 기업 달러 매도와 연준 긴축 경계감을 환율 움직임의 요인으로 서술",
+        "title": "[다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나"
+      },
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4448305": {
+        "label": "무관",
+        "reason": "일본 증시 시황",
+        "title": "일본 증시, 강세 출발…닛케이 1%대 상승"
+      },
+      "https://view.asiae.co.kr/article/2026120709595353096": {
+        "label": "원인 설명",
+        "reason": "해외 투자 확대에 따른 달러 수요를 환율 상승 압력으로 서술",
+        "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라"
+      },
+      "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511478": {
+        "label": "무관",
+        "reason": "미국 의료기술주 시황",
+        "title": "미국 의료기술주 강세… 루닛·뷰노 의료 AI 사업에도 기회 올까"
+      },
+      "https://www.newspim.com/news/view/20261203000032": {
+        "label": "사실만",
+        "reason": "달러 강세와 달러·엔 환율 수치. 원·달러 상승 이유 서술 없음",
+        "title": "[채권/외환] 미 국채 수익률 상승·달러 5거래일째 강세…유가 상승에 ..."
+      },
+      "https://www.ajunews.com/view/20261207113747221": {
+        "label": "무관",
+        "reason": "항공주 상승 이유. 환율 상승 원인이 아님",
+        "title": "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승"
+      },
+      "http://www.joseilbo.com/news/news_read.php?uid=581203&class=18&grp=": {
+        "label": "원인 설명",
+        "reason": "미국 고용 부진에 따른 긴축 우려 완화를 달러 약세·환율 움직임의 원인으로 서술",
+        "title": "원·달러 환율, 1318.2원…달러, 美 고용 부진에 하락"
+      },
+      "https://www.getnews.co.kr/news/articleView.html?idxno=889664": {
+        "label": "원인 설명",
+        "reason": "경상수지 흑자에 따른 하락 압력을 앞으로의 환율 요인으로 서술",
+        "title": "씨티 \"원-달러 환율 1270원까지 하락할 것\""
+      }
+    },
+    "foreign-net-selling-reason": {
+      "https://www.edaily.co.kr/News/Read?newsId=01400566645676224&mediaCodeNo=257": {
+        "label": "무관",
+        "reason": "환율 하락 기사. 외국인 자금 이탈은 언급만 함",
+        "title": "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+      },
+      "https://www.thefairnews.co.kr/news/articleView.html?idxno=96594": {
+        "label": "원인 설명",
+        "reason": "환율 진정 여부를 외국인 수급의 조건으로 서술",
+        "title": "[심층분석] 단기 매물 소화 거치는 국내 증시…연말·내년 코스피 향방..."
+      },
+      "https://www.thefairnews.co.kr/news/articleView.html?idxno=96597": {
+        "label": "원인 설명",
+        "reason": "원·달러 환율 안정 여부가 외국인 수급 향방을 가른다고 서술",
+        "title": "[더페어 돋보기] 단기 매물 소화 거치는 국내 증시…12월 FOMC·반도체 실..."
+      },
+      "https://news.einfomax.co.kr/news/articleView.html?idxno=4448305": {
+        "label": "무관",
+        "reason": "일본 증시 시황",
+        "title": "일본 증시, 강세 출발…닛케이 1%대 상승"
+      },
+      "https://view.asiae.co.kr/article/2026120709595353096": {
+        "label": "무관",
+        "reason": "환율 대책 사설. 외국인 순매도 이유 아님",
+        "title": "[사설]'개인투자자 美 투자확대' 상수로 놓고 환율 대책 새로 수립하라"
+      },
+      "https://www.newstnt.com/news/articleView.html?idxno=732668": {
+        "label": "사실만",
+        "reason": "창구별 외국인·기관 순매수 종목 나열. 순매도 이유 서술 없음",
+        "title": "[특징주] 외국인 'HMM·삼성전자', 기관 '보안·인증주' 집중"
+      },
+      "https://www.upkoreanews.kr/news/articleView.html?idxno=101554": {
+        "label": "사실만",
+        "reason": "외국인 매수에 따른 상승 사실. 순매도가 이어지는 이유가 아님",
+        "title": "[오늘 증시 전망] 코스피 5,500선 회복…6거래일 연속 상승에 외국인 수..."
+      }
+    },
+    "treasury-yield-move-background": {
+      "https://www.jemin.com/news/articleView.html?idxno=849894": {
+        "label": "사실만",
+        "reason": "미국 국채 수익률 수치와 연준 주목. 국내 국채 금리 배경 서술 없음",
+        "title": "美 국채금리 움직임에 월가 촉각…12월 연준 통화정책 향방 주목"
+      },
+      "https://www.g-enews.com/view.php?ud=202612062233557170e7e8286d56_1": {
+        "label": "무관",
+        "reason": "일본은행 금리 인상",
+        "title": "日銀, 금리 1.5% 인상 추진…37년 만에 연 3회 긴축"
+      },
+      "https://www.segye.com/newsView/20261206508122?OutUrl=naver": {
+        "label": "무관",
+        "reason": "한국 정책금리 판단 칼럼. 국채 금리 움직임 아님",
+        "title": "[김정식칼럼] 금리정책의 딜레마"
+      },
+      "https://www.kizmom.com/news/articleView.html?idxno=114449": {
+        "label": "무관",
+        "reason": "트럼프의 금리 인하 요구와 금리 선물 반영",
+        "title": "트럼프는 대문자로 \"시간 없다\"…시장은 금리 인상에 100% 베팅"
+      },
+      "https://www.ziksir.com/news/articleView.html?idxno=155800": {
+        "label": "원인 설명",
+        "reason": "미국 국채금리 상승이 국내 채권시장으로 전이되는 경로 서술",
+        "title": "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ..."
+      }
+    }
+  },
+  "review": {
+    "date": "2026-12-07",
+    "scope": "kospi-weekly-cause Before 상위 5건",
+    "result": "5건 모두 라벨 유지. 앞으로의 변동 요인도 원인 설명으로 본다는 기준 추가"
+  }
+}
