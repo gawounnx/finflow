@@ -27,7 +27,7 @@ SINK_COLUMNS = {
     "jsonPayload": (
         "STRUCT(log_type VARCHAR, message VARCHAR, event_type VARCHAR, session_id VARCHAR, "
         "page VARCHAR, properties STRUCT(app VARCHAR, question_length DOUBLE, "
-        "seconds_since_interaction DOUBLE), occurred_at VARCHAR, automated BOOLEAN)"
+        "seconds_since_interaction DOUBLE), occurred_at VARCHAR, automated BOOLEAN, internal_device BOOLEAN)"
     ),
 }
 BACKFILL_COLUMNS = {

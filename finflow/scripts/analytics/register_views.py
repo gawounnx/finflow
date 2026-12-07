@@ -124,6 +124,7 @@ def _bigquery_schemas():
             ]),
             field("occurred_at", "STRING"),
             field("automated", "BOOLEAN"),
+            field("internal_device", "BOOLEAN"),
         ]),
     ]
     backfill = [

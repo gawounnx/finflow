@@ -85,13 +85,16 @@ def _ensure_worker() -> None:
             _worker.start()
 
 
-def log_event_line(payload: dict[str, Any], *, automated: bool = False) -> dict[str, Any]:
+def log_event_line(
+    payload: dict[str, Any], *, automated: bool = False, internal_device: bool = False
+) -> dict[str, Any]:
     """이벤트를 Cloud Logging이 구조화 로그로 읽는 JSON 한 줄로 출력하고 그 내용을 반환한다."""
     record = {
         "log_type": EVENT_LOG_TYPE,
         "message": f"[이벤트] {payload['event_type']}",
         **payload,
         "automated": automated,
+        "internal_device": internal_device,
     }
     print(json.dumps(record, ensure_ascii=False), flush=True)
     return record
@@ -104,11 +107,14 @@ def send_event(
     properties: dict[str, Any] | None = None,
     *,
     automated: bool = False,
+    internal_device: bool = False,
 ) -> bool:
     """이벤트를 로그 한 줄로 남기고 수집 서버 전송 대기열에 넣는다.
 
     automated는 헤드리스 브라우저 같은 자동화 접속이면 True다. 로그 줄에만 남겨
     방문 집계에서 뺄 수 있게 하고, 수집 서버로 보내는 형식은 바꾸지 않는다.
+    internal_device는 운영자 본인의 기기로 표시한 브라우저면 True다(src/internal_device.py).
+    automated와 같이 로그 줄에만 남긴다.
     대기열에 넣었으면 True, 대기열이 가득 차 버렸으면 False(로그 줄은 그래도 남는다).
     """
 
@@ -120,7 +126,7 @@ def send_event(
         "occurred_at": datetime.now(timezone.utc).isoformat(),
     }
 
-    log_event_line(payload, automated=automated)
+    log_event_line(payload, automated=automated, internal_device=internal_device)
 
     try:
         _pending.put_nowait(payload)

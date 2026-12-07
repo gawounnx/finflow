@@ -9,7 +9,8 @@
     "s7-sink-automated": "싱크, automated=true → 제외",
     "s8-sink-midnight": "UTC 12-06 15:30 = KST 12-07 00:30. KST 날짜로 센다",
     "other-log": "log_type이 다른 줄은 무시",
-    "s9-backfill-after-sink-start": "싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 싱크에 없으므로 센다"
+    "s9-backfill-after-sink-start": "싱크가 받기 시작한 뒤에도 옛 형식으로만 남은 이벤트(새 코드가 아직 없는 리비전). 싱크에 없으므로 센다",
+    "s10-sink-internal-device": "싱크, 운영자 본인 기기(internal_device=true) → 제외. internal_device가 없는 옛 줄은 FALSE로 본다"
   },
   "sink": [
     {
@@ -284,6 +285,50 @@
         "occurred_at": "2026-12-07T00:11:00+00:00",
         "automated": false
       }
+    },
+    {
+      "insertId": "sample-10-1",
+      "timestamp": "2026-12-07T01:00:00Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r3"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] page_view",
+        "event_type": "page_view",
+        "session_id": "s10-sink-internal-device",
+        "page": "finflow-home",
+        "properties": {
+          "app": "finflow"
+        },
+        "occurred_at": "2026-12-07T01:00:00+00:00",
+        "automated": false,
+        "internal_device": true
+      }
+    },
+    {
+      "insertId": "sample-10-2",
+      "timestamp": "2026-12-07T01:00:30Z",
+      "resource": {
+        "labels": {
+          "revision_name": "finflow-app-r3"
+        }
+      },
+      "jsonPayload": {
+        "log_type": "finflow_event",
+        "message": "[이벤트] record_search",
+        "event_type": "record_search",
+        "session_id": "s10-sink-internal-device",
+        "page": "finflow-search",
+        "properties": {
+          "question_length": 8.0
+        },
+        "occurred_at": "2026-12-07T01:00:30+00:00",
+        "automated": false,
+        "internal_device": true
+      }
     }
   ],
   "backfill": [
@@ -440,9 +485,14 @@
         "dwell_seconds": 0,
         "questions": 0,
         "internal": false
+      },
+      "s10-sink-internal-device": {
+        "dwell_seconds": 30,
+        "questions": 1,
+        "internal": true
       }
     },
-    "event_count": 15,
+    "event_count": 17,
     "question_length": {
       "s1-backfill-question": 9,
       "s5-sink-question": 14

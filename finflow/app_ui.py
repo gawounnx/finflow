@@ -29,7 +29,7 @@ from src.pipeline_status import (
     evaluate_pipeline,
     format_kst,
 )
-from src import request_timing, startup_timing
+from src import internal_device, request_timing, startup_timing
 from src.rag import ask_finflow
 from src.suggestions import SUGGESTED_QUESTIONS
 from utils.event_logger import send_event
@@ -523,7 +523,7 @@ def choose_suggestion(index: int) -> None:
     send_event(
         event_type="suggestion_click",
         session_id=st.session_state.session_id,
-        automated=is_automated_session(),
+        **visit_flags(),
         page="finflow-search",
         properties={
             "suggestion_index": index,
@@ -1077,7 +1077,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
             send_event(
                 event_type="record_search",
                 session_id=st.session_state.session_id,
-                automated=is_automated_session(),
+                **visit_flags(),
                 page="finflow-search",
                 properties={
                     "question_length": len(cleaned_question),
@@ -1154,7 +1154,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 send_event(
                     event_type="data_loaded",
                     session_id=st.session_state.session_id,
-                    automated=is_automated_session(),
+                    **visit_flags(),
                     page="finflow-search",
                     properties={
                         "question_length": len(cleaned_question),
@@ -1177,7 +1177,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 send_event(
                     event_type="client_error",
                     session_id=st.session_state.session_id,
-                    automated=is_automated_session(),
+                    **visit_flags(),
                     page="finflow-search",
                     properties={
                         "question_length": len(cleaned_question),
@@ -1253,6 +1253,45 @@ def is_automated_session() -> bool:
     return st.session_state.automated_client
 
 
+def is_internal_device() -> bool:
+    """운영자 본인의 기기인지 세션마다 한 번만 판정한다(src/internal_device.py).
+
+    비밀 파라미터로 들어왔거나, 이전에 그렇게 들어와 쿠키가 남은 브라우저면 True다.
+    파라미터는 판정 뒤 주소창에서 지운다(화면 공유·방문 기록에 키가 남지 않게).
+    """
+    if "internal_device" not in st.session_state:
+        key = internal_device.get_internal_key()
+        param = st.query_params.get(internal_device.INTERNAL_QUERY_PARAM)
+        try:
+            cookies = st.context.cookies
+        except Exception:  # 쿠키를 읽을 수 없는 실행 환경(테스트 등)
+            cookies = None
+        internal, newly_marked = internal_device.classify(param=param, cookies=cookies, key=key)
+        st.session_state.internal_device = internal
+        st.session_state.internal_device_newly_marked = newly_marked
+        if param is not None:
+            del st.query_params[internal_device.INTERNAL_QUERY_PARAM]
+    return st.session_state.internal_device
+
+
+def visit_flags() -> dict[str, bool]:
+    """이벤트마다 남기는 방문 집계 제외용 표시."""
+    return {"automated": is_automated_session(), "internal_device": is_internal_device()}
+
+
+def remember_internal_device() -> None:
+    """내부 기기면 세션마다 한 번 쿠키를 다시 써서 기간을 늘린다. 처음 표시할 때는 알려 준다."""
+    if not is_internal_device() or st.session_state.get("internal_cookie_written"):
+        return
+    key = internal_device.get_internal_key()
+    if key is None:
+        return
+    st.html(internal_device.set_cookie_script(key), unsafe_allow_javascript=True)
+    st.session_state.internal_cookie_written = True
+    if st.session_state.get("internal_device_newly_marked"):
+        st.toast("이 브라우저를 내부 기기로 기억했어요. 이후 접속은 방문 집계에서 빠집니다.")
+
+
 def heartbeat_idle_seconds(last_interaction: float | None, now: float) -> float | None:
     """heartbeat를 남길 때면 마지막 조작 후 지난 초를, 아니면 None을 반환한다.
 
@@ -1280,7 +1319,7 @@ def send_heartbeat() -> None:
     send_event(
         event_type="heartbeat",
         session_id=st.session_state.session_id,
-        automated=is_automated_session(),
+        **visit_flags(),
         page="finflow",
         properties={"seconds_since_interaction": round(idle_seconds)},
     )
@@ -1316,7 +1355,7 @@ def main(*, preview: bool = False) -> None:
         send_event(
             event_type="page_view",
             session_id=st.session_state.session_id,
-            automated=is_automated_session(),
+            **visit_flags(),
             page="finflow-home",
             properties={
                 "app": "finflow",
@@ -1345,6 +1384,9 @@ def main(*, preview: bool = False) -> None:
 
     if not preview:
         send_heartbeat()
+
+    # 화면을 다 그린 뒤 맨 아래에 둔다(쿠키를 쓰는 빈 요소라 위쪽 배치를 밀지 않게).
+    remember_internal_device()
 
     startup_timing.record_once("first_render_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
     startup_timing.report_once()
