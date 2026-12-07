@@ -3,10 +3,20 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 
 import pytest
 
-from scripts.rag.cause_grounding import cause_questions, judge, parse_judgement, score
+from scripts.rag.cause_grounding import (
+    cause_questions,
+    judge,
+    load_runs,
+    missing_runs,
+    parse_judgement,
+    run,
+    score,
+    write_json,
+)
 from src.prompt import CAUSE_QUESTION_RULES, build_rag_prompt
 
 
@@ -71,3 +81,65 @@ def test_judge_records_error_after_two_bad_responses():
 
     assert judged["judged"][0]["verdict"] is None
     assert score(judged)["judge_errors"] == 1
+
+
+AS_OF = datetime.fromisoformat("2026-12-07T12:03:35+09:00")
+VERDICT = json.dumps({"claims": [{"sentence": "s", "type": "news"}], "states_insufficient": False})
+
+
+def test_missing_runs_skips_saved_answers():
+    saved = {"runs": [{"question": "q1", "attempt": 1}, {"question": "q1", "attempt": 2}]}
+
+    assert missing_runs(saved, ["q1", "q2"], 2) == [("q2", 1), ("q2", 2)]
+    assert missing_runs(saved, ["q1"], 3) == [("q1", 3)]
+
+
+def test_run_reuses_saved_answers_without_generating(tmp_path):
+    out = tmp_path / "runs.json"
+    write_json(out, {"as_of": AS_OF.isoformat(), "repeats": 1, "runs": [row("저장된 답변")]})
+
+    # 새로 만들 답변이 없으면 색인도 열지 않는다(없는 경로를 줘도 된다).
+    result = run(tmp_path / "no-chroma", tmp_path / "analysis.json",
+                 ["외국인 순매도가 이어지는 이유"], 1, AS_OF, out)
+
+    assert [r["answer"] for r in result["runs"]] == ["저장된 답변"]
+    assert not (tmp_path / "analysis.json").exists()
+
+
+def test_load_runs_refuses_other_as_of(tmp_path):
+    out = tmp_path / "runs.json"
+    write_json(out, {"as_of": "2026-12-01T00:00:00+09:00", "repeats": 1, "runs": []})
+
+    with pytest.raises(ValueError):
+        load_runs(out, AS_OF, 1)
+
+
+def test_judge_refuses_file_without_sources():
+    judged_like = {"as_of": "x", "runs": [{"question": "q", "attempt": 1, "answer": "a"}]}
+
+    with pytest.raises(ValueError, match="근거 자료"):
+        judge(judged_like, lambda prompt: VERDICT)
+
+
+def test_judge_reuses_previous_verdicts_and_retries_only_failures():
+    runs = {"as_of": "x", "runs": [row("a"), {**row("b"), "attempt": 2}, {**row("c"), "attempt": 3}]}
+    previous = judge(runs, lambda prompt: VERDICT)
+    previous["judged"][1]["verdict"] = None  # 2회차는 분류 실패였다고 치자
+    runs["runs"][2]["answer"] = "c가 바뀜"     # 3회차는 답변이 달라졌다
+
+    calls = []
+    again = judge(runs, lambda prompt: calls.append(prompt) or VERDICT, previous)
+
+    assert len(calls) == 2
+    assert again["judged"][0] is previous["judged"][0]
+    assert all(r["verdict"] is not None for r in again["judged"])
+
+
+def test_judge_does_not_reuse_other_judge_version():
+    runs = {"as_of": "x", "runs": [row("a")]}
+    previous = {**judge(runs, lambda prompt: VERDICT), "judge_version": "old"}
+
+    calls = []
+    judge(runs, lambda prompt: calls.append(prompt) or VERDICT, previous)
+
+    assert len(calls) == 1

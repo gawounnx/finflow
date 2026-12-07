@@ -9,6 +9,7 @@
 - 기준 시각: `2026-12-07T18:30:00+09:00`
 - 질문 분석: [analysis.json](analysis.json) (이번에 새로 받음)
 - 답변과 분류: [judged.json](judged.json). 분류기 응답 형식 오류 2건(코스피 2·3회)은 같은 답변으로 다시 분류했다.
+- 답변 원본(근거 자료 포함): [runs.json](runs.json)
 
 | 예시 | 근거 없는 단정이 있는 답변 | 일반론으로 구분한 문장 | 답변당 뉴스 근거 원인 문장 | 근거 부족을 밝힘 |
 | --- | ---: | ---: | ---: | ---: |
@@ -33,6 +34,7 @@
 환율 예시와 같이 방향이 없는 문장으로 바꿨다. 같은 색인, 같은 기준 시각에서 3회 돌렸다.
 - 질문 분석: [analysis.json](analysis.json)에 더함
 - 답변과 분류: [judged-chip-moved.json](judged-chip-moved.json), [summary-chip-moved.json](summary-chip-moved.json)
+- 답변 원본(근거 자료 포함): [runs-chip-moved.json](runs-chip-moved.json)
 
 | 예시 | 근거 없는 단정이 있는 답변 | 일반론으로 구분한 문장 | 답변당 뉴스 근거 원인 문장 | 근거 부족을 밝힘 |
 | --- | ---: | ---: | ---: | ---: |

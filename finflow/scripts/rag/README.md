@@ -58,10 +58,15 @@ python -m scripts.rag.cause_eval score --ranking ranking.json --labels labels.js
 원인 질문의 답변이 금융용어 설명의 일반론을 이번 일의 원인처럼 단정하는지 잰다.
 
 ```sh
-python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 > runs.json   # 답변 생성 (Gemini)
-python -m scripts.rag.cause_grounding judge --runs runs.json > judged.json                                         # 원인 문장 분류 (Gemini)
+python -m scripts.rag.cause_grounding run --chroma <고정 색인> --analysis analysis.json --repeats 3 --out runs.json   # 답변 생성 (Gemini)
+python -m scripts.rag.cause_grounding judge --runs runs.json --out judged.json                                       # 원인 문장 분류 (Gemini)
 python -m scripts.rag.cause_grounding score --judged judged.json > summary.json
 ```
+
+- 답변은 `runs.json`에 하나 만들 때마다 저장한다. 같은 파일로 `run`을 다시 실행하면 이미 있는 (질문, 회차)는 건너뛰고 빠진 답변만 만든다. 기준 시각(`--as-of`)이 다른 파일과는 섞지 않는다.
+- 분류만 다시 돌릴 때는 `judge`만 실행한다. 답변은 새로 만들지 않는다.
+  - `--reuse judged.json`을 주면, 같은 분류 기준(`judge_version`)으로 같은 답변을 분류에 성공한 항목은 그대로 쓰고 나머지만 다시 분류한다.
+  - 분류 결과 파일에는 근거 자료가 없어서 `--runs`로 쓸 수 없다. 그래서 기록 폴더에는 `runs*.json`을 함께 남긴다.
 
 - 원인 문장마다 `news`(뉴스에 있음) / `general`(일반론임을 밝힘) / `unsupported`(근거 없는 단정)로 나눈다.
 - 뉴스에 원인이 있는 질문(예: 이번 주 코스피 변동 원인)은 뉴스 근거 원인 문장이 줄지 않는지 함께 본다.
