@@ -35,6 +35,21 @@ HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False python -m scripts.rag.replay_news --
 HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False python -m pytest tests
 ```
 
+## 시장 원인 질문: 근거가 원인을 설명하는가 (#86)
+
+"이번 주 코스피 변동 원인"처럼 변동의 원인을 묻는 질문은 [별도 세트](evaluation_cases_market_cause.json)로 잰다. 기존 18문항 파일에 넣지 않은 이유는 위 오프라인 재생 기록이 그 파일의 해시를 확인하기 때문이다.
+
+```sh
+python -m scripts.rag.cause_eval queries > queries.json                          # 검색어 생성 (Gemini)
+python -m scripts.rag.cause_eval retrieve --chroma <고정 색인> --queries queries.json > ranking.json
+python -m scripts.rag.cause_eval score --ranking ranking.json --labels labels.json > summary.json
+```
+
+- 상위 뉴스 근거마다 `원인 설명` / `사실만` / `무관` 라벨을 붙인다. 라벨은 질문마다 따로다. 같은 기사도 질문에 따라 원인 설명이기도 하고 무관하기도 하다.
+- 지표: 상위 3·5건 중 원인 설명 비율, Hit@3(상위 3건에 원인 설명이 하나라도 있는 질문 수), 숫자만 다른 템플릿 중복 수, 매체 도메인 분포.
+- 검색 순위를 바꾸는 PR은 같은 색인 사본, 같은 검색어, 같은 기준 시각으로 `retrieve`를 다시 돌려 After를 만든다. 새로 올라온 기사는 `score`가 라벨 없음으로 알려 준다. 라벨을 더한 뒤 다시 계산한다.
+- Before: [2026-12-07 보고서](evaluation_results/2026-12-07-market-cause-before/report.md)
+
 ## 기록된 검증 범위
 
 | 검증 | 결과 |
