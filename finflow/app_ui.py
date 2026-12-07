@@ -1399,7 +1399,9 @@ def main(*, preview: bool = False) -> None:
         page_title="FinFlow",
         page_icon=":material/insights:",
         layout="wide",
-        initial_sidebar_state="auto",
+        # 폰을 가로로 돌리면(약 844px) 펼친 사이드바가 예시 질문을 화면 밖으로 민다(#84).
+        # 메뉴는 왼쪽 위 버튼으로 연다.
+        initial_sidebar_state="collapsed",
     )
 
     load_css()

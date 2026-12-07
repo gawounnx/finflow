@@ -32,8 +32,9 @@
   display: none;
 }
 
+/* 사이드바 열기 버튼이 있는 상단 막대. 투명하면 스크롤된 본문 글자 위에 버튼이 겹친다(#84). */
 [data-testid='stHeader'] {
-  background: transparent;
+  background: var(--ff-bg);
 }
 
 [data-testid='stMainBlockContainer'] {
@@ -455,6 +456,14 @@ section[data-testid='stSidebar'] label[data-testid='stRadioOption'][data-selecte
   color: var(--ff-blue) !important;
 }
 
+/* 한 줄 제목 링크는 23px 높이라 손가락으로 누르기 어렵다. 위아래로 누를 수 있는 영역만
+   44px 이상으로 넓히고, 음수 여백으로 배치는 그대로 둔다(#84). */
+.ff-news-list a.ff-news-title {
+  display: inline-block;
+  margin: -11px 0;
+  padding: 11px 0;
+}
+
 .ff-badge {
   padding: 2px 6px;
   border-radius: 6px;
@@ -521,6 +530,20 @@ section[data-testid='stSidebar'] label[data-testid='stRadioOption'][data-selecte
 
 [data-testid='stAlert'] {
   border-radius: var(--ff-radius-control);
+}
+
+/* ---------- 터치 화면: 누르는 대상은 44px 이상(#84) ---------- */
+
+@media (pointer: coarse) {
+  .st-key-suggestions button {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  /* Streamlit 1.68의 탭은 button이 아니라 div[role=tab]이다. */
+  [data-testid='stTabs'] [role='tab'] {
+    min-height: 44px;
+  }
 }
 
 /* ---------- 좁은 화면 ---------- */
