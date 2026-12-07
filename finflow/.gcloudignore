@@ -14,6 +14,9 @@ airflow/**
 data/*
 !data/chroma/
 !data/chroma/**
+!data/rate_decisions/
+data/rate_decisions/*
+!data/rate_decisions/cards.json
 
 __pycache__
 **/__pycache__/**
