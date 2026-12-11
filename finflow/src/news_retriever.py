@@ -211,6 +211,20 @@ TITLE_TAGS = re.compile(r"^\s*(?:\[[^\]]*\]\s*)+")
 
 # "원·달러"는 하나의 대상이다. 나누면 "달러"만으로 해외 주가 기사(목표주가 ○○달러)도 대상으로 잡힌다.
 KRW_USD = re.compile(r"원\s*[·ㆍ/\-]?\s*달러")
+RELATION_QUESTION = re.compile(
+    r"(?:[가-힣·0-9]+\s+){0,2}[가-힣·0-9]+(?:와|과)\s+"
+    r"(?:[가-힣·0-9]+\s+){0,2}[가-힣·0-9]+(?:의\s+관계)?"
+    r"|[가-힣·0-9 ]{2,36}에\s+미치는\s+영향"
+)
+RELATION_CAUSAL_LINK = re.compile(
+    r"때문|여파|영향을? (?:받|받아|주|끼치|미치)|에 따른|면서|에 따라|"
+    r"으로 인해|에 힘입|을 초래|를 초래|을 유발|를 유발|"
+    r"(?:압력|부담)을? (?:가했|높였|줄였)|을? 뒷받침|(?:원인|배경)(?:은|으로|이다)"
+)
+RELATION_SENTENCES = re.compile(r"[\n!?]+|(?<!\d)\.(?=\s|$)|\.(?=\s+[가-힣])")
+RELATION_CHANGE = re.compile(r"(?:상승|하락|인상|인하|급등|급락|변동|증가|감소)(?=와|과|\s|$)")
+RELATION_RERANK_LIMIT = 10
+RELATION_MIN_SIMILARITY = 0.45
 
 
 def _normalize_cause_text(text: str) -> str:
@@ -229,6 +243,26 @@ def cause_subject_terms(question: str) -> list[str]:
         keyword for keyword in extract_query_keywords(_normalize_cause_text(question))
         if keyword not in CAUSE_SUBJECT_STOPWORDS
     ]
+
+
+def relation_search(query: str, question: str) -> tuple[str, list[str]]:
+    """짧은 관계 질문에 한해 원인·결과가 함께 있는 검색어를 사용한다."""
+    text = question.strip().rstrip("?")
+    if not RELATION_QUESTION.fullmatch(text):
+        return query, []
+    if "영향" not in text and "관계" not in text and not RELATION_CHANGE.search(text):
+        return query, []
+
+    subjects = cause_subject_terms(text)
+    if len(subjects) != 2 or subjects[0] in subjects[1] or subjects[1] in subjects[0]:
+        return query, []
+
+    keywords = re.sub(r"(?<=[가-힣])(?:와|과|의|에)(?=\s)", "", text)
+    if "영향" not in keywords and "관계" not in keywords:
+        keywords += " 영향"
+    if has_recency_intent(query) and not has_recency_intent(keywords):
+        keywords = "최근 " + keywords
+    return keywords, subjects
 
 
 def is_list_article(title: str, summary: str = "") -> bool:
@@ -250,6 +284,45 @@ def title_topic(title: str) -> str:
     text = TITLE_TAGS.sub("", title)
     head, comma, _ = text.partition(",")
     return head if comma and len(head.strip()) <= TITLE_TOPIC_MAX_CHARS else text
+
+
+def rerank_relation_articles(
+    articles: list[dict[str, Any]], question: str, subjects: list[str],
+) -> list[dict[str, Any]]:
+    """승격은 결과가 제목 주제에 있고 본문이 두 대상을 연결하는 기사 한 건으로 제한한다."""
+    cause, outcome = subjects
+    passages: list[str] = []
+    positions: list[int] = []
+    for index, article in enumerate(articles[:RELATION_RERANK_LIMIT]):
+        title = str(article.get("title") or "")
+        summary = str(article.get("summary") or "")[:700]
+        if outcome not in _normalize_cause_text(title_topic(title)) or is_list_article(title, summary):
+            continue
+        _, marker, body = summary.partition("뉴스 내용:")
+        for sentence in RELATION_SENTENCES.split(body if marker else summary):
+            normalized = _normalize_cause_text(sentence)
+            if any(
+                cause in normalized[:link.start()] and outcome in normalized[link.end():]
+                for link in RELATION_CAUSAL_LINK.finditer(normalized)
+            ):
+                if index == 0:
+                    return articles
+                positions.append(index)
+                passages.append(sentence.strip())
+
+    if not passages:
+        return articles
+
+    vectors = load_embedding_model().encode([question, *passages])
+    similarities = vectors[1:] @ vectors[0]
+    promoted = next(
+        (index for index, score in zip(positions, similarities, strict=True) if score >= RELATION_MIN_SIMILARITY),
+        None,
+    )
+    if promoted is None:
+        return articles
+
+    return [articles[promoted], *articles[:promoted], *articles[promoted + 1:]]
 
 
 def cause_adjustment(title: str, summary: str, subject_terms: list[str]) -> float:
@@ -950,6 +1023,11 @@ def search_financial_news(
             "top_k는 1 이상이어야 합니다."
         )
 
+    search_days = infer_search_days(clean_query)
+    if prefer_recent is None:
+        prefer_recent = has_recency_intent(clean_query)
+    clean_query, relation_subjects = relation_search(clean_query, original_query or "")
+
     articles = load_news_articles(
         news_path
     )
@@ -964,9 +1042,6 @@ def search_financial_news(
         clean_query
     )
 
-    search_days = infer_search_days(
-        clean_query
-    )
     priority_article_ids = (
         find_event_evidence(articles, original_query, search_days)
         if original_query else frozenset()
@@ -983,9 +1058,6 @@ def search_financial_news(
         candidate_count=VECTOR_CANDIDATE_COUNT,
         priority_article_ids=priority_article_ids,
     )
-
-    if prefer_recent is None:
-        prefer_recent = has_recency_intent(clean_query)
 
     if prefer_recent:
         # 키워드 점수 순 후보만으로는 새 기사가 빠질 수 있어 최신순 후보를 더한다.
@@ -1270,6 +1342,8 @@ def search_financial_news(
         article for article in scored_articles
         if article["article_id"] not in selected_ids
     ]
+    if relation_subjects and not evidence:
+        remaining = rerank_relation_articles(remaining, str(original_query), relation_subjects)
     return (evidence + remaining)[:top_k]
 
 
