@@ -11,9 +11,15 @@ COPY requirements.txt ./
 # 뉴스 임베딩은 앱 검색과 같은 코드로 PyTorch 없이 계산한다(src/static_embedding.py).
 RUN pip install --no-cache-dir -r requirements.txt
 
+# 검색 임베딩 모델(약 16 MB)을 빌드할 때 받아 두어 앱과 같은 오프라인 모델을 사용한다.
+ENV HF_HOME=/app/.cache/huggingface
 COPY src/__init__.py src/static_embedding.py ./src/
-# 마지막 단계(scripts/checks/check_suggestion_evidence.py)가 쓰는 모듈: 첫 화면 예시 질문과 뉴스 색인 읽기.
-COPY src/news_retriever.py src/suggestions.py ./src/
+RUN python -c "from src.static_embedding import download_model; \
+print(download_model('kekeappa/kor-static-embedding-128'))"
+ENV HF_HUB_OFFLINE=1
+
+# 앱(Dockerfile.app)과 동일한 src 전체를 복사해 예시 답변 사전 생성과 pipeline_version을 일치시킨다.
+COPY src ./src
 COPY scripts ./scripts
 
 CMD ["python", "scripts/pipelines/run_news_pipeline.py"]

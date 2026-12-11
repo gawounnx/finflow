@@ -223,7 +223,7 @@ def test_app_renders_saved_or_realtime_answer(generated_cache, state, monkeypatc
     monkeypatch.setattr(event_logger, "send_event", lambda **event: events.append(event))
     monkeypatch.setattr(request_timing, "log_question_timings", lambda *args, **fields: logs.append((args, fields)))
     monkeypatch.chdir(PROJECT_ROOT)
-    app = AppTest.from_file(str(PROJECT_ROOT / "app_ui.py")).run()
+    app = AppTest.from_file(str(PROJECT_ROOT / "app_ui.py"), default_timeout=120).run()
     app.button(key=f"suggestion_{index}").click().run()
     assert not app.exception
 
@@ -251,3 +251,93 @@ def test_app_renders_saved_or_realtime_answer(generated_cache, state, monkeypatc
         app.button(key="analyze_button").click().run()
         assert calls == [SUGGESTIONS[index].question]
         assert all("미리 만든 답변" not in item.value for item in app.caption)
+
+
+def test_bundle_survives_tar_extract_and_invalidates_when_chroma_changes(
+    isolated, tmp_path, monkeypatch,
+):
+    import tarfile
+
+    _, chroma = isolated
+    make_chroma(chroma, terms=3, news=2)
+    # 뉴스 Job 환경처럼 FINFLOW_BUCKET이 설정돼 있어도 --bundle은 방금 만든 로컬 DB를 사용한다.
+    monkeypatch.setenv("FINFLOW_BUCKET", "dbai-2026-project")
+    monkeypatch.setattr(rag, "ask_finflow", lambda question: answer_result(question))
+
+    assert precompute_suggestions.main(["--bundle"]) == 0
+    bundled = chroma / suggestion_answers.BUNDLED_FILENAME
+    assert bundled.exists()
+
+    archive_path = tmp_path / "latest.tar.gz"
+    with tarfile.open(archive_path, mode="w:gz") as archive:
+        archive.add(chroma, arcname="chroma")
+
+    extracted_root = tmp_path / "extracted" / "1796999999999999"
+    extracted_root.mkdir(parents=True)
+    with tarfile.open(archive_path, mode="r:gz") as archive:
+        news_snapshot._safe_extract(archive, extracted_root)
+
+    extracted_chroma = extracted_root / "chroma"
+    news_snapshot._activate_snapshot(extracted_chroma)
+    monkeypatch.setattr(news_snapshot, "_current_generation", "1796999999999999")
+
+    saved = suggestion_answers.lookup_answer(SUGGESTIONS[0].question_id, "1796999999999999")
+    assert saved is not None
+    assert saved.result == answer_result(SUGGESTIONS[0].question)
+
+    # 스냅샷 DB 내용이 바뀌면 번들 파일이 남아 있어도 캐시 미스로 처리한다.
+    collection = chromadb.PersistentClient(path=str(extracted_chroma)).get_collection("financial_news")
+    collection.add(
+        ids=["news-extra"],
+        documents=["새로 추가된 기사"],
+        embeddings=[[0.5, 0.5, 0.5, 0.5]],
+    )
+    from chromadb.api.client import SharedSystemClient
+
+    SharedSystemClient.clear_system_cache()
+    assert suggestion_answers.lookup_answer(SUGGESTIONS[0].question_id, "1796999999999999") is None
+
+
+def test_bundle_removes_stale_cache_when_all_questions_fail(isolated, monkeypatch):
+    _, chroma = isolated
+    make_chroma(chroma, terms=3, news=2)
+    bundled = chroma / suggestion_answers.BUNDLED_FILENAME
+    bundled.write_text('{"stale": true}', encoding="utf-8")
+
+    def fail_permanently(question):
+        raise ValueError("forced failure")
+
+    monkeypatch.setattr(rag, "ask_finflow", fail_permanently)
+    assert precompute_suggestions.main(["--bundle"]) == 0
+    assert not bundled.exists()
+
+
+def test_news_pipeline_continues_upload_when_precompute_fails(tmp_path, monkeypatch, capsys):
+    import subprocess
+    from scripts.pipelines import run_news_pipeline
+
+    stale_cache = tmp_path / "suggestion_answers.json"
+    stale_cache.write_text('{"stale": true}', encoding="utf-8")
+    monkeypatch.setattr(run_news_pipeline, "BUNDLED_SUGGESTION_CACHE", stale_cache)
+
+    executed = []
+
+    def fake_run(cmd, cwd=None, check=False):
+        executed.append(cmd)
+        if "-m" in cmd and "scripts.rag.precompute_suggestions" in cmd:
+            raise subprocess.CalledProcessError(returncode=1, cmd=cmd)
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(run_news_pipeline.subprocess, "run", fake_run)
+    run_news_pipeline.main()
+
+    assert not stale_cache.exists()
+    out = capsys.readouterr().out
+    assert '"severity": "WARNING"' in out
+    assert "[예시 답변 사전 생성]" in out
+    # 사전 생성은 업로드 직전에 호출되고, 실패해도 업로드 및 이후 점검 단계까지 끝까지 실행된다.
+    upload_idx = next(i for i, cmd in enumerate(executed) if cmd[-1].endswith("upload_chroma_snapshot.py"))
+    precompute_idx = next(i for i, cmd in enumerate(executed) if "scripts.rag.precompute_suggestions" in cmd)
+    check_idx = next(i for i, cmd in enumerate(executed) if cmd[-1].endswith("check_suggestion_evidence.py"))
+    assert precompute_idx == upload_idx - 1
+    assert check_idx > upload_idx

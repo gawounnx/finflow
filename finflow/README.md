@@ -121,12 +121,16 @@ python scripts/start_streamlit.py
 
 `.env`의 `FINFLOW_BUCKET`과 `CHROMA_SNAPSHOT_OBJECT`가 모두 비어 있으면 로컬 `data/chroma/`를 씁니다. 하나라도 값이 있으면 GCS 스냅샷을 사용합니다. 앱 화면 실행 시 최신 스냅샷을 확인합니다. 첫 확인은 즉시 수행하고, 이후에는 직전 확인으로부터 5분이 지난 경우에만 다시 확인합니다. 백그라운드에서 주기적으로 확인하는 방식은 아닙니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 검색 경로를 교체합니다.
 
-### 예시 답변 로컬 사전 생성
+### 예시 답변 사전 생성 (로컬 및 뉴스 Job 스냅샷 번들)
 
-앱과 같은 검색 데이터 및 Gemini 설정으로 아래 명령을 실행합니다. 기본 저장 경로는 `data/suggestion_answers.json`입니다. 다른 경로가 필요하면 생성 명령과 앱에 동일한 `FINFLOW_SUGGESTION_CACHE_PATH`를 설정합니다.
+뉴스 파이프라인(`scripts/pipelines/run_news_pipeline.py`)은 ChromaDB 적재 직후, 스냅샷 업로드 직전에 `python -m scripts.rag.precompute_suggestions --bundle`을 실행해 예시 답변을 `data/chroma/suggestion_answers.json`으로 함께 묶어 올립니다. 앱이 새 스냅샷을 내려받아 활성화하는 순간 같은 폴더의 캐시가 즉시 준비되어 세대 전환 시 캐시 미스 공백이 생기지 않습니다. 사전 생성이 실패하더라도 `WARNING`만 남기고 기존 캐시 파일을 지운 뒤 스냅샷 업로드를 계속 진행합니다.
+
+로컬에서 단독으로 생성할 때는 앱과 같은 검색 데이터 및 Gemini 설정으로 아래 명령을 실행합니다. 기본 저장 경로는 `data/suggestion_answers.json`이며, 다른 경로가 필요하면 생성 명령과 앱에 동일한 `FINFLOW_SUGGESTION_CACHE_PATH`를 설정합니다.
 
 ```bash
 python -m scripts.rag.precompute_suggestions
+# 또는 스냅샷 폴더(data/chroma/suggestion_answers.json)에 함께 묶기
+python -m scripts.rag.precompute_suggestions --bundle
 streamlit run app_ui.py
 ```
 

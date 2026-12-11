@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sqlite3
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -17,7 +18,8 @@ from . import llm, news_retriever, news_snapshot
 from .suggestions import SUGGESTIONS, Suggestion
 
 CACHE_SCHEMA_VERSION = 1
-DEFAULT_PATH = news_snapshot.PROJECT_ROOT / "data" / "suggestion_answers.json"
+BUNDLED_FILENAME = "suggestion_answers.json"
+DEFAULT_PATH = news_snapshot.PROJECT_ROOT / "data" / BUNDLED_FILENAME
 PIPELINE_SOURCE_FILES: tuple[str, ...] = (
     "src/llm.py",
     "src/news_retriever.py",
@@ -40,6 +42,52 @@ class SavedAnswer:
 def cache_path() -> Path:
     configured = os.getenv("FINFLOW_SUGGESTION_CACHE_PATH", "").strip()
     return Path(configured).expanduser() if configured else DEFAULT_PATH
+
+
+def bundled_cache_path(chroma_path: Path | None = None) -> Path:
+    """스냅샷(chroma/) 내부에 함께 묶이는 예시 답변 캐시 파일 경로."""
+    base = chroma_path if chroma_path is not None else news_snapshot.active_chroma_path()
+    return base / BUNDLED_FILENAME
+
+
+def chroma_content_digest(chroma_path: Path) -> str | None:
+    """ChromaDB SQLite의 논리 상태(컬렉션·메타데이터·세그먼트별 건수/ID 범위) 해시.
+
+    스냅샷 압축·해제 후에도 파일시스템 mtime/inode와 무관하게 같은 값을 유지하며,
+    컬렉션 교체나 기사·용어 변경 시 즉시 바뀐다. 읽기 전용으로 열어 DB를 수정하지 않는다.
+    """
+    database = chroma_path / news_snapshot.CHROMA_DB_FILENAME
+    if not database.exists():
+        return None
+    try:
+        connection = sqlite3.connect(f"file:{database.resolve()}?mode=ro", uri=True)
+        try:
+            collections = connection.execute(
+                "SELECT id, name FROM collections ORDER BY name, id"
+            ).fetchall()
+            metadata = connection.execute(
+                "SELECT collection_id, key, str_value, int_value, float_value, bool_value "
+                "FROM collection_metadata ORDER BY collection_id, key"
+            ).fetchall()
+            segments = connection.execute(
+                "SELECT segment_id, COUNT(*), MIN(embedding_id), MAX(embedding_id) "
+                "FROM embeddings GROUP BY segment_id ORDER BY segment_id"
+            ).fetchall()
+        finally:
+            connection.close()
+    except (sqlite3.Error, OSError):
+        return None
+    payload = json.dumps(
+        {"collections": collections, "metadata": metadata, "segments": segments},
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def bundle_generation(chroma_path: Path) -> str | None:
+    """스냅샷 내부에 함께 묶는 캐시의 세대 식별자를 반환한다."""
+    digest = chroma_content_digest(chroma_path)
+    return f"bundle:{digest}" if digest else None
 
 
 def snapshot_generation(status: news_snapshot.NewsSnapshotStatus) -> str | None:
@@ -108,22 +156,20 @@ def valid_result(result: Any) -> bool:
     )
 
 
-def lookup_answer(
+def _read_saved_answer(
+    candidate: Path,
     question_id: str,
-    generation: str | None,
-    *,
-    path: Path | None = None,
+    allowed_generations: set[str],
+    expected_list_hash: str,
+    expected_pipeline_version: str,
 ) -> SavedAnswer | None:
-    """누락되거나 현재 세대와 다르거나 읽을 수 없는 답변은 캐시 미스로 처리한다."""
-    if not generation:
-        return None
     try:
-        cache = json.loads((path if path is not None else cache_path()).read_text(encoding="utf-8"))
+        cache = json.loads(candidate.read_text(encoding="utf-8"))
         if (
             cache["schema_version"] != CACHE_SCHEMA_VERSION
-            or cache["snapshot_generation"] != generation
-            or cache["suggestion_list_hash"] != suggestion_list_hash(SUGGESTIONS)
-            or cache["pipeline_version"] != pipeline_version()
+            or cache["snapshot_generation"] not in allowed_generations
+            or cache["suggestion_list_hash"] != expected_list_hash
+            or cache["pipeline_version"] != expected_pipeline_version
         ):
             return None
         entry = cache["answers"][question_id]
@@ -136,6 +182,54 @@ def lookup_answer(
         return SavedAnswer(entry["result"], generated, updated)
     except (OSError, ValueError, KeyError, TypeError):
         return None
+
+
+def lookup_answer(
+    question_id: str,
+    generation: str | None,
+    *,
+    path: Path | None = None,
+    chroma_path: Path | None = None,
+) -> SavedAnswer | None:
+    """누락되거나 현재 세대와 다르거나 읽을 수 없는 답변은 캐시 미스로 처리한다."""
+    if not generation:
+        return None
+
+    expected_list_hash = suggestion_list_hash(SUGGESTIONS)
+    expected_pipeline_version = pipeline_version()
+
+    if path is not None:
+        return _read_saved_answer(
+            path, question_id, {generation}, expected_list_hash, expected_pipeline_version
+        )
+
+    configured = os.getenv("FINFLOW_SUGGESTION_CACHE_PATH", "").strip()
+    if configured:
+        return _read_saved_answer(
+            Path(configured).expanduser(),
+            question_id,
+            {generation},
+            expected_list_hash,
+            expected_pipeline_version,
+        )
+
+    active_chroma = chroma_path if chroma_path is not None else news_snapshot.active_chroma_path()
+    bundled_path = bundled_cache_path(active_chroma)
+    bundled_gen = bundle_generation(active_chroma)
+    if bundled_gen is not None:
+        saved = _read_saved_answer(
+            bundled_path,
+            question_id,
+            {bundled_gen, generation},
+            expected_list_hash,
+            expected_pipeline_version,
+        )
+        if saved is not None:
+            return saved
+
+    return _read_saved_answer(
+        DEFAULT_PATH, question_id, {generation}, expected_list_hash, expected_pipeline_version
+    )
 
 
 def write_cache(path: Path, payload: dict[str, Any]) -> None:

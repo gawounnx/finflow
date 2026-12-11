@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+BUNDLED_SUGGESTION_CACHE = PROJECT_ROOT / "data" / "chroma" / "suggestion_answers.json"
 
 PIPELINE_SCRIPTS = [
     PROJECT_ROOT
@@ -49,6 +51,8 @@ PIPELINE_SCRIPTS = [
     / "check_suggestion_evidence.py",
 ]
 
+UPLOAD_SCRIPT = PROJECT_ROOT / "scripts" / "vectorstores" / "upload_chroma_snapshot.py"
+
 
 def run_script(script_path: Path) -> None:
     """하나의 파이프라인 스크립트를 실행한다."""
@@ -68,9 +72,46 @@ def run_script(script_path: Path) -> None:
     print(f"[실행 완료] {script_path.name}")
 
 
+def run_precompute_suggestions() -> bool:
+    """스냅샷 업로드 직전에 예시 답변을 미리 만들어 스냅샷 폴더에 묶는다.
+
+    예시 답변 생성이 실패해도 뉴스 반영이 우선이므로 WARNING만 남기고 계속 진행한다.
+    실패 시 오래된 캐시 파일이 새 스냅샷에 섞이지 않도록 제거한다.
+    """
+    print("\n[실행 시작] precompute_suggestions --bundle")
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "scripts.rag.precompute_suggestions", "--bundle"],
+            cwd=PROJECT_ROOT,
+            check=True,
+        )
+    except Exception as error:
+        BUNDLED_SUGGESTION_CACHE.unlink(missing_ok=True)
+        print(
+            json.dumps(
+                {
+                    "severity": "WARNING",
+                    "message": (
+                        "[예시 답변 사전 생성] 실패하여 캐시 없이 스냅샷을 업로드합니다: "
+                        f"{type(error).__name__}: {error}"
+                    ),
+                    "step": "precompute_suggestions",
+                },
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )
+        return False
+
+    print("[실행 완료] precompute_suggestions --bundle")
+    return True
+
+
 def main() -> None:
     """뉴스 수집부터 클라우드 적재까지 실행한다."""
     for script_path in PIPELINE_SCRIPTS:
+        if script_path == UPLOAD_SCRIPT:
+            run_precompute_suggestions()
         run_script(script_path)
 
     print("\n[FinFlow 뉴스 파이프라인 전체 완료]")

@@ -82,6 +82,7 @@ def isolated(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(news_snapshot, "SNAPSHOT_ROOT", tmp_path / "snapshots")
     monkeypatch.setattr(news_snapshot, "_current_generation", None)
+    monkeypatch.setattr(news_snapshot, "_current_chroma_path", None)
     monkeypatch.setattr(
         news_snapshot,
         "_current_status",
