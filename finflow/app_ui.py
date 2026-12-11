@@ -29,9 +29,9 @@ from src.pipeline_status import (
     evaluate_pipeline,
     format_kst,
 )
-from src import internal_device, rate_decisions, request_timing, startup_timing
+from src import internal_device, rate_decisions, request_timing, startup_timing, suggestion_answers
 from src.rag import ask_finflow
-from src.suggestions import SUGGESTED_QUESTIONS
+from src.suggestions import SUGGESTED_QUESTIONS, SUGGESTIONS
 from utils.event_logger import send_event
 
 startup_timing.record_once("app_imports_ms", (perf_counter() - _SCRIPT_STARTED) * 1000)
@@ -519,9 +519,12 @@ def choose_suggestion(index: int) -> None:
     버튼 콜백이라 화면 스크립트보다 먼저 실행된다. 입력창 값(search_question)을
     여기서 바꾸면 이번 실행의 입력창에 그대로 보인다.
     """
-    question = SUGGESTED_QUESTIONS[index]
+    clicked_at = perf_counter()
+    suggestion = SUGGESTIONS[index]
+    question = suggestion.question
     st.session_state.search_question = question
     st.session_state.suggestion_submit = index
+    st.session_state.suggestion_clicked_at = clicked_at
     send_event(
         event_type="suggestion_click",
         session_id=st.session_state.session_id,
@@ -539,6 +542,7 @@ def reset_search() -> None:
     st.session_state.search_question = ""
     st.session_state.search_result = None
     st.session_state.pop("answered_question", None)
+    st.session_state.pop("suggestion_snapshot_at", None)
 
 
 def compact_html(markup: str) -> str:
@@ -744,7 +748,9 @@ def scroll_to_answer(target: Any = st) -> None:
     )
 
 
-def render_search_results(result: Any, *, question: str = "") -> None:
+def render_search_results(
+    result: Any, *, question: str = "", suggestion_snapshot_at: datetime | None = None,
+) -> None:
     """검색 결과: 답변 → 출처(금융용어·뉴스) → 검색 과정 순으로 보여줍니다."""
     query_analysis = extract_query_analysis(result)
     rerank_info = extract_rerank_info(result)
@@ -765,6 +771,8 @@ def render_search_results(result: Any, *, question: str = "") -> None:
     )
 
     with st.container(key="answer_card"):
+        if suggestion_snapshot_at is not None:
+            st.caption(f"{format_kst(suggestion_snapshot_at)} 뉴스 기준으로 미리 만든 답변입니다.")
         st.markdown(
             (
                 '<p class="ff-eyebrow">답변한 질문</p>'
@@ -949,7 +957,9 @@ def render_news_article(
         or article.get("originallink")
         or ""
     )
-    source = urlparse(url).netloc.removeprefix("www.") if url else ""
+    source = str(article.get("source") or "").strip()
+    if not source and url:
+        source = urlparse(url).netloc.removeprefix("www.")
 
     meta = " · ".join(
         f'<span class="ff-nowrap">{html.escape(part)}</span>'
@@ -1066,6 +1076,40 @@ def render_data_setup_notice(status: NewsSnapshotStatus) -> None:
             st.caption(f"상태 확인 결과: {status.error}")
 
 
+def run_realtime_search(question: str, answer_anchor: Any) -> dict[str, Any]:
+    """실시간 생성 중에만 단계, 근거 미리보기, 답변 스트림을 표시한다."""
+    streaming_answer = st.empty()
+    early_sources = st.empty()
+    progress = st.empty()
+    answer_so_far: list[str] = []
+
+    def show_answer_so_far(piece: str) -> None:
+        answer_so_far.append(piece)
+        streaming_answer.markdown("".join(answer_so_far))
+
+    def show_sources_first(sources: list[dict[str, Any]], news: list[dict[str, Any]]) -> None:
+        with early_sources.container():
+            render_sources_preview(sources, news)
+
+    def show_stage(stage: str) -> None:
+        label = STAGE_PROGRESS_TEXT.get(stage)
+        if label:
+            progress.status(label, state="running")
+
+    try:
+        return ask_finflow(
+            question,
+            on_answer_chunk=show_answer_so_far,
+            on_sources=show_sources_first,
+            on_stage=show_stage,
+        )
+    finally:
+        progress.empty()
+        answer_anchor.empty()
+        streaming_answer.empty()
+        early_sources.empty()
+
+
 def render_search(status: NewsSnapshotStatus) -> None:
     """사용자 질문을 받아 FinFlow RAG를 실행합니다."""
     if not status.data_ready:
@@ -1080,6 +1124,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
 
     # 예시 버튼으로 시작한 실행이면 입력창 제출과 똑같이 처리한다.
     suggestion_index = st.session_state.pop("suggestion_submit", None)
+    suggestion_clicked_at = st.session_state.pop("suggestion_clicked_at", None)
 
     # 입력과 제출을 폼으로 묶는다.
     # - 입력 후 바로 클릭해도 첫 클릭이 제출된다 (버튼을 비활성화하지 않음).
@@ -1134,6 +1179,14 @@ def render_search(status: NewsSnapshotStatus) -> None:
         if not cleaned_question:
             st.warning("질문을 입력해 주세요.")
         else:
+            started_at = suggestion_clicked_at if suggestion_clicked_at is not None else perf_counter()
+            saved_answer = None
+            if suggestion_index is not None:
+                suggestion = SUGGESTIONS[suggestion_index]
+                saved_answer = suggestion_answers.lookup_answer(
+                    suggestion.question_id, suggestion_answers.snapshot_generation(status),
+                )
+            answer_source = "precomputed" if saved_answer is not None else "realtime"
             send_event(
                 event_type="record_search",
                 session_id=st.session_state.session_id,
@@ -1141,6 +1194,7 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 page="finflow-search",
                 properties={
                     "question_length": len(cleaned_question),
+                    "precomputed": saved_answer is not None,
                     **(
                         {"origin": "suggestion", "suggestion_index": suggestion_index}
                         if suggestion_index is not None
@@ -1154,82 +1208,24 @@ def render_search(status: NewsSnapshotStatus) -> None:
             # 이 질문의 결과처럼 아래에 남지 않게 한다.
             st.session_state.search_result = None
             st.session_state.pop("answered_question", None)
+            st.session_state.pop("suggestion_snapshot_at", None)
 
             # 모바일에서는 입력창·예시 아래 답변 자리가 화면 밖에 있어, 질문을 내도
             # 진행 상황이 안 보인다. 답변 자리가 화면 아래쪽에 있을 때만 그 자리로 올린다(#84).
             answer_anchor = st.empty()
             scroll_to_answer(answer_anchor)
 
-            # 답변이 생성되는 대로 먼저 보여 주고, 완성되면 아래의 서식 있는 결과로 바꾼다.
-            streaming_answer = st.empty()
-            early_sources = st.empty()
-            answer_so_far: list[str] = []
-
-            def show_answer_so_far(piece: str) -> None:
-                answer_so_far.append(piece)
-                streaming_answer.markdown("".join(answer_so_far))
-
-            # 검색이 끝나면 답변을 기다리지 않고 근거부터 보여 준다.
-            def show_sources_first(
-                sources: list[dict[str, Any]],
-                news: list[dict[str, Any]],
-            ) -> None:
-                with early_sources.container():
-                    render_sources_preview(sources, news)
-
-            # 처리 단계가 바뀔 때마다 진행 문구를 바꾼다.
-            progress = st.empty()
-
-            def show_stage(stage: str) -> None:
-                label = STAGE_PROGRESS_TEXT.get(stage)
-                if label:
-                    progress.status(label, state="running")
-
-            show_stage("query_analysis")
-
             try:
-                try:
-                    result = ask_finflow(
-                        cleaned_question,
-                        on_answer_chunk=show_answer_so_far,
-                        on_sources=show_sources_first,
-                        on_stage=show_stage,
-                    )
-                finally:
-                    progress.empty()
+                if saved_answer is not None:
+                    result = saved_answer.result
+                    st.session_state.suggestion_snapshot_at = saved_answer.snapshot_updated_at
                     answer_anchor.empty()
-                    streaming_answer.empty()
-                    early_sources.empty()
+                else:
+                    result = run_realtime_search(cleaned_question, answer_anchor)
 
                 st.session_state.search_result = result
                 st.session_state.answered_question = cleaned_question
                 just_answered = True
-
-                references = extract_references(result)
-                news_sources = extract_news_sources(result)
-                timings_ms = result.get("timings_ms") if isinstance(result, dict) else None
-
-                # 수집 서버가 없어도 Cloud Run 로그에서 단계별 시간을 볼 수 있게 한 줄로 남긴다.
-                request_timing.log_question_timings(
-                    "ok",
-                    timings_ms,
-                    question_length=len(cleaned_question),
-                    reference_count=len(references),
-                    news_count=len(news_sources),
-                )
-
-                send_event(
-                    event_type="data_loaded",
-                    session_id=st.session_state.session_id,
-                    **visit_flags(),
-                    page="finflow-search",
-                    properties={
-                        "question_length": len(cleaned_question),
-                        "reference_count": len(references),
-                        "news_count": len(news_sources),
-                        **request_timing.timing_properties(timings_ms),
-                    },
-                )
 
             except Exception as error:
                 # ask_finflow는 실패한 단계까지의 시간을 예외에 붙여 다시 던진다.
@@ -1239,6 +1235,8 @@ def render_search(status: NewsSnapshotStatus) -> None:
                     timings_ms,
                     question_length=len(cleaned_question),
                     error_type=type(error).__name__,
+                    answer_source=answer_source,
+                    latency_ms=round((perf_counter() - started_at) * 1000, 1),
                 )
 
                 send_event(
@@ -1269,8 +1267,29 @@ def render_search(status: NewsSnapshotStatus) -> None:
         if just_answered:
             scroll_to_answer()
         render_search_results(
-            result, question=st.session_state.get("answered_question", "")
+            result,
+            question=st.session_state.get("answered_question", ""),
+            suggestion_snapshot_at=st.session_state.get("suggestion_snapshot_at"),
         )
+        if just_answered:
+            timings_ms = result.get("timings_ms") if saved_answer is None and isinstance(result, dict) else None
+            fields = {
+                "question_length": len(cleaned_question),
+                "reference_count": len(extract_references(result)),
+                "news_count": len(extract_news_sources(result)),
+                "answer_source": answer_source,
+                "latency_ms": round((perf_counter() - started_at) * 1000, 1),
+            }
+            if suggestion_index is not None:
+                fields["question_id"] = SUGGESTIONS[suggestion_index].question_id
+            request_timing.log_question_timings("ok", timings_ms, **fields)
+            send_event(
+                event_type="data_loaded",
+                session_id=st.session_state.session_id,
+                **visit_flags(),
+                page="finflow-search",
+                properties={**fields, **request_timing.timing_properties(timings_ms)},
+            )
 
 
 RATE_DECISIONS_PAGE = "기준금리 결정 카드"

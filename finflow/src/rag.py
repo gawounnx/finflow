@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from typing import Any
+from urllib.parse import urlsplit
 
 from .llm import generate_answer, generate_answer_stream
 from .news_retriever import (
@@ -67,6 +68,11 @@ def extract_news_sources(
     sources: list[dict[str, Any]] = []
 
     for rank, article in enumerate(news_results, start=1):
+        original_url = article.get("original_url", "")
+        try:
+            source = (urlsplit(str(original_url or "")).hostname or "").removeprefix("www.")
+        except ValueError:
+            source = ""
         sources.append(
             {
                 "rank": rank,
@@ -74,7 +80,8 @@ def extract_news_sources(
                 "summary": article.get("summary", ""),
                 "published_at": article.get("published_at", ""),
                 "category": article.get("category", "미분류"),
-                "original_url": article.get("original_url", ""),
+                "original_url": original_url,
+                "source": source,
                 "retrieval_score": article.get(
                     "retrieval_score",
                     0.0,

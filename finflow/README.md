@@ -121,6 +121,19 @@ python scripts/start_streamlit.py
 
 `.env`의 `FINFLOW_BUCKET`과 `CHROMA_SNAPSHOT_OBJECT`가 모두 비어 있으면 로컬 `data/chroma/`를 씁니다. 하나라도 값이 있으면 GCS 스냅샷을 사용합니다. 앱 화면 실행 시 최신 스냅샷을 확인합니다. 첫 확인은 즉시 수행하고, 이후에는 직전 확인으로부터 5분이 지난 경우에만 다시 확인합니다. 백그라운드에서 주기적으로 확인하는 방식은 아닙니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 검색 경로를 교체합니다.
 
+### 예시 답변 로컬 사전 생성
+
+앱과 같은 검색 데이터 및 Gemini 설정으로 아래 명령을 실행합니다. 기본 저장 경로는 `data/suggestion_answers.json`입니다. 다른 경로가 필요하면 생성 명령과 앱에 동일한 `FINFLOW_SUGGESTION_CACHE_PATH`를 설정합니다.
+
+```bash
+python -m scripts.rag.precompute_suggestions
+streamlit run app_ui.py
+```
+
+예시 버튼은 현재 스냅샷 세대와 동일한 파이프라인 버전(`pipeline_version`, 검색·프롬프트·리랭킹 코드와 모델 설정 해시)의 답변만 사용하고 뉴스 기준 시각을 표시합니다. 질문 문구만 다듬으면 `question_id`를 유지하고, 질문의 의미가 달라지면 새 ID를 부여합니다. 사전 생성 중 504·시간 초과 같은 일시 오류는 질문별로 지수 백오프 재시도(최대 3회)를 수행하며, 근거 부족이나 최종 생성 오류가 있는 항목, 파일을 읽을 수 없는 경우, 스냅샷 세대나 파이프라인 버전이 바뀐 경우에는 실시간으로 답변을 생성합니다.
+
+`[질문 처리 시간]` 로그와 `data_loaded` 이벤트에서 `answer_source`가 `precomputed` 또는 `realtime`인지 구분할 수 있습니다. 예시 질문의 `latency_ms`는 서버가 클릭 콜백을 처리한 시점부터 결과 화면을 구성할 때까지의 시간입니다. 브라우저 네트워크 전송과 화면 그리기 시간은 이 값의 측정 범위 밖입니다.
+
 ### Gemini 설정과 호출량
 
 `src/llm.py`는 API 버전을 코드에서 명시합니다. `google-genai`는 `requirements.txt`에서 검증한 버전(3.6.1)으로 고정합니다.

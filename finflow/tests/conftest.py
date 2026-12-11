@@ -67,7 +67,7 @@ def isolated(tmp_path, monkeypatch):
 
     반환값: (news_snapshot 모듈, 로컬 chroma 경로)
     """
-    for name in ("FINFLOW_BUCKET", "CHROMA_SNAPSHOT_OBJECT"):
+    for name in ("FINFLOW_BUCKET", "CHROMA_SNAPSHOT_OBJECT", "FINFLOW_SUGGESTION_CACHE_PATH"):
         monkeypatch.delenv(name, raising=False)
 
     local_chroma = tmp_path / "data" / "chroma"
