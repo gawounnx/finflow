@@ -529,6 +529,10 @@ section[data-testid='stSidebar'] label[data-testid='stRadioOption'][data-selecte
   background: var(--ff-surface-tint);
 }
 
+.st-key-suggestions [class*='st-key-suggestion_card_'] [data-testid='stMarkdownContainer'] {
+  margin-bottom: 0 !important;
+}
+
 .ff-sug-meta {
   display: flex;
   align-items: center;
