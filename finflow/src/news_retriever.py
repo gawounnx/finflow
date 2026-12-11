@@ -246,7 +246,11 @@ def cause_subject_terms(question: str) -> list[str]:
 
 
 def relation_search(query: str, question: str) -> tuple[str, list[str]]:
-    """짧은 관계 질문에 한해 원인·결과가 함께 있는 검색어를 사용한다."""
+    """짧은 관계 질문의 두 대상을 추출하고, 기존 검색어에 누락된 대상만 보강한다.
+
+    query_analyzer가 생성한 확장 검색어(동의어·세부 키워드·최신성 표현)를 덮어쓰지 않고
+    유지한 채, 누락된 핵심 대상만 뒤에 덧붙여 과적합과 검색어 손실을 막는다.
+    """
     text = question.strip().rstrip("?")
     if not RELATION_QUESTION.fullmatch(text):
         return query, []
@@ -257,12 +261,16 @@ def relation_search(query: str, question: str) -> tuple[str, list[str]]:
     if len(subjects) != 2 or subjects[0] in subjects[1] or subjects[1] in subjects[0]:
         return query, []
 
-    keywords = re.sub(r"(?<=[가-힣])(?:와|과|의|에)(?=\s)", "", text)
-    if "영향" not in keywords and "관계" not in keywords:
-        keywords += " 영향"
-    if has_recency_intent(query) and not has_recency_intent(keywords):
-        keywords = "최근 " + keywords
-    return keywords, subjects
+    clean = query.strip()
+    if not clean:
+        return " ".join(subjects), subjects
+
+    normalized_query = _normalize_cause_text(clean)
+    missing = [subject for subject in subjects if subject not in normalized_query]
+    if not missing:
+        return clean, subjects
+
+    return f"{clean} {' '.join(missing)}", subjects
 
 
 def is_list_article(title: str, summary: str = "") -> bool:
@@ -1298,8 +1306,8 @@ def search_financial_news(
         scored_articles.append(result)
         seen_article_ids.add(article_id)
 
-    if has_cause_intent(original_query):
-        subject_terms = cause_subject_terms(str(original_query))
+    if has_cause_intent(original_query) or relation_subjects:
+        subject_terms = relation_subjects or cause_subject_terms(str(original_query))
         has_clear_subject = 0 < len(subject_terms) <= CAUSE_SUBJECT_MAX_TERMS
         for article in scored_articles:
             adjustment = cause_adjustment(

@@ -174,11 +174,24 @@ def test_non_cause_question_is_unchanged(news_pool):
     assert all("source_tier_adjustment" not in a for a in with_original)
 
 
-def test_relation_search_preserves_the_two_subjects_and_recency():
+def test_relation_search_preserves_expanded_query_and_appends_only_missing_subjects():
+    # 이미 두 대상(환율·물가)이 들어 있으면 확장 검색어(원달러·수입물가 등)를 그대로 보존한다.
     query, subjects = nr.relation_search("최근 원달러 환율 수입물가", "환율 상승과 물가")
-
-    assert query == "최근 환율 상승 물가 영향"
+    assert query == "최근 원달러 환율 수입물가"
     assert subjects == ["환율", "물가"]
+
+    # 두 대상 중 하나가 누락됐을 때만 기존 확장어를 유지한 채 누락 대상을 뒤에 보강한다.
+    appended, subjects = nr.relation_search("최근 원달러 환율 급등 외환시장", "환율 상승과 물가")
+    assert appended == "최근 원달러 환율 급등 외환시장 물가"
+    assert subjects == ["환율", "물가"]
+
+    # Holdout 관계형 질문의 확장 키워드(삼성전자·SK하이닉스, 국제 금값 등)도 덮어쓰지 않는다.
+    kept, subjects = nr.relation_search(
+        "달러 강세 달러인덱스 상승 국제 금값 금 시세 전망",
+        "달러 상승과 금값의 관계",
+    )
+    assert kept == "달러 강세 달러인덱스 상승 국제 금값 금 시세 전망"
+    assert subjects == ["달러", "금값"]
 
 
 @pytest.mark.parametrize("question", ["최근 원·달러 환율이 오른 이유", "성장주와 가치주"])
