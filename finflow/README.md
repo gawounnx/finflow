@@ -121,6 +121,23 @@ python scripts/start_streamlit.py
 
 `.env`의 `FINFLOW_BUCKET`과 `CHROMA_SNAPSHOT_OBJECT`가 모두 비어 있으면 로컬 `data/chroma/`를 씁니다. 하나라도 값이 있으면 GCS 스냅샷을 사용합니다. 앱 화면 실행 시 최신 스냅샷을 확인합니다. 첫 확인은 즉시 수행하고, 이후에는 직전 확인으로부터 5분이 지난 경우에만 다시 확인합니다. 백그라운드에서 주기적으로 확인하는 방식은 아닙니다. 새 세대가 있으면 임시 폴더에 내려받아 검증한 뒤 검색 경로를 교체합니다.
 
+### 예시 답변 사전 생성 (로컬 및 뉴스 Job 스냅샷 번들)
+
+뉴스 파이프라인(`scripts/pipelines/run_news_pipeline.py`)은 ChromaDB 적재 직후, 스냅샷 업로드 직전에 `python -m scripts.rag.precompute_suggestions --bundle`을 실행해 예시 답변을 `data/chroma/suggestion_answers.json`으로 함께 묶어 올립니다. 앱이 새 스냅샷을 내려받아 활성화하는 순간 같은 폴더의 캐시가 즉시 준비되어 세대 전환 시 캐시 미스 공백이 생기지 않습니다. 사전 생성이 실패하더라도 `WARNING`만 남기고 기존 캐시 파일을 지운 뒤 스냅샷 업로드를 계속 진행합니다.
+
+로컬에서 단독으로 생성할 때는 앱과 같은 검색 데이터 및 Gemini 설정으로 아래 명령을 실행합니다. 기본 저장 경로는 `data/suggestion_answers.json`이며, 다른 경로가 필요하면 생성 명령과 앱에 동일한 `FINFLOW_SUGGESTION_CACHE_PATH`를 설정합니다.
+
+```bash
+python -m scripts.rag.precompute_suggestions
+# 또는 스냅샷 폴더(data/chroma/suggestion_answers.json)에 함께 묶기
+python -m scripts.rag.precompute_suggestions --bundle
+streamlit run app_ui.py
+```
+
+예시 버튼은 현재 스냅샷 세대와 동일한 파이프라인 버전(`pipeline_version`, 검색·프롬프트·리랭킹 코드와 모델 설정 해시)의 답변만 사용하고 뉴스 기준 시각을 표시합니다. 질문 문구만 다듬으면 `question_id`를 유지하고, 질문의 의미가 달라지면 새 ID를 부여합니다. 사전 생성 중 504·시간 초과 같은 일시 오류는 질문별로 지수 백오프 재시도(최대 3회)를 수행하며, 근거 부족이나 최종 생성 오류가 있는 항목, 파일을 읽을 수 없는 경우, 스냅샷 세대나 파이프라인 버전이 바뀐 경우에는 실시간으로 답변을 생성합니다.
+
+`[질문 처리 시간]` 로그와 `data_loaded` 이벤트에서 `answer_source`가 `precomputed` 또는 `realtime`인지 구분할 수 있습니다. 예시 질문의 `latency_ms`는 서버가 클릭 콜백을 처리한 시점부터 결과 화면을 구성할 때까지의 시간입니다. 브라우저 네트워크 전송과 화면 그리기 시간은 이 값의 측정 범위 밖입니다.
+
 ### Gemini 설정과 호출량
 
 `src/llm.py`는 API 버전을 코드에서 명시합니다. `google-genai`는 `requirements.txt`에서 검증한 버전(3.6.1)으로 고정합니다.
@@ -171,7 +188,9 @@ python -m pytest tests -v
 >
 > 2026-11-28에 `cda098a`(뉴스 검색 개선)를 같은 방식으로 배포했습니다. 이미지, 검증 결과, 한계, 롤백 방법은 [배포 기록](docs/deployments/2026-11-28-cda098a/README.md)에 있습니다.
 >
-> 2026-12-07에 `5b61568`(PyTorch 제거, 근거 먼저 보여주기, 진행 단계 문구, 이벤트 백그라운드 전송)을 앱과 뉴스 Job에 함께 배포해 현재 `finflow-app-5b61568` 리비전이 트래픽 100%를 받습니다. 뉴스 Job 이미지도 교체했습니다. 이전 Job 이미지 정보와 롤백 방법은 [배포 기록](docs/deployments/2026-12-07-5b61568/README.md)에 있습니다.
+> 2026-12-07에 `5b61568`(PyTorch 제거, 근거 먼저 보여주기, 진행 단계 문구, 이벤트 백그라운드 전송)을 앱과 뉴스 Job에 함께 배포했습니다. 이전 Job 이미지 정보와 롤백 방법은 [배포 기록](docs/deployments/2026-12-07-5b61568/README.md)에 있습니다.
+>
+> 2026-12-11에 `ead4341`(#91 예시 질문 답변 스냅샷 번들링 사전 생성)을 앱과 뉴스 Job에 함께 배포해 현재 `finflow-app-ead4341` 리비전이 트래픽 100%를 받습니다. Before/After 속도 실측과 롤백 방법은 [배포 기록](docs/deployments/2026-12-11-ead4341/README.md)에 있습니다.
 
 `Dockerfile.app`은 `COPY data/chroma ./data/chroma`로 빌드 시점의 로컬 ChromaDB를 이미지에 넣습니다. 빌드 방법은 두 가지입니다.
 

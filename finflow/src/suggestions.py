@@ -35,14 +35,15 @@ class EvidenceRule:
 
 @dataclass(frozen=True)
 class Suggestion:
+    question_id: str
     question: str
     kind: str  # 정의 / 뉴스 / 원인 / 비교
     evidence: EvidenceRule | None = None
 
 
 SUGGESTIONS: tuple[Suggestion, ...] = (
-    Suggestion("기준금리가 뭐야?", "정의"),
-    Suggestion("소비자물가지수(CPI)는 무엇을 측정하나요?", "정의"),
+    Suggestion("base-rate-definition", "기준금리가 뭐야?", "정의"),
+    Suggestion("cpi-definition", "소비자물가지수(CPI)는 무엇을 측정하나요?", "정의"),
     # 원인 예시의 근거 기준. 2026-12-07 18시 색인(세대 1796634055231575)에서 하루 기사 수
     # (12/1~12/7, 마지막 날은 18시까지):
     # - "코스피": 제목 8~25건, 본문까지 11~34건
@@ -52,16 +53,19 @@ SUGGESTIONS: tuple[Suggestion, ...] = (
     # 환율·반도체 예시는 방향이 없는 문장("움직인 이유")으로 둔다. 방향을 정하면(상승) 그 주의
     # 뉴스가 반대 방향일 때 답변이 "뉴스에 나와 있지 않다"로 시작한다(#102 측정).
     Suggestion(
+        "kospi-weekly-cause",
         "이번 주 코스피 변동 원인",
         "원인",
         EvidenceRule(keyword_groups=(("코스피",),), min_strong=30, min_any=50),
     ),
     Suggestion(
+        "chip-stock-movement-cause",
         "최근 반도체 주가가 움직인 이유",
         "원인",
         EvidenceRule(keyword_groups=(("반도체",),), min_strong=20, min_any=50),
     ),
     Suggestion(
+        "usd-krw-movement-cause",
         "최근 원·달러 환율이 움직인 이유",
         "원인",
         EvidenceRule(
@@ -70,7 +74,11 @@ SUGGESTIONS: tuple[Suggestion, ...] = (
             min_any=100,
         ),
     ),
-    Suggestion("대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?", "비교"),
+    Suggestion(
+        "fixed-variable-loan-rates",
+        "대출의 고정금리와 변동금리는 이자 부담이 어떻게 달라지나요?",
+        "비교",
+    ),
 )
 
 SUGGESTED_QUESTIONS: tuple[str, ...] = tuple(s.question for s in SUGGESTIONS)

@@ -226,8 +226,8 @@ def test_suggestion_and_typed_questions_are_logged_with_origin(search_app, monke
     assert by_type == [
         ("suggestion_click", {"suggestion_index": SUGGESTION_INDEX, "question_length": len(SUGGESTION)}),
         ("record_search", {"question_length": len(SUGGESTION), "origin": "suggestion",
-                           "suggestion_index": SUGGESTION_INDEX}),
-        ("record_search", {"question_length": len("환율 상승과 물가"), "origin": "typed"}),
+                           "suggestion_index": SUGGESTION_INDEX, "precomputed": False}),
+        ("record_search", {"question_length": len("환율 상승과 물가"), "origin": "typed", "precomputed": False}),
     ]
     for kwargs in sent:
         assert SUGGESTION not in json.dumps(kwargs, ensure_ascii=False)
@@ -315,10 +315,16 @@ def test_stage_timings_are_logged_and_sent_with_events(search_app, monkeypatch):
         at.run()
         assert not at.exception
 
-    assert logged[0] == ("ok", timings, {"question_length": 2, "reference_count": 0, "news_count": 0})
+    assert logged[0][:2] == ("ok", timings)
+    assert {key: value for key, value in logged[0][2].items() if key != "latency_ms"} == {
+        "question_length": 2, "reference_count": 0, "news_count": 0, "answer_source": "realtime",
+    }
+    assert logged[0][2]["latency_ms"] >= 0
     assert logged[1][0] == "error"
     assert logged[1][1] == {"query_analysis": 700.0, "total": 60100.0}
     assert logged[1][2]["error_type"] == "RuntimeError"
+    assert logged[1][2]["answer_source"] == "realtime"
+    assert logged[1][2]["latency_ms"] >= 0
     # 로그에 질문 원문은 남기지 않는다.
     assert "금리" not in json.dumps(logged, ensure_ascii=False)
 

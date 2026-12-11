@@ -67,7 +67,7 @@ def isolated(tmp_path, monkeypatch):
 
     반환값: (news_snapshot 모듈, 로컬 chroma 경로)
     """
-    for name in ("FINFLOW_BUCKET", "CHROMA_SNAPSHOT_OBJECT"):
+    for name in ("FINFLOW_BUCKET", "CHROMA_SNAPSHOT_OBJECT", "FINFLOW_SUGGESTION_CACHE_PATH"):
         monkeypatch.delenv(name, raising=False)
 
     local_chroma = tmp_path / "data" / "chroma"
@@ -82,6 +82,7 @@ def isolated(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(news_snapshot, "SNAPSHOT_ROOT", tmp_path / "snapshots")
     monkeypatch.setattr(news_snapshot, "_current_generation", None)
+    monkeypatch.setattr(news_snapshot, "_current_chroma_path", None)
     monkeypatch.setattr(
         news_snapshot,
         "_current_status",

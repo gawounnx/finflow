@@ -90,10 +90,18 @@ _sync_lock = threading.Lock()
 # 0.0 같은 숫자로 '미확인'을 표현하면 시작 직후 확인 간격 동안 조회를 건너뛴다.
 _last_checked_at: float | None = None
 _current_generation: str | None = None
+_current_chroma_path: Path | None = None
 _current_status = NewsSnapshotStatus(
     updated_at=None,
     generation=None,
 )
+
+
+def active_chroma_path() -> Path:
+    """현재 앱 검색에 사용 중인 ChromaDB 디렉터리 경로를 반환한다."""
+    if _current_generation is not None and _current_chroma_path is not None:
+        return _current_chroma_path
+    return LOCAL_CHROMA_PATH
 
 
 def inspect_chroma(chroma_path: Path) -> dict[str, int]:
@@ -225,8 +233,10 @@ def _safe_extract(
 
 def _activate_snapshot(chroma_path: Path) -> None:
     """검색 모듈이 새 ChromaDB 경로를 사용하도록 전환한다."""
+    global _current_chroma_path
     from . import news_retriever, retriever
 
+    _current_chroma_path = chroma_path
     news_retriever.CHROMA_PATH = chroma_path
     retriever.CHROMA_PATH = chroma_path
     news_retriever.load_news_articles.cache_clear()
