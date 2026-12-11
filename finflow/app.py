@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -9,17 +10,24 @@ from src.rag import ask_finflow
 from utils.event_logger import send_event
 
 
+def load_css(css_path: str = "styles/main.css") -> None:
+    """외부 CSS 디자인 시스템을 적용합니다."""
+    path = Path(css_path)
+    if path.exists():
+        st.markdown(f"<style>{path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+
+
 def render_header() -> None:
     """프로젝트 제목과 핵심 설명을 출력합니다."""
-    st.title("FinFlow")
-    st.subheader("금융용어를 쉽게 설명하는 AI 금융 지식 검색 서비스")
-
     st.markdown(
-        """
-        FinFlow는 한국은행 경제금융용어와 최신 금융뉴스를 연결하여,
-        어려운 금융 개념과 실제 시장 상황을 함께 설명하는
-        하이브리드 RAG 기반 금융 학습 서비스입니다.
-        """
+        '<section class="ff-hero">'
+        '<span class="ff-hero-badge">FinFlow · AI 금융 인텔리전스</span>'
+        "<h1>FinFlow</h1>"
+        '<p class="ff-hero-desc">'
+        "한국은행 공식 경제금융용어와 최신 금융뉴스를 연결해 "
+        "금융 개념과 시장 흐름을 근거와 함께 설명해요."
+        "</p></section>",
+        unsafe_allow_html=True,
     )
 
 
@@ -329,7 +337,8 @@ def render_search() -> None:
 
         submitted = st.form_submit_button(
             "질문하기",
-            use_container_width=True,
+            type="primary",
+            width="stretch",
         )
 
     if not submitted:
@@ -431,9 +440,10 @@ def main() -> None:
     """FinFlow Streamlit 애플리케이션을 실행합니다."""
     st.set_page_config(
         page_title="FinFlow",
-        page_icon="💰",
+        page_icon=":material/insights:",
         layout="wide",
     )
+    load_css()
 
     if "session_id" not in st.session_state:
         st.session_state.session_id = str(uuid4())

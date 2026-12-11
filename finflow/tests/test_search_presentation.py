@@ -278,3 +278,33 @@ def test_result_screen_keeps_unconfirmed_citations_visible(search_app):  # noqa:
     assert '<span class="ff-item-title">기준금리</span><span class="ff-badge">답변에 사용</span>' in shown
     assert f'{TITLE_WITH_COMMA}</span><span class="ff-badge">답변에 사용</span>' in shown
     assert shown.count("답변에 사용") == 2
+
+
+def test_split_answer_sections_separates_summary_news_and_general_principle():
+    body = (
+        "이번 주 코스피는 외국인 수급과 반도체 약세 영향으로 변동성이 커졌습니다.\n\n"
+        "최근 뉴스에 따르면 미국 기술주 조정 이후 반도체 업종에 매도세가 유입됐습니다. "
+        "일반적으로는 금리 상승 기대가 커지면 성장주 밸류에이션 부담이 확대됩니다.\n\n"
+        "제공된 뉴스에는 국내 은행주 실적과 직접 연결된 기사 근거는 확인되지 않습니다."
+    )
+
+    summary, blocks = app_ui.split_answer_sections(body)
+
+    assert summary.startswith("이번 주 코스피는")
+    assert [kind for kind, _ in blocks] == ["news", "general", "limit"]
+    assert "최근 뉴스에 따르면" in blocks[0][1]
+    assert blocks[1][1].startswith("일반적으로는")
+    assert "제공된 뉴스에는" in blocks[2][1]
+
+
+def test_render_structured_answer_html_handles_single_paragraph_safely():
+    html_out = app_ui.render_structured_answer_html(
+        "기준금리가 오르면 대출 이자가 늘어납니다.",
+        ["기준금리"],
+    )
+
+    assert "ff-summary-box" in html_out
+    assert "ff-causal-section" not in html_out
+    assert html_out.count("대출 이자가 늘어납니다.") == 1
+    assert '<mark class="financial-term-highlight">기준금리</mark>' in html_out
+
