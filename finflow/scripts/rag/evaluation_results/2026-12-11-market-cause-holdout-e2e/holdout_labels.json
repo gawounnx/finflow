@@ -1,0 +1,98 @@
+{
+  "snapshot_generation": "1796612454094442",
+  "as_of": "2026-12-07T12:03:35+09:00",
+  "compared_commits": {
+    "before_86": "8acec77",
+    "after_86": "ef1e67d"
+  },
+  "cases": [
+    {
+      "id": "oil-and-airlines",
+      "question": "유가 하락과 항공주",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "X", "O"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["O", "O", "X"], "hit3": 1, "mrr3": 1.0},
+      "regression": false,
+      "note": "1위 유지, 2위가 무관 기사(나이키)에서 항공주 기사로 개선"
+    },
+    {
+      "id": "chip-and-kospi",
+      "question": "반도체 주가 변동과 코스피",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "O", "X"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["X", "O", "O"], "hit3": 1, "mrr3": 0.5},
+      "regression": true,
+      "note": "삼성전자·SK하이닉스 확장어 손실로 1위가 반도체 단독 기사로 밀려 MRR@3 하락(1.000 -> 0.500)"
+    },
+    {
+      "id": "dollar-and-gold",
+      "question": "달러 상승과 금값의 관계",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "X", "X"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["X", "X", "O"], "hit3": 1, "mrr3": 0.3333},
+      "regression": true,
+      "note": "달러 강세·국제 금값 확장어 손실로 기존 1위(눌린 국제 금값) 탈락, 3위로 후퇴(1.000 -> 0.333)"
+    },
+    {
+      "id": "rate-and-realestate",
+      "question": "금리와 부동산의 관계",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "X", "X"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["O", "X", "X"], "hit3": 1, "mrr3": 1.0},
+      "regression": false,
+      "note": "양쪽 모두 1위 근거 확보(보금자리론 감소 vs 고금리 강제경매 급등)"
+    },
+    {
+      "id": "fx-and-exports",
+      "question": "환율 변동이 수출에 미치는 영향",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "O", "O"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "regression": true,
+      "note": "실적·채산성·무역수지 확장어 손실로 기존 상위 3건 근거(3/3) 모두 4위 이하로 탈락"
+    },
+    {
+      "id": "oil-and-prices",
+      "question": "유가 상승이 물가에 미치는 영향",
+      "corpus_status": "has_evidence",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["O", "X", "X"], "hit3": 1, "mrr3": 1.0},
+      "after_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "regression": true,
+      "note": "소비자물가·인플레이션 확장어 손실로 기존 1위(소비자물가 석달째 2%대 후반)가 5위로 하락"
+    },
+    {
+      "id": "rate-and-ev",
+      "question": "금리와 전기차주의 관계",
+      "corpus_status": "corpus_limit",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "after_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "regression": false,
+      "note": "스냅샷 내 직접 인과 기사 없음(코퍼스 한계)"
+    },
+    {
+      "id": "tariff-and-auto",
+      "question": "관세와 자동차주의 관계",
+      "corpus_status": "corpus_limit",
+      "relation_search_fired": true,
+      "rerank_promoted": false,
+      "before_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "after_86": {"top3_labels": ["X", "X", "X"], "hit3": 0, "mrr3": 0.0},
+      "regression": false,
+      "note": "스냅샷 내 직접 인과 기사 없음(코퍼스 한계). 단, 8acec77에서는 현대차·관세 공출현 기사가 1위였으나 ef1e67d에서는 현대차·기아 키워드 손실로 Top-5 밖으로 이탈"
+    }
+  ]
+}
