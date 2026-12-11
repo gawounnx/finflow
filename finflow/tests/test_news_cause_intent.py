@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 import pytest
 
 import src.news_retriever as nr
@@ -113,6 +114,7 @@ def test_long_questions_skip_subject_scoring():
 
 ANALYSIS = {
     "article_id": "analysis",
+    "original_url": "https://m.newsis.com/article/1",
     "title": "코스피, 외국인 매도에 하락",
     "summary": "환율 상승 우려에 외국인이 매도하며 코스피가 내렸다.",
     "published_at": iso_hours_ago(6),
@@ -120,6 +122,7 @@ ANALYSIS = {
 }
 RANKING = {
     "article_id": "ranking",
+    "original_url": "https://vegannews.co.kr/article/2",
     "title": "코스피 기관 순매수 상위 종목",
     "summary": "코스피 기관 순매수 상위 종목은 삼성전자, SK하이닉스 순이다.",
     "published_at": iso_hours_ago(2),
@@ -156,6 +159,9 @@ def test_cause_question_puts_on_subject_analysis_first_and_keeps_others(news_poo
     assert ids(cause)[0] == "analysis"
     assert set(ids(cause)) == {"analysis", "ranking", "other"}   # 빼지 않고 순위만 바뀜
     assert {a["article_id"]: a["cause_adjustment"] for a in cause}["other"] < 0
+    assert {a["article_id"]: a["source_tier_adjustment"] for a in cause} == {
+        "analysis": 0.75, "ranking": -0.75, "other": 0.0,
+    }
 
 
 def test_non_cause_question_is_unchanged(news_pool):
@@ -165,3 +171,42 @@ def test_non_cause_question_is_unchanged(news_pool):
 
     assert ids(plain) == ids(with_original)
     assert all("cause_adjustment" not in a for a in with_original)
+    assert all("source_tier_adjustment" not in a for a in with_original)
+
+
+def test_relation_search_preserves_the_two_subjects_and_recency():
+    query, subjects = nr.relation_search("최근 원달러 환율 수입물가", "환율 상승과 물가")
+
+    assert query == "최근 환율 상승 물가 영향"
+    assert subjects == ["환율", "물가"]
+
+
+@pytest.mark.parametrize("question", ["최근 원·달러 환율이 오른 이유", "성장주와 가치주"])
+def test_relation_search_keeps_the_existing_query_for_other_intents(question):
+    assert nr.relation_search("기존 검색어", question) == ("기존 검색어", [])
+
+
+def test_relation_reranking_promotes_a_direct_explanation_without_dropping_candidates(monkeypatch):
+    class FakeEmbedding:
+        def encode(self, texts):
+            return np.ones((len(texts), 1))
+
+    monkeypatch.setattr(nr, "load_embedding_model", FakeEmbedding)
+    different_subject = {
+        "title": "항공주, 환율과 물가 영향 분석",
+        "summary": "환율 상승 때문에 수입물가가 상승했다.",
+    }
+    reversed_direction = {
+        "title": "물가 압력이 환율에 미친 영향",
+        "summary": "물가 상승 때문에 환율이 올랐다.",
+    }
+    explanation = {
+        "title": "수입물가 상승, 환율 전가 경로",
+        "summary": "환율이 급등하면서 원자재 가격이 올라 물가가 상승했다.",
+    }
+    articles = [different_subject, reversed_direction, explanation]
+
+    results = nr.rerank_relation_articles(articles, "환율 상승과 물가", ["환율", "물가"])
+
+    assert results == [explanation, different_subject, reversed_direction]
+    assert nr.rerank_relation_articles(results, "환율 상승과 물가", ["환율", "물가"]) == results

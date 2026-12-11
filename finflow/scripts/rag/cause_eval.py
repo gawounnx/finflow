@@ -161,6 +161,7 @@ def score(ranking: dict[str, Any], labels: dict[str, Any]) -> dict[str, Any]:
             case_labels.append(item["label"] if item else None)
             domains[article["domain"]] += 1
         top3, top5 = case_labels[:3], case_labels[:5]
+        reciprocal_rank = next((1 / rank for rank, label in enumerate(top3, 1) if label == CAUSE), 0.0)
         cases.append({
             "id": case["id"],
             "question": case["question"],
@@ -171,6 +172,7 @@ def score(ranking: dict[str, Any], labels: dict[str, Any]) -> dict[str, Any]:
             "cause_ratio_top3": top3.count(CAUSE) / len(top3) if top3 else 0.0,
             "cause_ratio_top5": top5.count(CAUSE) / len(top5) if top5 else 0.0,
             "hit_at_3": CAUSE in top3,
+            "reciprocal_rank_at_3": reciprocal_rank,
             "template_duplicates_top5": template_duplicates([a["title"] for a in sources[:5]]),
         })
 
@@ -183,6 +185,7 @@ def score(ranking: dict[str, Any], labels: dict[str, Any]) -> dict[str, Any]:
             "cause_ratio_top3": round(sum(c["cause_ratio_top3"] for c in cases) / count, 3),
             "cause_ratio_top5": round(sum(c["cause_ratio_top5"] for c in cases) / count, 3),
             "hit_at_3": sum(c["hit_at_3"] for c in cases),
+            "mrr_at_3": round(sum(c["reciprocal_rank_at_3"] for c in cases) / count, 3),
             "template_duplicates_top5": sum(c["template_duplicates_top5"] for c in cases),
         },
         "domains": dict(domains.most_common()),

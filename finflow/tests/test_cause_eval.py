@@ -51,6 +51,8 @@ def test_labels_are_per_question_and_metrics_use_top3():
     case = result["cases"][0]
     assert result["complete"] is True
     assert case["hit_at_3"] is True
+    assert case["reciprocal_rank_at_3"] == 0.5
+    assert result["overall"]["mrr_at_3"] == 0.5
     assert abs(case["cause_ratio_top3"] - 1 / 3) < 1e-9
     assert case["cause_ratio_top5"] == 0.4
     assert case["labels"][0]["label"] == "무관"      # 다른 질문의 라벨을 쓰지 않는다.
@@ -64,3 +66,4 @@ def test_unlabeled_articles_are_reported_not_counted_as_cause():
     assert result["complete"] is False
     assert result["unlabeled"][0]["original_url"] == urls[0]
     assert result["cases"][0]["hit_at_3"] is False
+    assert result["overall"]["mrr_at_3"] == 0.0
