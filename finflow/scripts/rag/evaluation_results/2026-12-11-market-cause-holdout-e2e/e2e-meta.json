@@ -1,0 +1,25 @@
+{
+  "commit": "ef1e67d",
+  "snapshot_generation": "1796612454094442",
+  "as_of": "2026-12-07T12:03:35+09:00",
+  "model": "gemini-flash-latest",
+  "api_version": "v1beta",
+  "questions": [
+    "이번 주 코스피 변동 원인",
+    "금리와 은행주의 관계",
+    "반도체 주가 상승 이유",
+    "최근 원·달러 환율이 오른 이유",
+    "외국인 순매도가 이어지는 이유",
+    "오늘 국채 금리가 움직인 배경",
+    "환율 상승이 물가에 미치는 영향"
+  ],
+  "repeats": 3,
+  "run_elapsed_s": 533.1,
+  "judge_elapsed_s": 103.3,
+  "api_calls": {
+    "run_calls": 42,
+    "judge_calls": 21,
+    "retries": 0
+  },
+  "total_api_calls": 63
+}

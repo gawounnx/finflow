@@ -1,0 +1,226 @@
+{
+  "as_of": "2026-12-07T12:03:35+09:00",
+  "model": "gemini-flash-latest",
+  "api_calls": 8,
+  "cases": [
+    {
+      "id": "oil-and-airlines",
+      "question": "유가 하락과 항공주",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "국제유가 하락이 항공사의 연료비·비용 부담 완화 및 항공주 주가·실적에 미치는 영향을 설명하는 기사.",
+      "news_query": "국제 유가 하락 대한항공 아시아나항공 항공주 주가 실적 영향",
+      "analysis": {
+        "intent": "국제 유가 하락이 항공사 주가 및 수익성에 미치는 영향과 상관관계를 파악하고자 함",
+        "financial_term_query": "원자재 가격 변동이 기업 영업비용과 주가 수익성에 미치는 전이 효과",
+        "financial_term_queries": [
+          "원가부담",
+          "유가",
+          "영업이익",
+          "환율",
+          "비용편익분석"
+        ],
+        "news_query": "국제 유가 하락 대한항공 아시아나항공 항공주 주가 실적 영향",
+        "keywords": [
+          "유가 하락",
+          "항공주",
+          "원자재 가격",
+          "항공사 실적",
+          "유류비"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "chip-and-kospi",
+      "question": "반도체 주가 변동과 코스피",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "반도체주(삼성전자·SK하이닉스·AI 반도체) 흐름이 코스피 등락·방향에 미치는 영향을 설명하는 기사.",
+      "news_query": "삼성전자 SK하이닉스 반도체 주가 변동 코스피 지수 영향",
+      "analysis": {
+        "intent": "반도체 업종의 주가 변동이 코스피 지수에 미치는 영향과 상관관계를 파악하고자 함",
+        "financial_term_query": "시가총액 비중 주가지수 민감도 업종별 주가 상관관계",
+        "financial_term_queries": [
+          "시가총액",
+          "주가지수",
+          "상관분석",
+          "체계적 위험",
+          "포트폴리오 분산효과"
+        ],
+        "news_query": "삼성전자 SK하이닉스 반도체 주가 변동 코스피 지수 영향",
+        "keywords": [
+          "반도체",
+          "코스피",
+          "주가 변동",
+          "시가총액",
+          "삼성전자",
+          "SK하이닉스"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "dollar-and-gold",
+      "question": "달러 상승과 금값의 관계",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "달러 강세(절상)가 국제 금값·귀금속 가격에 미치는 영향을 설명하는 기사.",
+      "news_query": "달러 강세 달러인덱스 상승 국제 금값 금 시세 전망 상관관계",
+      "analysis": {
+        "intent": "달러 가치 상승이 금 가격에 미치는 영향과 두 자산 간의 상관관계를 파악하고자 함",
+        "financial_term_query": "달러 가치 변동과 금 가격의 역의 상관관계 및 안전자산 수요",
+        "financial_term_queries": [
+          "안전자산",
+          "환율",
+          "인플레이션 헤지",
+          "기축통화",
+          "기회비용"
+        ],
+        "news_query": "달러 강세 달러인덱스 상승 국제 금값 금 시세 전망 상관관계",
+        "keywords": [
+          "달러 강세",
+          "금값",
+          "환율",
+          "안전자산",
+          "역상관관계"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "rate-and-realestate",
+      "question": "금리와 부동산의 관계",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "고금리·금리 부담이 주택 매수심리, 아파트 거래량, 집값, 부동산 차환 등에 미치는 영향을 설명하는 기사.",
+      "news_query": "한국은행 기준금리 인하 인상 부동산 시장 집값 전망 주택담보대출 금리 영향",
+      "analysis": {
+        "intent": "금리 변동이 부동산 시장 및 주택 가격에 미치는 영향과 상관관계를 파악하고자 함",
+        "financial_term_query": "기준금리 변동에 따른 주택담보대출금리 자산가격 할인율 유동성 부동산 시장 영향",
+        "financial_term_queries": [
+          "기준금리",
+          "주택담보대출",
+          "자산가격",
+          "유동성",
+          "부채상환비율(DTI)",
+          "기회비용"
+        ],
+        "news_query": "한국은행 기준금리 인하 인상 부동산 시장 집값 전망 주택담보대출 금리 영향",
+        "keywords": [
+          "금리",
+          "부동산",
+          "주택가격",
+          "주택담보대출",
+          "유동성"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "fx-and-exports",
+      "question": "환율 변동이 수출에 미치는 영향",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "환율 변동·원화 강세/약세가 수출기업 수익성·환차손·수출 전망에 미치는 영향을 설명하는 기사.",
+      "news_query": "원달러 환율 변동 수출 실적 무역수지 영향 기업 채산성 전망",
+      "analysis": {
+        "intent": "환율 변동이 수출 기업 및 무역 수지에 미치는 파급 효과와 메커니즘을 파악하고자 함",
+        "financial_term_query": "환율 변동이 가격경쟁력 무역수지 경상수지에 미치는 파급 경로와 J커브 효과",
+        "financial_term_queries": [
+          "환율변동",
+          "가격경쟁력",
+          "J커브 효과",
+          "무역수지",
+          "경상수지",
+          "환위험"
+        ],
+        "news_query": "원달러 환율 변동 수출 실적 무역수지 영향 기업 채산성 전망",
+        "keywords": [
+          "환율",
+          "수출",
+          "무역수지",
+          "가격경쟁력",
+          "원달러"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "oil-and-prices",
+      "question": "유가 상승이 물가에 미치는 영향",
+      "corpus_status": "has_evidence",
+      "expected_evidence": "국제유가 변동(상승/하락)이 소비자물가·인플레이션 압력에 미치는 경로를 설명하는 기사.",
+      "news_query": "국제 유가 상승 물가 상승 소비자물가 인플레이션 영향 전망",
+      "analysis": {
+        "intent": "국제 유가 상승이 소비자물가 및 전반적인 인플레이션에 미치는 파급 효과를 파악하고자 함",
+        "financial_term_query": "유가 상승으로 인한 비용인상인플레이션 및 물가 파급효과",
+        "financial_term_queries": [
+          "비용인상인플레이션",
+          "소비자물가지수",
+          "수입물가지수",
+          "기대인플레이션율",
+          "생산자물가지수"
+        ],
+        "news_query": "국제 유가 상승 물가 상승 소비자물가 인플레이션 영향 전망",
+        "keywords": [
+          "유가 상승",
+          "물가",
+          "인플레이션",
+          "소비자물가",
+          "에너지 가격"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "rate-and-ev",
+      "question": "금리와 전기차주의 관계",
+      "corpus_status": "corpus_limit",
+      "expected_evidence": "금리 변화가 전기차주 주가·수요·수익성에 미치는 영향을 직접 설명하는 기사 (스냅샷 코퍼스 내 직접 근거 부재).",
+      "news_query": "기준금리 변동 전기차 배터리 2차전지 주가 영향 성장주 약세 전망",
+      "analysis": {
+        "intent": "금리 변동이 전기차 관련 주가에 미치는 영향과 그 원인을 파악하고자 함",
+        "financial_term_query": "성장주 밸류에이션에 미치는 할인율 시장금리 자본조달비용의 영향",
+        "financial_term_queries": [
+          "할인율",
+          "성장주",
+          "자본비용",
+          "시장금리",
+          "미래현금흐름"
+        ],
+        "news_query": "기준금리 변동 전기차 배터리 2차전지 주가 영향 성장주 약세 전망",
+        "keywords": [
+          "금리",
+          "전기차주",
+          "성장주",
+          "할인율",
+          "밸류에이션"
+        ],
+        "used_fallback": false
+      }
+    },
+    {
+      "id": "tariff-and-auto",
+      "question": "관세와 자동차주의 관계",
+      "corpus_status": "corpus_limit",
+      "expected_evidence": "관세 변화가 자동차주 실적·주가에 미치는 인과를 직접 설명하는 기사 (스냅샷 코퍼스 내 직접 근거 부재).",
+      "news_query": "미국 수입 관세 부과 현대차 기아 자동차주 주가 영향 전망",
+      "analysis": {
+        "intent": "관세 부과나 변동이 자동차 기업 주가와 수익성에 미치는 영향을 파악하고자 함",
+        "financial_term_query": "무역 관세 부과가 수출 기업의 채산성과 주가에 미치는 영향 및 무역장벽",
+        "financial_term_queries": [
+          "관세",
+          "무역장벽",
+          "수출경쟁력",
+          "교역조건",
+          "환율변동위험"
+        ],
+        "news_query": "미국 수입 관세 부과 현대차 기아 자동차주 주가 영향 전망",
+        "keywords": [
+          "관세",
+          "자동차주",
+          "수출",
+          "통상압박",
+          "주가영향"
+        ],
+        "used_fallback": false
+      }
+    }
+  ]
+}

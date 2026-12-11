@@ -1,0 +1,76 @@
+{
+  "judge_errors": 0,
+  "overall": {
+    "answers": 21,
+    "answers_with_unsupported": 4,
+    "unsupported_claims": 8,
+    "general_claims": 46,
+    "news_claims_mean": 2.52,
+    "states_insufficient": 3
+  },
+  "cases": [
+    {
+      "question": "이번 주 코스피 변동 원인",
+      "answers": 3,
+      "answers_with_unsupported": 1,
+      "unsupported_claims": 2,
+      "general_claims": 6,
+      "news_claims_mean": 3.67,
+      "states_insufficient": 0
+    },
+    {
+      "question": "금리와 은행주의 관계",
+      "answers": 3,
+      "answers_with_unsupported": 0,
+      "unsupported_claims": 0,
+      "general_claims": 8,
+      "news_claims_mean": 2.67,
+      "states_insufficient": 0
+    },
+    {
+      "question": "반도체 주가 상승 이유",
+      "answers": 3,
+      "answers_with_unsupported": 1,
+      "unsupported_claims": 1,
+      "general_claims": 4,
+      "news_claims_mean": 2,
+      "states_insufficient": 0
+    },
+    {
+      "question": "최근 원·달러 환율이 오른 이유",
+      "answers": 3,
+      "answers_with_unsupported": 0,
+      "unsupported_claims": 0,
+      "general_claims": 3,
+      "news_claims_mean": 5,
+      "states_insufficient": 0
+    },
+    {
+      "question": "외국인 순매도가 이어지는 이유",
+      "answers": 3,
+      "answers_with_unsupported": 0,
+      "unsupported_claims": 0,
+      "general_claims": 8,
+      "news_claims_mean": 1.33,
+      "states_insufficient": 3
+    },
+    {
+      "question": "오늘 국채 금리가 움직인 배경",
+      "answers": 3,
+      "answers_with_unsupported": 0,
+      "unsupported_claims": 0,
+      "general_claims": 7,
+      "news_claims_mean": 2,
+      "states_insufficient": 0
+    },
+    {
+      "question": "환율 상승이 물가에 미치는 영향",
+      "answers": 3,
+      "answers_with_unsupported": 2,
+      "unsupported_claims": 5,
+      "general_claims": 10,
+      "news_claims_mean": 1,
+      "states_insufficient": 0
+    }
+  ]
+}

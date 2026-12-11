@@ -25,6 +25,8 @@ def test_cause_question_prompt_carries_cause_rules():
 
     assert CAUSE_QUESTION_RULES in prompt
     assert "일반적으로는" in prompt
+    assert "간접적으로 관련된 뉴스" in prompt
+    assert "예외 없이" in prompt
     # 근거가 있는 원인까지 흐리게 말하지 않도록(과잉 유보 방지)
     assert "빠짐없이" in prompt
 
