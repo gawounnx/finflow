@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import chromadb
@@ -28,6 +30,35 @@ DEFAULT_NEWS_PATH = (
 CHROMA_PATH = PROJECT_ROOT / "data" / "chroma"
 NEWS_COLLECTION_NAME = "financial_news"
 MODEL_NAME = "kekeappa/kor-static-embedding-128"
+SOURCE_TIER_PATH = Path(__file__).with_name("news_source_tiers.json")
+SOURCE_TIER_ADJUSTMENTS = {1: 0.75, 2: 0.0, 3: -0.75}
+logger = logging.getLogger(__name__)
+
+
+@lru_cache(maxsize=1)
+def load_news_source_tiers() -> dict[str, int]:
+    return json.loads(SOURCE_TIER_PATH.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=512)
+def news_source_tier(host: str) -> int:
+    tiers = load_news_source_tiers()
+    labels = host.rstrip(".").lower().split(".")
+    for index in range(len(labels) - 1):
+        domain = ".".join(labels[index:])
+        if domain in tiers:
+            return tiers[domain]
+    if host:
+        logger.debug("Unclassified news publisher: %s", host)
+    return 2
+
+
+def source_tier_adjustment(url: str) -> float:
+    try:
+        host = urlsplit(url).hostname or ""
+    except ValueError:
+        return 0.0
+    return SOURCE_TIER_ADJUSTMENTS[news_source_tier(host)]
 
 # 뉴스 파이프라인(load_news_to_chromadb.py)이 남기는 보관 기간과 같은 값을 쓴다.
 DEFAULT_NEWS_RETENTION_DAYS = 7
@@ -1197,6 +1228,7 @@ def search_financial_news(
 
     if has_cause_intent(original_query):
         subject_terms = cause_subject_terms(str(original_query))
+        has_clear_subject = 0 < len(subject_terms) <= CAUSE_SUBJECT_MAX_TERMS
         for article in scored_articles:
             adjustment = cause_adjustment(
                 str(article.get("title", "")),
@@ -1204,7 +1236,16 @@ def search_financial_news(
                 subject_terms,
             )
             article["cause_adjustment"] = adjustment
-            article["retrieval_score"] = round(article["retrieval_score"] + adjustment, 4)
+            source_adjustment = 0.0
+            if has_clear_subject:
+                source_adjustment = source_tier_adjustment(str(article.get("original_url") or ""))
+                # 매체 등급만으로 원인이나 대상의 관련성이 낮은 기사를 올리지 않는다.
+                if adjustment <= 0:
+                    source_adjustment = min(source_adjustment, 0.0)
+            article["source_tier_adjustment"] = source_adjustment
+            article["retrieval_score"] = round(
+                article["retrieval_score"] + adjustment + source_adjustment, 4
+            )
 
     scored_articles.sort(
         key=lambda article: (
