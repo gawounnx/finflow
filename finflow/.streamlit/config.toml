@@ -1,30 +1,32 @@
-# FinFlow 디자인 토큰 (밝고 정돈된 금융 앱 톤)
-# - 배경: 옅은 회색, 콘텐츠: 흰색 카드, 주요 행동: 파란색
-# - 색·서체·모서리는 여기서 정하고, styles/main.css는 테마로 표현할 수 없는 규칙만 둔다.
+# FinFlow 디자인 토큰 (토스증권 · Npay 증권 스타일 라이트 모드 금융 대시보드)
+# - 배경: 쿨 라이트 그레이(#F4F6F8), 카드 표면: 화이트(#FFFFFF) + 1px 보더(#E5E8EB)
+# - 색·서체·기본 모서리는 여기서 통일하고, styles/main.css는 레이아웃·카드·시맨틱 배지 규칙을 담당한다.
 
 [theme]
 base = "light"
 
-primaryColor = "#3182F6"              # 주요 행동(파랑). 흰 글씨 대비 확보
-backgroundColor = "#F2F4F6"           # 페이지 배경(옅은 회색)
-secondaryBackgroundColor = "#F9FAFB"  # 입력·보조 영역
-textColor = "#191F28"                 # 본문
+primaryColor = "#3182F6"               # 주요 액션(토스 블루). 흰 텍스트 대비 확보
+backgroundColor = "#F4F6F8"            # 페이지 배경(차분한 쿨 그레이)
+secondaryBackgroundColor = "#FFFFFF"   # 위젯·카드 보조 표면
+textColor = "#191F28"                  # 본문 기본 텍스트
 linkColor = "#3182F6"
-borderColor = "#E5E8EB"
+borderColor = "#E5E8EB"                # 1px 정돈된 보더
+dataframeBorderColor = "#E5E8EB"
+dataframeHeaderBackgroundColor = "#F9FAFB"
 linkUnderline = false
 showWidgetBorder = true
-showSidebarBorder = false
+showSidebarBorder = true
 
-blueColor = "#3182F6"
-greenColor = "#03B26C"
-orangeColor = "#FE9800"
-redColor = "#F04452"
+blueColor = "#3182F6"                  # 하락·인하·강조 시맨틱
+greenColor = "#03B26C"                 # 정상·사전 생성 상태
+orangeColor = "#F59E0B"                # 주의·직접 근거 한계 안내
+redColor = "#F04452"                   # 상승·인상 시맨틱 (한국 증시 기준)
 grayColor = "#6B7684"
 
-font = "'Pretendard Variable':https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"
+font = "'Pretendard Variable':https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 baseFontSize = 15
 baseFontWeight = 400
-headingFontSizes = ["26px", "20px", "17px", "15px", "14px", "13px"]
+headingFontSizes = ["28px", "20px", "17px", "15px", "14px", "13px"]
 headingFontWeights = [700, 700, 600, 600, 600, 600]
 
 baseRadius = "12px"
@@ -32,7 +34,7 @@ buttonRadius = "12px"
 
 [theme.sidebar]
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F2F4F6"
+secondaryBackgroundColor = "#F4F6F8"
 textColor = "#333D4B"
 borderColor = "#E5E8EB"
 

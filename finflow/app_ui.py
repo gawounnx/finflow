@@ -71,6 +71,11 @@ def render_header() -> None:
     )
 
 
+def navigate_to_rate_decisions() -> None:
+    """랜딩의 기준금리 섹션에서 기준금리 결정 카드 페이지로 이동합니다."""
+    st.session_state.selected_page = RATE_DECISIONS_PAGE
+
+
 def render_sidebar() -> str:
     """FinFlow의 왼쪽 내비게이션 메뉴를 출력합니다."""
     with st.sidebar:
@@ -88,6 +93,7 @@ def render_sidebar() -> str:
                 "데이터 파이프라인",
                 "프로젝트 정보",
             ],
+            key="selected_page",
             label_visibility="collapsed",
         )
 
@@ -97,6 +103,21 @@ def render_sidebar() -> str:
             width="stretch",
             on_click=reset_search,
             key="new_search",
+        )
+
+        st.markdown(
+            compact_html(f"""
+            <div class="ff-sidebar-divider"></div>
+            <div class="ff-sidebar-card">
+                <p class="ff-sidebar-card-title">연동 금융 데이터</p>
+                <ul class="ff-sidebar-list">
+                    <li><span class="ff-sidebar-bullet"></span><span>한국은행 경제금융용어 공식 정의</span></li>
+                    <li><span class="ff-sidebar-bullet"></span><span>최근 {get_news_retention_days()}일 금융뉴스 (08·12·18시 갱신)</span></li>
+                    <li><span class="ff-sidebar-bullet"></span><span>한국은행 기준금리 결정문 · ECOS 종가</span></li>
+                </ul>
+            </div>
+            """),
+            unsafe_allow_html=True,
         )
 
     return selected_page
@@ -154,7 +175,7 @@ def describe_pipeline_message(health: PipelineHealth) -> str:
 
 
 def render_status_summary(health: PipelineHealth) -> None:
-    """갱신 상태 카드. 최근 갱신·다음 예정을 각각 한 줄에 둡니다."""
+    """슬림 인라인 데이터 최신성·파이프라인 상태 배지."""
     tone = STATUS_TONES[health.state]
     detail = (
         f'<p class="ff-status-detail">{html.escape(health.detail)}</p>'
@@ -165,11 +186,13 @@ def render_status_summary(health: PipelineHealth) -> None:
     st.markdown(
         compact_html(f"""
         <div class="ff-status ff-status--{tone}">
-            <div class="ff-status-head">
-                <span class="ff-dot" aria-hidden="true"></span>
-                <span class="ff-status-label">{html.escape(health.label)}</span>
+            <div class="ff-status-left">
+                <div class="ff-status-head">
+                    <span class="ff-dot" aria-hidden="true"></span>
+                    <span class="ff-status-label">{html.escape(health.label)}</span>
+                </div>
+                <p class="ff-status-msg">{html.escape(describe_pipeline_message(health))}</p>
             </div>
-            <p class="ff-status-msg">{html.escape(describe_pipeline_message(health))}</p>
             <dl class="ff-status-rows">
                 <div><dt>최근 갱신</dt><dd>{format_kst(health.last_updated)}</dd></div>
                 <div><dt>다음 예정</dt><dd>{format_kst(health.next_scheduled)}</dd></div>
@@ -182,28 +205,24 @@ def render_status_summary(health: PipelineHealth) -> None:
 
 
 def render_topbar(status: NewsSnapshotStatus) -> None:
-    """페이지 제목과 뉴스 갱신 상태를 출력합니다."""
-    title_col, status_col = st.columns([3, 2], gap="large")
-
-    with title_col:
-        # 서비스 차별점 한 줄(설문 의견 "단순 한 분야 AI"): 일반 AI 답변과 달리 공식 정의와
-        # 최근 기사를 근거로 답하고, 쓴 근거를 원문 링크와 함께 보여준다.
-        st.markdown(
-            compact_html(f"""
-            <section class="ff-hero">
-                <p class="ff-eyebrow">AI 금융 검색</p>
-                <h1>궁금한 금융 개념을 물어보세요</h1>
-                <p class="ff-hero-desc">
-                    한국은행 공식 용어 정의와 최근 {get_news_retention_days()}일 기사를 근거로 답하고,
-                    쓴 근거를 원문 링크와 함께 보여드려요.
-                </p>
-            </section>
-            """),
-            unsafe_allow_html=True,
-        )
-
-    with status_col:
-        render_status_summary(evaluate_pipeline(status))
+    """간결한 서비스 정체성 히어로와 슬림 데이터 상태 배지를 출력합니다."""
+    st.markdown(
+        compact_html(f"""
+        <section class="ff-hero">
+            <span class="ff-hero-badge">
+                <span class="ff-hero-badge-dot" aria-hidden="true"></span>
+                FinFlow · AI 금융 인텔리전스
+            </span>
+            <h1>궁금한 금융 개념과 시장 흐름을 한눈에</h1>
+            <p class="ff-hero-desc">
+                한국은행 공식 경제금융용어와 최근 {get_news_retention_days()}일 뉴스를 연결해
+                인과 흐름과 원문 근거를 함께 정리해 드려요.
+            </p>
+        </section>
+        """),
+        unsafe_allow_html=True,
+    )
+    render_status_summary(evaluate_pipeline(status))
 
 
 def render_pipeline(status: NewsSnapshotStatus) -> None:
@@ -427,6 +446,8 @@ def extract_reference_terms(
 def highlight_terms_in_answer(
     answer: str,
     terms: list[str],
+    *,
+    seen: set[str] | None = None,
 ) -> str:
     """답변 본문에서 각 금융용어가 처음 나오는 곳만 강조합니다."""
     # Gemini가 강조용 Markdown을 반환해도 HTML 화면에 별표가 노출되지
@@ -442,7 +463,7 @@ def highlight_terms_in_answer(
 
     # 원문에서 겹치는 용어는 긴 쪽을 우선하고, 각 조각을 출력할 때 이스케이프한다.
     pattern = re.compile("|".join(re.escape(term) for term in valid_terms), re.IGNORECASE)
-    seen: set[str] = set()
+    seen_terms = seen if seen is not None else set()
     parts: list[str] = []
     end = 0
     for match in pattern.finditer(clean_answer):
@@ -450,9 +471,9 @@ def highlight_terms_in_answer(
         term = match.group()
         key = term.casefold()
         escaped = html.escape(term)
-        if key not in seen:
+        if key not in seen_terms:
             escaped = f'<mark class="financial-term-highlight">{escaped}</mark>'
-            seen.add(key)
+            seen_terms.add(key)
         parts.append(escaped)
         end = match.end()
     parts.append(html.escape(clean_answer[end:]))
@@ -538,7 +559,8 @@ def choose_suggestion(index: int) -> None:
 
 
 def reset_search() -> None:
-    """현재 질문과 검색 결과를 초기화합니다."""
+    """현재 질문과 검색 결과를 초기화하고 검색 화면으로 돌아갑니다."""
+    st.session_state.selected_page = "AI 금융 검색"
     st.session_state.search_question = ""
     st.session_state.search_result = None
     st.session_state.pop("answered_question", None)
@@ -693,6 +715,247 @@ def render_answer_html(answer: str, terms: list[str]) -> str:
     return "".join(f"<p>{part}</p>" for part in paragraphs if part)
 
 
+SUGGESTION_CARD_META: dict[str, tuple[str, str]] = {
+    "base-rate-definition": ("금리 · 용어 정의", "def"),
+    "cpi-definition": ("물가 · 용어 정의", "def"),
+    "kospi-weekly-cause": ("증시 · 시장 원인", "cause"),
+    "chip-stock-movement-cause": ("반도체 · 시장 원인", "cause"),
+    "usd-krw-movement-cause": ("환율 · 시장 원인", "cause"),
+    "fixed-variable-loan-rates": ("대출 · 금리 비교", "compare"),
+}
+
+_LIMIT_MARKERS = (
+    "제공된 뉴스에는",
+    "직접적인 기사 근거",
+    "직접 언급한 기사는",
+    "직접 근거는",
+    "직접 근거가 부족",
+    "근거가 부족",
+    "기사는 확인되지 않",
+    "확인되지 않습니다",
+    "나와 있지 않",
+)
+_GENERAL_MARKERS = (
+    "일반적으로는",
+    "일반적으로 ",
+    "보통은 ",
+    "통상적으로",
+    "경제 원리상",
+    "이론적으로는",
+)
+_NEWS_MARKERS = (
+    "기사에 따르면",
+    "뉴스에 따르면",
+    "보도에 따르면",
+    "최근 뉴스",
+    "기사에서는",
+    "보도에서는",
+    "기사와",
+    "뉴스 기사를 통해",
+)
+_CONCEPT_MARKERS = (
+    "금융용어로 살펴보면",
+    "예를 들어",
+    "지표입니다",
+    "지표로,",
+    "의미합니다",
+)
+_GENERAL_SPLIT_RE = re.compile(
+    r"(?<=[.!?다요]\s)(?=(?:일반적으로는|일반적으로\s|보통은\s|통상적으로))"
+)
+
+ANSWER_STEP_META: dict[str, tuple[str, str]] = {
+    "news": ("뉴스 근거 · 시장 흐름", "news"),
+    "general": ("일반 경제 원리", "general"),
+    "limit": ("직접 근거 안내", "limit"),
+    "detail": ("핵심 개념 · 풀이", "detail"),
+}
+
+
+def classify_answer_block(text: str) -> str:
+    """답변 문단의 성격을 뉴스 근거 / 일반 경제 원리 / 근거 한계 / 핵심 풀이로 분류합니다."""
+    if any(marker in text for marker in _LIMIT_MARKERS):
+        return "limit"
+    if any(marker in text for marker in _GENERAL_MARKERS):
+        return "general"
+    if any(marker in text for marker in _NEWS_MARKERS):
+        return "news"
+    if any(marker in text for marker in _CONCEPT_MARKERS):
+        return "detail"
+    if any(marker in text for marker in ("원인", "영향", "배경", "상승", "하락", "변동")):
+        return "news"
+    return "detail"
+
+
+def split_answer_sections(body: str) -> tuple[str, list[tuple[str, str]]]:
+    """답변 본문을 (핵심 요약 1문단, 나머지 인과/상세 블록 목록)으로 나눕니다.
+
+    문단 수와 무관하게 텍스트를 누락·중복하지 않으며, 단문(1문단) 답변에서는
+    빈 상세 목록을 반환해 레이아웃이 깨지지 않도록 안전하게 폴백합니다.
+    """
+    cleaned = body.strip()
+    if not cleaned:
+        return "", []
+
+    paragraphs = [
+        part.strip()
+        for part in re.split(r"\n\s*\n", cleaned)
+        if part.strip()
+    ]
+    if not paragraphs:
+        return "", []
+
+    summary = paragraphs[0]
+    detail_blocks: list[tuple[str, str]] = []
+    for paragraph in paragraphs[1:]:
+        split_parts = [
+            segment.strip()
+            for segment in _GENERAL_SPLIT_RE.split(paragraph, maxsplit=1)
+            if segment.strip()
+        ]
+        if len(split_parts) == 2:
+            detail_blocks.append((classify_answer_block(split_parts[0]), split_parts[0]))
+            detail_blocks.append(("general", split_parts[1]))
+        else:
+            detail_blocks.append((classify_answer_block(paragraph), paragraph))
+
+    return summary, detail_blocks
+
+
+def render_structured_answer_html(body: str, terms: list[str]) -> str:
+    """답변 본문을 1단(핵심 요약) + 2단(인과 경로 · 근거 구분) HTML로 렌더링합니다."""
+    summary, detail_blocks = split_answer_sections(body)
+    if not summary:
+        return ""
+
+    seen: set[str] = set()
+    summary_html = highlight_terms_in_answer(summary, terms, seen=seen)
+    parts = [
+        compact_html(f"""
+        <div class="ff-summary-box">
+            <span class="ff-block-kicker">핵심 요약</span>
+            <p>{summary_html}</p>
+        </div>
+        """)
+    ]
+
+    if detail_blocks:
+        has_general = any(kind == "general" for kind, _ in detail_blocks)
+        has_news = any(kind == "news" for kind, _ in detail_blocks)
+        legend_items: list[str] = []
+        if has_news:
+            legend_items.append(
+                '<span class="ff-legend-item"><span class="ff-legend-dot ff-legend-dot--down"></span>뉴스 근거</span>'
+            )
+        if has_general:
+            legend_items.append(
+                '<span class="ff-legend-item"><span class="ff-legend-dot" style="background:#64748b"></span>일반 경제 원리</span>'
+            )
+        legend_html = (
+            f'<div class="ff-causal-legend">{"".join(legend_items)}</div>'
+            if legend_items
+            else ""
+        )
+
+        step_cards: list[str] = []
+        for kind, text in detail_blocks:
+            badge_label, badge_tone = ANSWER_STEP_META.get(kind, ("핵심 풀이", "detail"))
+            rendered_text = highlight_terms_in_answer(text, terms, seen=seen)
+            step_cards.append(
+                compact_html(f"""
+                <div class="ff-flow-step ff-flow-step--{badge_tone}">
+                    <span class="ff-step-badge ff-step-badge--{badge_tone}">{html.escape(badge_label)}</span>
+                    <p>{rendered_text}</p>
+                </div>
+                """)
+            )
+
+        parts.append(
+            compact_html(f"""
+            <div class="ff-causal-section">
+                <div class="ff-causal-head">
+                    <p class="ff-causal-title">인과 경로 · 상세 분석</p>
+                    {legend_html}
+                </div>
+                <div class="ff-causal-list">{"".join(step_cards)}</div>
+            </div>
+            """)
+        )
+
+    return "".join(parts)
+
+
+def render_source_cards_strip(
+    news_articles: list[dict[str, Any]],
+    cited_titles: set[str] | None = None,
+) -> None:
+    """답변 3단: Perplexity 스타일 근거 기사 카드 그리드."""
+    if not news_articles:
+        return
+
+    cited_titles = cited_titles or set()
+    cards_html: list[str] = []
+    for index, article in enumerate(news_articles[:6], start=1):
+        title = str(
+            article.get("title")
+            or article.get("news_title")
+            or f"관련 뉴스 {index}"
+        ).strip()
+        published = format_published_at(
+            article.get("published_at")
+            or article.get("pub_date")
+            or article.get("date")
+            or ""
+        )
+        url = safe_external_url(
+            article.get("original_url")
+            or article.get("url")
+            or article.get("link")
+            or article.get("originallink")
+            or ""
+        )
+        source = str(article.get("source") or "").strip()
+        if not source and url:
+            source = urlparse(url).netloc.removeprefix("www.")
+        domain_label = source or "금융 뉴스"
+        cited_class = " ff-source-card--cited" if title in cited_titles else ""
+        date_html = html.escape(published) if published else "최근 기사"
+        link_hint = '<span class="ff-source-link-hint">원문 ↗</span>' if url else ""
+
+        inner = compact_html(f"""
+            <div class="ff-source-card-top">
+                <span class="ff-source-idx">{index}</span>
+                <span class="ff-source-domain">{html.escape(domain_label)}</span>
+            </div>
+            <p class="ff-source-card-title">{html.escape(title)}</p>
+            <div class="ff-source-card-foot">
+                <span>{date_html}</span>
+                {link_hint}
+            </div>
+        """)
+
+        if url:
+            cards_html.append(
+                f'<a class="ff-source-card{cited_class}" href="{html.escape(url, quote=True)}" '
+                f'target="_blank" rel="noopener noreferrer">{inner}</a>'
+            )
+        else:
+            cards_html.append(f'<div class="ff-source-card{cited_class}">{inner}</div>')
+
+    st.markdown(
+        compact_html(f"""
+        <section class="ff-sources-section">
+            <div class="ff-sources-head">
+                <p class="ff-sources-title">근거 기사</p>
+                <span class="ff-sources-count">총 {len(news_articles[:6])}건</span>
+            </div>
+            <div class="ff-source-grid">{"".join(cards_html)}</div>
+        </section>
+        """),
+        unsafe_allow_html=True,
+    )
+
+
 ANSWER_ANCHOR_ID = "ff-answer-anchor"
 
 # 답변 자리의 위쪽 끝이 화면 높이의 이 비율보다 아래에 있으면 스크롤한다.
@@ -771,24 +1034,39 @@ def render_search_results(
     )
 
     with st.container(key="answer_card"):
-        if suggestion_snapshot_at is not None:
-            st.caption(f"{format_kst(suggestion_snapshot_at)} 뉴스 기준으로 미리 만든 답변입니다.")
+        mode_pill = (
+            '<span class="ff-meta-pill ff-meta-pill--precomputed">사전 생성</span>'
+            if suggestion_snapshot_at is not None
+            else '<span class="ff-meta-pill ff-meta-pill--realtime">실시간 분석</span>'
+        )
+        evidence_pills = (
+            f'{mode_pill}'
+            f'<span class="ff-meta-pill ff-meta-pill--neutral">근거 기사 {len(news_sources)}건</span>'
+            f'<span class="ff-meta-pill ff-meta-pill--neutral">금융용어 {len(references)}건</span>'
+        )
+        header_html = (
+            '<div class="ff-answer-header">'
+            '<p class="ff-eyebrow">답변한 질문</p>'
+            f'<div class="ff-answer-badges">{evidence_pills}</div>'
+            "</div>"
+            f'<h2 class="ff-answer-q">{html.escape(question)}</h2>'
+            if question
+            else '<div class="ff-answer-header">'
+            '<p class="ff-eyebrow">AI 답변</p>'
+            f'<div class="ff-answer-badges">{evidence_pills}</div>'
+            "</div>"
+        )
         st.markdown(
-            (
-                '<p class="ff-eyebrow">답변한 질문</p>'
-                f'<h2 class="ff-answer-q">{html.escape(question)}</h2>'
-                if question
-                else '<p class="ff-eyebrow">AI 답변</p>'
-            )
+            header_html
             + '<div class="ai-answer-content">'
-            + render_answer_html(body, reference_terms)
+            + render_structured_answer_html(body, reference_terms)
             + "</div>",
             unsafe_allow_html=True,
         )
-        st.caption(
-            f"금융용어 {len(references)}건 · 뉴스 {len(news_sources)}건을 "
-            "찾아 답변에 활용했어요"
-        )
+        if suggestion_snapshot_at is not None:
+            st.caption(f"{format_kst(suggestion_snapshot_at)} 뉴스 기준으로 미리 만든 답변입니다.")
+
+    render_source_cards_strip(news_sources, cited_titles)
 
     term_tab, news_tab = st.tabs(
         [
@@ -1153,19 +1431,47 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 width="stretch",
             )
 
-    with st.container(horizontal=True, key="suggestions", gap="small"):
-        for index, suggested_question in enumerate(SUGGESTED_QUESTIONS):
-            st.button(
-                suggested_question,
-                key=f"suggestion_{index}",
-                width="content",
-                on_click=choose_suggestion,
-                args=(index,),
-            )
-
     st.caption(
-        f"뉴스 제공 범위: 최근 {get_news_retention_days()}일 안에 발행된 기사"
+        f"뉴스 제공 범위: 최근 {get_news_retention_days()}일 안에 발행된 기사 · 한국은행 공식 경제금융용어 연동"
     )
+
+    st.markdown(
+        '<div class="ff-section-head">'
+        '<p class="ff-section-title">자주 묻는 금융 질문</p>'
+        '<p class="ff-section-sub">카드를 눌러 바로 분석 결과를 확인해 보세요</p>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    with st.container(key="suggestions"):
+        for row_start in range(0, len(SUGGESTIONS), 2):
+            cols = st.columns(2, gap="small")
+            for offset in range(2):
+                index = row_start + offset
+                if index >= len(SUGGESTIONS):
+                    break
+                suggestion = SUGGESTIONS[index]
+                tag_label, tag_tone = SUGGESTION_CARD_META.get(
+                    suggestion.question_id, (suggestion.kind, "def")
+                )
+                with cols[offset]:
+                    with st.container(key=f"suggestion_card_{index}"):
+                        st.markdown(
+                            compact_html(f"""
+                            <div class="ff-sug-meta">
+                                <span class="ff-sug-tag ff-sug-tag--{tag_tone}">{html.escape(tag_label)}</span>
+                                <span class="ff-sug-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            """),
+                            unsafe_allow_html=True,
+                        )
+                        st.button(
+                            suggestion.question,
+                            key=f"suggestion_{index}",
+                            width="stretch",
+                            on_click=choose_suggestion,
+                            args=(index,),
+                        )
 
     if suggestion_index is not None:
         submitted = True
@@ -1290,6 +1596,8 @@ def render_search(status: NewsSnapshotStatus) -> None:
                 page="finflow-search",
                 properties={**fields, **request_timing.timing_properties(timings_ms)},
             )
+    else:
+        render_rate_decisions_preview()
 
 
 RATE_DECISIONS_PAGE = "기준금리 결정 카드"
@@ -1301,10 +1609,273 @@ def load_rate_decision_cards() -> dict[str, Any]:
     return rate_decisions.load_cards()
 
 
+def _signed_tone(value: float | None) -> str:
+    if value is None or value == 0:
+        return "flat"
+    return "up" if value > 0 else "down"
+
+
+def _format_short_date(date_str: str) -> str:
+    return date_str.replace("-", ".")
+
+
+def build_rate_trajectory_svg(cards: list[dict[str, Any]], limit: int = 12) -> str:
+    """최근 기준금리 결정 추이를 경량 인라인 SVG 라인 차트로 만듭니다."""
+    recent = sorted(cards, key=lambda c: c["decision_date"])[-limit:]
+    if len(recent) < 2:
+        return ""
+
+    width, height = 680, 168
+    pad_left, pad_right, pad_top, pad_bottom = 42, 24, 24, 30
+    plot_w = width - pad_left - pad_right
+    plot_h = height - pad_top - pad_bottom
+
+    rates = [float(c["new_rate"]) for c in recent]
+    min_rate = max(0.0, min(rates) - 0.35)
+    max_rate = max(rates) + 0.35
+    span = max(max_rate - min_rate, 0.5)
+
+    points: list[tuple[float, float, dict[str, Any]]] = []
+    for idx, card in enumerate(recent):
+        x = pad_left + (plot_w * idx / (len(recent) - 1))
+        y = pad_top + plot_h * (1.0 - (float(card["new_rate"]) - min_rate) / span)
+        points.append((x, y, card))
+
+    # 수평 가이드라인 3개
+    grid_lines: list[str] = []
+    for step in range(3):
+        val = min_rate + span * (step / 2)
+        gy = pad_top + plot_h * (1.0 - step / 2)
+        grid_lines.append(
+            f'<line x1="{pad_left}" y1="{gy:.1f}" x2="{width - pad_right}" y2="{gy:.1f}" '
+            f'stroke="#E5E8EB" stroke-dasharray="3 3" stroke-width="1"/>'
+            f'<text x="{pad_left - 8}" y="{gy + 4:.1f}" text-anchor="end" '
+            f'fill="#6B7684" font-size="11" font-family="Pretendard, sans-serif">{val:.2f}%</text>'
+        )
+
+    line_coords = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in points)
+    area_coords = (
+        f"{points[0][0]:.1f},{pad_top + plot_h:.1f} "
+        + line_coords
+        + f" {points[-1][0]:.1f},{pad_top + plot_h:.1f}"
+    )
+
+    dots_and_labels: list[str] = []
+    min_idx = rates.index(min(rates))
+    max_idx = rates.index(max(rates))
+    label_indices = {0, min_idx, max_idx, len(points) - 1}
+
+    for idx, (x, y, card) in enumerate(points):
+        dot_color = "#F04452" if card["direction"] == "인상" else "#3182F6"
+        radius = 4.5 if idx == len(points) - 1 else 3.5
+        dots_and_labels.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius}" fill="{dot_color}" '
+            f'stroke="#FFFFFF" stroke-width="2"/>'
+        )
+        if idx in label_indices:
+            label_y = max(14.0, y - 10)
+            weight = "700" if idx == len(points) - 1 else "600"
+            fill = "#191F28" if idx == len(points) - 1 else "#4E5968"
+            dots_and_labels.append(
+                f'<text x="{x:.1f}" y="{label_y:.1f}" text-anchor="middle" '
+                f'fill="{fill}" font-size="11" font-weight="{weight}" '
+                f'font-family="Pretendard, sans-serif">{card["new_rate"]:.2f}%</text>'
+            )
+        if idx in (0, len(points) // 3, (2 * len(points)) // 3, len(points) - 1):
+            short_ym = card["decision_date"][2:7].replace("-", ".")
+            dots_and_labels.append(
+                f'<text x="{x:.1f}" y="{height - 8}" text-anchor="middle" '
+                f'fill="#6B7684" font-size="11" font-family="Pretendard, sans-serif">{short_ym}</text>'
+            )
+
+    return compact_html(f"""
+        <svg class="ff-rate-svg" viewBox="0 0 {width} {height}" role="img"
+             aria-label="한국은행 최근 기준금리 변경 추이 차트">
+            <defs>
+                <linearGradient id="ffRateArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3182F6" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#3182F6" stop-opacity="0.01"/>
+                </linearGradient>
+            </defs>
+            {"".join(grid_lines)}
+            <polygon points="{area_coords}" fill="url(#ffRateArea)"/>
+            <polyline points="{line_coords}" fill="none" stroke="#3182F6"
+                      stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            {"".join(dots_and_labels)}
+        </svg>
+    """)
+
+
+def render_rate_decisions_preview() -> None:
+    """랜딩 화면 하단: 한국은행 기준금리 결정 52건 핵심 지표·추이·최근 결정 카드."""
+    try:
+        data = load_rate_decision_cards()
+        cards = data.get("cards") or []
+    except Exception:
+        return
+
+    if not cards:
+        return
+
+    ordered = sorted(cards, key=lambda c: c["decision_date"], reverse=True)
+    latest = ordered[0]
+    hike_count = sum(1 for c in cards if c["direction"] == "인상")
+    cut_count = sum(1 for c in cards if c["direction"] == "인하")
+
+    latest_change = latest["change_bp"] / 100
+    latest_tone = "up" if latest["direction"] == "인상" else "down"
+
+    kospi_1d = latest["kospi"]["1d_pct"]
+    kospi_1w = latest["kospi"]["1w_pct"]
+    fx_1d = latest["usdkrw"]["1d_pct"]
+    fx_1w = latest["usdkrw"]["1w_pct"]
+
+    with st.container(key="landing_rate_section"):
+        head_col, btn_col = st.columns([4, 1], vertical_alignment="bottom")
+        with head_col:
+            st.markdown(
+                compact_html(f"""
+                <div>
+                    <p class="ff-rate-eyebrow">한국은행 통화정책 아카이브</p>
+                    <p class="ff-rate-heading">한국은행 기준금리 결정 {len(cards)}건</p>
+                    <p class="ff-rate-sub">
+                        2004년~{_format_short_date(data['through'])} 기준금리 변경 이력과
+                        발표 전후 코스피·원/달러 환율 반응(ECOS 종가)을 한눈에 비교해요.
+                    </p>
+                </div>
+                """),
+                unsafe_allow_html=True,
+            )
+        with btn_col:
+            st.button(
+                "전체 카드 보기",
+                key="open_rate_cards_btn",
+                width="stretch",
+                on_click=navigate_to_rate_decisions,
+            )
+
+        kpi_html = compact_html(f"""
+        <div class="ff-kpi-grid">
+            <div class="ff-kpi-card">
+                <p class="ff-kpi-label">
+                    <span>최근 기준금리 결정</span>
+                    <span>{_format_short_date(latest['decision_date'])}</span>
+                </p>
+                <div class="ff-kpi-value-row">
+                    <span class="ff-kpi-value">{latest['new_rate']:.2f}%</span>
+                    <span class="ff-delta-pill ff-delta-pill--{latest_tone}">
+                        {latest_change:+.2f}%p {html.escape(latest['direction'])}
+                    </span>
+                </div>
+                <p class="ff-kpi-sub">
+                    이전 {latest['previous_rate']:.2f}% · 인상 {hike_count}회 · 인하 {cut_count}회
+                </p>
+            </div>
+            <div class="ff-kpi-card">
+                <p class="ff-kpi-label">
+                    <span>발표 후 코스피 반응</span>
+                    <span>최근 결정 기준</span>
+                </p>
+                <div class="ff-kpi-pair">
+                    <span class="ff-kpi-horizon">
+                        <span class="ff-kpi-horizon-tag">1일</span>
+                        <span class="ff-kpi-horizon-num ff-val--{_signed_tone(kospi_1d)}">{html.escape(rate_decisions.format_pct(kospi_1d))}</span>
+                    </span>
+                    <span class="ff-kpi-horizon">
+                        <span class="ff-kpi-horizon-tag">1주</span>
+                        <span class="ff-kpi-horizon-num ff-val--{_signed_tone(kospi_1w)}">{html.escape(rate_decisions.format_pct(kospi_1w))}</span>
+                    </span>
+                </div>
+                <p class="ff-kpi-sub">직전 종가 {latest['kospi']['base']:,.2f} ({_format_short_date(latest['kospi']['base_date'])})</p>
+            </div>
+            <div class="ff-kpi-card">
+                <p class="ff-kpi-label">
+                    <span>발표 후 원/달러 환율</span>
+                    <span>최근 결정 기준</span>
+                </p>
+                <div class="ff-kpi-pair">
+                    <span class="ff-kpi-horizon">
+                        <span class="ff-kpi-horizon-tag">1일</span>
+                        <span class="ff-kpi-horizon-num ff-val--{_signed_tone(fx_1d)}">{html.escape(rate_decisions.format_pct(fx_1d))}</span>
+                    </span>
+                    <span class="ff-kpi-horizon">
+                        <span class="ff-kpi-horizon-tag">1주</span>
+                        <span class="ff-kpi-horizon-num ff-val--{_signed_tone(fx_1w)}">{html.escape(rate_decisions.format_pct(fx_1w))}</span>
+                    </span>
+                </div>
+                <p class="ff-kpi-sub">직전 종가 {latest['usdkrw']['base']:,.2f}원 ({_format_short_date(latest['usdkrw']['base_date'])})</p>
+            </div>
+        </div>
+        """)
+
+        svg_chart = build_rate_trajectory_svg(cards, limit=12)
+        chart_html = (
+            compact_html(f"""
+            <div class="ff-rate-chart-card">
+                <div class="ff-rate-chart-head">
+                    <span class="ff-rate-chart-title">최근 12회 기준금리 변경 흐름</span>
+                    <div class="ff-rate-chart-legend">
+                        <span class="ff-legend-item"><span class="ff-legend-dot ff-legend-dot--up"></span>인상</span>
+                        <span class="ff-legend-item"><span class="ff-legend-dot ff-legend-dot--down"></span>인하</span>
+                    </div>
+                </div>
+                {svg_chart}
+            </div>
+            """)
+            if svg_chart
+            else ""
+        )
+
+        mini_cards: list[str] = []
+        for card in ordered[:3]:
+            tone = "up" if card["direction"] == "인상" else "down"
+            chg = card["change_bp"] / 100
+            k1w = card["kospi"]["1w_pct"]
+            f1w = card["usdkrw"]["1w_pct"]
+            mini_cards.append(
+                compact_html(f"""
+                <article class="ff-rate-mini-card">
+                    <div>
+                        <div class="ff-rate-mini-top">
+                            <span class="ff-rate-date">{_format_short_date(card['decision_date'])}</span>
+                            <span class="ff-delta-pill ff-delta-pill--{tone}">{chg:+.2f}%p {html.escape(card['direction'])}</span>
+                        </div>
+                        <p class="ff-rate-title">{card['previous_rate']:.2f}% → {card['new_rate']:.2f}%</p>
+                        <p class="ff-rate-summary">{html.escape(card['reason_summary'])}</p>
+                    </div>
+                    <div class="ff-rate-mini-foot">
+                        <span class="ff-rate-foot-item">코스피 1주 <strong class="ff-val--{_signed_tone(k1w)}">{html.escape(rate_decisions.format_pct(k1w))}</strong></span>
+                        <span class="ff-rate-foot-item">환율 1주 <strong class="ff-val--{_signed_tone(f1w)}">{html.escape(rate_decisions.format_pct(f1w))}</strong></span>
+                    </div>
+                </article>
+                """)
+            )
+
+        st.markdown(
+            kpi_html
+            + chart_html
+            + f'<div class="ff-rate-mini-grid">{"".join(mini_cards)}</div>'
+            + '<p class="ff-rate-footnote">출처: 한국은행 통화정책방향 결정문 · ECOS 종가. '
+            + "시장 변화율은 발표 전후 움직임이며 금리 결정만의 단일 인과로 단정할 수 없습니다.</p>",
+            unsafe_allow_html=True,
+        )
+
+
 def render_rate_decision_card(card: dict[str, Any]) -> None:
+    tone = "up" if card["direction"] == "인상" else "down"
     with st.container(border=True):
         st.markdown(f"#### {rate_decisions.format_date(card['decision_date'])}")
-        st.markdown(f"**{rate_decisions.rate_headline(card)}**")
+        st.markdown(
+            compact_html(f"""
+            <div class="ff-rate-page-card-head">
+                <div class="ff-rate-page-delta">
+                    <span class="ff-delta-pill ff-delta-pill--{tone}">{html.escape(card['direction'])}</span>
+                    <strong>{html.escape(rate_decisions.rate_headline(card))}</strong>
+                </div>
+            </div>
+            """),
+            unsafe_allow_html=True,
+        )
         notes = []
         if card["effective_date"] != card["decision_date"]:
             notes.append(f"적용일 {rate_decisions.format_date(card['effective_date'])}")
@@ -1316,7 +1887,7 @@ def render_rate_decision_card(card: dict[str, Any]) -> None:
         st.write(card["reason_summary"])
         st.caption("결정 이유 요약(AI) · 한국은행 결정문에서 만든 요약입니다.")
 
-        st.dataframe(rate_decisions.market_rows(card), hide_index=True)
+        st.dataframe(rate_decisions.market_rows(card), hide_index=True, width="stretch")
         st.caption(rate_decisions.base_caption(card))
 
         title, body = rate_decisions.decision_text(card)
