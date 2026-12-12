@@ -4,7 +4,7 @@
 
 FinFlow는 금융 입문자가 뉴스 속 용어와 시장이 움직인 이유를 기사 원문과 함께 확인하는 금융 검색 서비스입니다. 한국은행의 기준금리 결정과 발표 전후 시장 반응도 한 화면에서 살펴볼 수 있습니다.
 
-[라이브 데모](https://finflow-app-s4526ureta-du.a.run.app) · [포트폴리오](docs/portfolio.md) · [아키텍처](docs/architecture.md)
+[서비스 바로가기](https://finflow-app-s4526ureta-du.a.run.app) · [포트폴리오](docs/portfolio.md) · [아키텍처](docs/architecture.md)
 
 ## 왜 FinFlow인가
 

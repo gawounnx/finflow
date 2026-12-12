@@ -2,7 +2,7 @@
 
 FinFlow는 금융 입문자가 기사 속 용어를 이해하고 시장 변동의 이유를 원문에서 확인하도록 돕는 개인 프로젝트입니다. 아래 네 사례에는 어떤 대안을 검토했고, 어떤 측정 결과를 보고 방향을 바꿨는지 남겼습니다.
 
-[라이브 서비스](https://finflow-app-s4526ureta-du.a.run.app) · [프로젝트 개요](../README.md) · [아키텍처](architecture.md)
+[서비스 바로가기](https://finflow-app-s4526ureta-du.a.run.app) · [프로젝트 개요](../README.md) · [아키텍처](architecture.md)
 
 ## 1. 예시 질문을 24.79초에서 46.6ms로 줄이면서 답변 버전을 맞춘 방법
 
