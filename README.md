@@ -1,124 +1,93 @@
-# FinFlow — 금융 뉴스를 '용어 + 근거'로 읽게 돕는 RAG 서비스
+# FinFlow
 
 [![tests](https://github.com/gawounnx/finflow/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/gawounnx/finflow/actions/workflows/tests.yml)
 
-> 금융 입문자가 뉴스 속 낯선 용어를 물으면, 한국은행 공식 정의와 최근 7일 기사 근거를 함께 보여주는 개인 프로젝트입니다.
-> 데이터 수집부터 색인 갱신, 검색, 배포까지 직접 설계하고 운영했습니다.
+FinFlow는 금융 입문자가 뉴스 속 용어와 시장이 움직인 이유를 기사 원문과 함께 확인하는 금융 검색 서비스입니다. 한국은행의 기준금리 결정과 발표 전후 시장 반응도 한 화면에서 살펴볼 수 있습니다.
 
-**[▶ 데모 앱](https://finflow-app-742422896041.asia-northeast3.run.app)** · [아키텍처](docs/architecture.md) · [평가](finflow/scripts/rag/README.md) · [개발 이력](docs/development-history.md)
+[라이브 데모](https://finflow-app-s4526ureta-du.a.run.app) · [포트폴리오](docs/portfolio.md) · [아키텍처](docs/architecture.md)
 
-<!-- TODO: 질문 → 답변 → 근거 확인 흐름 GIF (docs/assets/demo.gif) -->
-<!-- ![FinFlow 데모](docs/assets/demo.gif) -->
+## 왜 FinFlow인가
 
----
+일반 웹 검색에서는 용어 정의와 관련 기사를 따로 찾고, 어떤 기사가 질문에 답하는지 직접 판단해야 합니다. 범용 LLM에 같은 질문을 하면 답변은 빠르게 읽을 수 있지만, 실제로 보도된 설명과 일반적인 경제 원리를 구분하려면 원문을 다시 확인해야 합니다.
 
-## 왜 만들었나
+FinFlow는 검색 범위를 **한국은행 경제금융용어 770개(색인 청크 1,121건)**와 **최근 7일 금융 뉴스**로 좁혔습니다. 뉴스 색인은 12월 12일 운영 Job 실행 `finflow-news-job-8s5wt`에서 **2,127건**이었으며, 정기 수집에 따라 달라집니다. 별도 기준금리 화면에는 **금리 변경 결정 52건**의 한국은행 결정문 요약과 ECOS 기반 코스피·원/달러 환율 변화율을 제공합니다. [용어 색인 재현](finflow/scripts/terms/README.md) · [기준금리 카드 데이터](finflow/scripts/rate_decisions/README.md)
 
-주식 투자를 시작하며 뉴스, 공시, 금융용어를 각기 다른 곳에서 찾아야 했고, 정보가 서로 연결되지 않아 기사 한 편을 이해하는 데에도 오래 걸렸습니다. 투자 판단 이전에 '용어를 몰라 기사를 못 읽는' 장벽부터 넘어야 했고, 저와 같은 투자 입문자도 비슷한 장벽을 겪을 것이라 생각했습니다.
+원인을 묻는 답변은 기사에서 확인되는 설명에 출처를 붙이고, 일반 경제 원리는 **“일반적으로는…”**으로 구분합니다. 직접 근거가 부족하면 그 범위를 먼저 밝힙니다. [원인 답변 평가](finflow/scripts/rag/evaluation_results/2026-12-11-market-cause-holdout-e2e/report.md)
 
-FinFlow는 이 이동을 한 화면으로 줄입니다.
+## 주요 화면
 
-| 기존 방식 | FinFlow |
-| --- | --- |
-| 사전 검색 → 기사 재독 → 다른 기사 검색 | 질문 한 번에 **공식 정의 + 관련 기사 + 원문 링크** |
-| 출처가 섞인 일반 LLM 답변 | **한국은행 용어집과 수집된 기사에만 근거**해 답변하고 출처 표시 |
-| 시점이 불분명한 정보 | 기사 날짜를 표시하고, "금통위 직후 환율"처럼 **시점이 있는 질문은 해당 시점 보도를 우선** |
+**첫 화면** · 예시 질문과 뉴스 갱신 상태를 확인하고, 아래에서 기준금리 결정과 발표 전후 시장 지표를 살펴볼 수 있습니다.
 
-## 결과 한눈에
+![예시 질문 카드 간격을 보정한 FinFlow 데스크톱 첫 화면](finflow/docs/screenshots/2026-12-11-ui-redesign/desktop-1440x900-landing-spacing-fix.png)
 
-| 항목 | 수치 | 근거 |
+**답변 화면** · 핵심 요약, 인과 경로, 근거 기사 카드, 금융용어 해설을 순서대로 읽을 수 있습니다.
+
+![핵심 요약부터 금융용어 해설까지 이어지는 데스크톱 답변 화면](finflow/docs/screenshots/2026-12-11-ui-redesign/desktop-1440x900-answer.png)
+
+**모바일** · 예시 질문과 기준금리 정보가 한 열로 이어집니다.
+
+![FinFlow 모바일 첫 화면](finflow/docs/screenshots/2026-12-11-ui-redesign/mobile-390x844-landing.png)
+
+## 핵심 엔지니어링 성과
+
+| 영역 | 결과 | 구현과 검증 |
 | --- | --- | --- |
-| 금융용어 색인 | 한국은행 PDF → 용어 **770건**, 벡터 청크 **1,121건** 재현 | [재현 결과](finflow/scripts/terms/README.md#4-검증-방법과-결과) |
-| 뉴스 갱신 | 하루 3회(08·12·18시) 자동 수집, 최근 7일 보관, 재실행 시 중복 **0건** | [평가 기록](docs/evaluation.md) |
-| 응답 평가 | 18문항 자동 기준 **15~16/18 통과**, 실행 오류 0건 (키워드 채점이라 실행마다 ±1 변동 → LLM 채점 도입 예정) | [PR #21](https://github.com/gawounnx/finflow/pull/21), [11월 28일 평가 원본 기록](finflow/scripts/rag/evaluation_results/2026-11-28/) |
-| 회귀 테스트 | GitHub Actions에서 PR마다 **381건** 통과 (앱·뉴스·스냅샷·용어 파이프라인, 지연 시간 측정, 방문 집계 SQL 뷰). 임베딩 기준값 비교는 모델이 없으면 건너뛰지 않고 실패 처리, sentence-transformers 실시간 비교는 별도 job | [CI](https://github.com/gawounnx/finflow/actions/workflows/tests.yml), [PR #82](https://github.com/gawounnx/finflow/pull/82) |
-| 응답 시간 | warm 평균 **29.0s → 17.1s (-41%)**, p95 41.7s → 23.0s | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
-| 기준금리 결정 카드 | 2004년 이후 금리 변경 52건: 한국은행 결정문 요약 + 코스피·원/달러 1일·1주·1달 변화율 (ECOS → BigQuery `finflow.rate_decisions`) | [PR #111](https://github.com/gawounnx/finflow/pull/111) |
+| 예시 질문 응답 속도 ([#91](https://github.com/gawounnx/finflow/issues/91)) | 예시 6개의 서버 평균 **24.79초 → 46.6ms**, 개선 후 브라우저 클릭부터 답변 표시까지 평균 **0.61초** | 뉴스 Job이 답변을 ChromaDB 스냅샷에 함께 올립니다. 색인 식별자와 `pipeline_version` 해시가 일치할 때 저장된 답변을 사용합니다. [PR #118](https://github.com/gawounnx/finflow/pull/118) · [배포·실측 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md) |
+| 뉴스 검색과 답변 신뢰도 | 직접 근거가 있는 Holdout 6문항의 **MRR@3 1.000 → 0.472 → 1.000**. 근거 없는 단정으로 채점된 답변 **4/21 → 1/21**, `rate-and-bank-stocks`의 직접 근거 한계 고지 **0/3 → 3/3** | `8acec77 → ef1e67d → 1dff9d5` 순으로 비교했습니다. 개발셋의 개선이 Holdout에서 뒤집힌 원인을 찾아 기존 검색어의 확장어를 보존하도록 고쳤습니다. [#86](https://github.com/gawounnx/finflow/issues/86) · [PR #119](https://github.com/gawounnx/finflow/pull/119) · [평가 리포트](finflow/scripts/rag/evaluation_results/2026-12-11-market-cause-holdout-e2e/report.md) |
+| 금융 대시보드 UI | 데스크톱·모바일 반응형 화면과 4단 답변 구조. 대표 질문 카드의 태그와 텍스트 간격 **−3px → +12px**, 전체 테스트 **399개 통과** | 화면 요소의 위치와 Streamlit 래퍼의 계산된 스타일을 측정해 카드 범위의 음수 마진을 보정했습니다. [PR #120](https://github.com/gawounnx/finflow/pull/120) · [PR #121](https://github.com/gawounnx/finflow/pull/121) |
 
-## 개선 기록
+속도는 모바일 뷰포트 `390×844`에서 예시마다 한 번씩 측정한 결과입니다. 서버 비교는 `46e55be`의 실시간 RAG 처리 시간과 `ead4341`의 클릭 콜백부터 결과 구성까지의 시간입니다. 자유 입력 질문은 실시간 분석으로 처리합니다. [측정 조건과 문항별 결과](finflow/docs/deployments/2026-12-11-ead4341/README.md)
 
-측정 → 개선 → 재측정 순서로 진행하고, 개선 하나마다 PR 하나에 Before/After를 남깁니다.
-
-| 개선 | 지표 | Before | After | 근거 |
-| --- | --- | --- | --- | --- |
-| 질문 분석·용어 재정렬의 LLM 추론 수준 조정 | 응답 시간 평균 (warm) | 29.0s | **17.1s (-41%)** | [PR #21](https://github.com/gawounnx/finflow/pull/21) |
-| 〃 | 응답 시간 p95 | 41.7s | **23.0s (-45%)** | 〃 |
-| 〃 | 검색 정확도 (용어 recall, 뉴스 적중률) | 기준 | **동일** | 〃 |
-| 〃 | 답변 통과 문항 (18문항, 키워드 기준) | 16/18 | 15/18 (줄어든 1건은 전후 설정 각 3회 재실행 6/6 통과 → 출력 표현 변동) | 〃 |
-| PyTorch 제거 | 콜드 첫 화면 (브라우저, 배포 직후 새 리비전 1회) | 35.0s | **11.35s (-68%)** | [PR #74](https://github.com/gawounnx/finflow/pull/74), [배포 기록](finflow/docs/deployments/2026-12-07-5b61568/README.md) |
-| 〃 | 첫 화면 중 import (서버 로그 1회) | 28.9s | **5.29s (-82%)** | 〃 |
-| 〃 | 검색 임베딩 결과 | 기준 | **동일** (저장된 문서 벡터 3,415건 최대 차이 1.04e-7, 질문 180개 top-10 180/180 동일) | 〃 |
-| 근거(용어·뉴스)를 답변보다 먼저 표시 | 근거가 보이는 시각 (18문항 평균, 로컬 1회씩) | 18.01s | **6.05s (-66%)** | [PR #72](https://github.com/gawounnx/finflow/pull/72) |
-| 임베딩 모델을 이미지에 포함 | 새 인스턴스 첫 질문의 용어 검색 (`term_search`, 트래픽 0% 리비전 각 2회 평균) | 5.37s | **2.27s (-58%)**. 배포 후 운영 1회 2.00s | [PR #80](https://github.com/gawounnx/finflow/pull/80), [배포 기록](finflow/docs/deployments/2026-12-07-dd16fcb-b20fb0c-5665cd3/README.md) |
-| 원인 질문 답변은 뉴스 근거로만, 일반론은 "일반적으로는"으로 구분 | 근거 없이 원인을 단정한 답변 (원인 질문 7개 × 3회, 고정 색인) | 9/21 | **2/21** | [PR #102](https://github.com/gawounnx/finflow/pull/102), [보고서](finflow/scripts/rag/evaluation_results/2026-12-07-cause-grounding/report.md) |
-| 〃 | "이번 주 코스피 변동 원인"의 뉴스 근거 원인 문장 (답변당 평균, 3회) | 2.67 | **6.0** (원인 설명 유지) | 〃 |
-<!-- 다음 개선부터 한 줄씩 추가 -->
-
-### 사례: 근거 없는 원인 단정 줄이기
-
-- **문제**: 뉴스에 원인이 없는 "외국인 순매도가 이어지는 이유"에 3번 모두 "주요 이유는 환차손 우려와 위험회피심리 때문"처럼 단정했습니다. 뉴스 요약에는 '환차'와 '위험회피'라는 말이 없었습니다.
-- **해결**: 원인 질문일 때만 답변 프롬프트에 [원인 질문 규칙]을 붙였습니다. 원인은 뉴스에 서술된 것만 기사와 함께 말하고, 뉴스에 원인이 없으면 먼저 밝히고, 뉴스에 없는 일반 원리는 "일반적으로는"으로 구분합니다.
-- **결과**: 근거 없이 원인을 단정한 답변 9/21 → 2/21 (원인 질문 7개 × 3회, 고정 색인). "이번 주 코스피 변동 원인"의 뉴스 근거 원인 문장은 2.67 → 6.0으로 원인 설명이 줄지 않았습니다. ([PR #102](https://github.com/gawounnx/finflow/pull/102), [보고서](finflow/scripts/rag/evaluation_results/2026-12-07-cause-grounding/report.md))
-
-## 구조
+## 아키텍처와 배포
 
 ```mermaid
 flowchart TD
-    T["금융용어 색인<br/>수동 생성"] -. 수동 반영 .-> S[("GCS 스냅샷")]
-    N["뉴스 색인<br/>정기 자동 갱신"] -- 자동 업로드 --> S
-    S -- 앱에 적용 --> D[("앱 ChromaDB<br/>용어 · 뉴스")]
-    U["사용자 질문"] --> A["질문 분석"]
-    A --> B["금융용어 검색·재정렬"]
-    B --> C["뉴스 검색"]
-    C --> E["답변·출처 표시"]
-    D -. 읽기 .-> B
-    D -. 읽기 .-> C
+    S["Cloud Scheduler · 08시, 12시, 18시 KST"] --> J["Cloud Run Job · finflow-news-job"]
+    J --> N["네이버 뉴스 수집·정제"]
+    N --> B[("BigQuery · 뉴스 원본")]
+    B --> V["최근 7일 청킹·임베딩"]
+    V --> C[("ChromaDB · 용어 및 뉴스 색인")]
+    T["한국은행 금융용어 PDF"] -. "용어 색인 생성" .-> C
+    C --> P["예시 답변 생성"]
+    P --> G[("GCS · 색인과 예시 답변을 묶은 스냅샷")]
+    G --> A["Cloud Run 앱 · 검증 후 스냅샷 전환"]
+    A --> E{"예시 답변의 세대·버전 일치"}
+    E -->|"일치"| R["저장 답변 표시"]
+    E -->|"그 외"| L["하이브리드 검색·재정렬·Gemini 생성"]
+    F["한국은행 결정문·ECOS"] --> K["기준금리 카드 · 빌드에 포함"]
+    K --> A
 ```
 
-금융용어 색인은 필요할 때 직접 만들어 스냅샷에 수동으로 반영하고, 뉴스 색인은 정기 작업이 자동으로 갱신해 같은 스냅샷에 올립니다. 단계별 상세도와 운영 설정은 [아키텍처와 기술 결정](docs/architecture.md#전체-흐름)에 있습니다.
+앱은 요청이 들어올 때 직전 확인 후 5분이 지났으면 GCS의 최신 세대를 확인합니다. 새 색인이 검증을 통과하면 색인과 답변 번들이 함께 바뀝니다. 답변의 색인 식별자, 질문 목록 또는 검색·생성 코드와 설정의 `pipeline_version`이 일치하지 않으면 실시간으로 처리합니다. [아키텍처](docs/architecture.md) · [번들 검증 코드](finflow/src/suggestion_answers.py)
 
-| 영역 | 코드와 문서 |
-| --- | --- |
-| 금융용어 색인 | [금융용어 파이프라인과 재현](finflow/scripts/terms/README.md) |
-| 뉴스 갱신 | [뉴스 파이프라인](finflow/scripts/pipelines/run_news_pipeline.py) |
-| 앱·검색 | [앱과 실행 환경](finflow/README.md) |
-| 방문 분석 | [이벤트 로그 → BigQuery 뷰](finflow/analytics/README.md) |
+12월 12일 확인 기준으로 운영 리비전 `finflow-app-f64db30`이 일반 트래픽 100%를 처리합니다. 직전 리비전 `finflow-app-a842c56`은 0% 태그로 남아 있습니다. 예시 답변을 도입할 때는 0% 태그에서 헬스 체크와 예시 질문·자유 입력 경로를 확인한 뒤 트래픽을 전환했습니다. [배포 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md) · [최종 화면 보정 PR](https://github.com/gawounnx/finflow/pull/121)
 
-## 기술 결정
+## 로컬 실행과 테스트
 
-| 결정 | 이유 | 대가 |
-| --- | --- | --- |
-| 원본 테이블(BigQuery)과 검색 색인(ChromaDB) 분리 | BigQuery는 `article_id`로 이미 적재된 기사를 걸러 중복 적재를 막고, 색인 단계는 여기서 최근 7일 기사를 읽어 청크를 만듦. 색인을 다시 만들 때도 같은 테이블을 기준으로 씀 | 두 저장소의 버전 관리 필요 |
-| ChromaDB를 **GCS 스냅샷**으로 배포 | Cloud Run은 디스크가 휘발성이라 색인을 이미지와 분리해 재배포 없이 교체 | 앱이 화면 요청 시 직전 확인 후 5분이 지났으면 새 세대를 확인하고, 내려받아 검증한 뒤 교체하는 로직 필요 |
-| 뉴스 검색 = 키워드 + 벡터 하이브리드 | 금통위·환율처럼 고유명사와 시점이 중요한 질문에서 키워드 일치를 반영하기 위함 (벡터 단독과의 비교는 측정 예정) | 점수 가중치 튜닝 필요 |
-| 정적 임베딩을 직접 계산 | 모델이 표 조회+평균이라 PyTorch 불필요. sentence-transformers와 같은 값인지는 저장해 둔 기준값 테스트로 확인 ([개발 이력](docs/development-history.md#첫-접속-시간-개선-pytorch-제거)) | 신경망 모델로 바꾸면 재도입 필요 (그때는 코드가 바로 멈추도록 막아 둠) |
-| 방문 분석 = 앱 이벤트 → Cloud Logging → BigQuery → SQL 뷰 | 별도 수집 서버 없이 앱이 이벤트를 JSON 한 줄로 남기고, 로그 싱크로 BigQuery에 쌓아 SQL 뷰로 집계. 익명 세션 ID만 남기고 개인 정보(IP·User-Agent 원문·질문 원문)는 수집하지 않음 | 싱크의 중복 적재와 옛 형식 이벤트의 중복을 뷰에서 걸러야 함. 뷰 SQL은 샘플 데이터 테스트(CI)로 확인 |
-| 빈 DB·인증 실패를 정상으로 보지 않음 | clone 직후 빈 색인이 "정상"으로 보이던 버그 발견 | 상태 점검·예외 처리 코드 추가 ([트러블슈팅](docs/troubleshooting.md)) |
-
-## 다음 단계
-
-멘토 피드백을 받아 아래 순서로 개선하고 있습니다. <!-- Milestone을 만든 뒤 링크 추가: 진행 상황은 [Milestone: v2](https://github.com/gawounnx/finflow/milestone/1)에서 확인할 수 있습니다. -->
-
-1. **측정 먼저**: 단계별 응답 시간과 검색 지표(Hit@5, MRR) 기준선 기록
-2. **품질**: 평가 세트를 40문항 이상으로 확장하고, 생성 품질(Faithfulness, Answer Relevance)은 LLM-as-a-Judge로 측정
-3. **속도**: 병목 구간 병렬화·LLM 호출 축소, 개선 전후 수치 기록
-4. **근거 품질 → 첫 응답 속도**: 원인 질문의 뉴스 근거를 출처 등급·템플릿 중복 기준으로 순위 조정([#86](https://github.com/gawounnx/finflow/issues/86)) → 예시 질문 답변을 뉴스 Job에서 미리 만들어 바로 표시([#91](https://github.com/gawounnx/finflow/issues/91))
-5. **사용자 검증**: 금융 입문자 5~10명 대상, 포털 검색 대비 사용성 테스트
-
-## 실행
+저장소 루트에서 실행합니다. 스냅샷 다운로드에는 해당 GCS 객체를 읽을 수 있는 Google Cloud 인증이 필요합니다. [환경 설정과 재현 절차](docs/reproduction.md)
 
 ```bash
 cd finflow
 python -m pip install -r requirements-dev.txt
-cp .env.example .env          # Gemini 설정 입력
+cp .env.example .env
+# .env에 GEMINI_API_KEY 입력
 python scripts/vectorstores/download_chroma_snapshot.py
 streamlit run app_ui.py
 ```
 
-자세한 데이터 준비, 테스트, 컨테이너 실행은 [실행·재현 안내](docs/reproduction.md)를 참고하세요. 현재 운영 중인 2026-12-07 배포(앱·뉴스 Job)의 이미지, 검증 범위, 롤백 방법은 [배포 기록](finflow/docs/deployments/2026-12-07-35671a4-6391028-72e6efb/README.md)에 있습니다.
+```bash
+python -m pytest tests -q -rs
+```
 
-## 만든 사람
+### 검증
 
-차가원 (@gawounnx). 금융 데이터 수집부터 검색 품질 평가, 응답 속도 개선, 배포 운영까지 직접 설계하고 개선해 온 개인 프로젝트입니다. 작업 범위와 기여 내역은 [개인 기여](docs/contribution-and-roadmap.md)에 정리해 두었습니다.
+`f64db30`의 UI 핫픽스 기록은 **399 passed, 2 skipped, 11 subtests passed**입니다. 같은 커밋의 GitHub Actions에서 전체 pytest 작업과 임베딩 실시간 비교 작업이 모두 통과했습니다. [PR #121 검증 기록](https://github.com/gawounnx/finflow/pull/121) · [GitHub Actions 실행](https://github.com/gawounnx/finflow/actions/runs/48832728843)
 
-데이터 출처: 한국은행 「2026 경제금융용어 800선」, 네이버 뉴스 검색 API, 한국은행 ECOS API, 통화정책방향 결정문
+## 상세 문서
+
+- [포트폴리오](docs/portfolio.md) · 캐시 정합성, 검색 과적합, 데이터 운영, 화면 문제를 해결한 과정
+- [Holdout·E2E 평가 리포트](finflow/scripts/rag/evaluation_results/2026-12-11-market-cause-holdout-e2e/report.md) · 고정 스냅샷에서의 3단 비교와 원본 산출물
+- [Cloud Run 배포 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md) · 사전 생성 도입 당시의 리비전, 실측, 롤백 절차
+- [앱·파이프라인 상세](finflow/README.md) · 환경 변수, 데이터 준비와 실행 절차
+- [개인 기여와 로드맵](docs/contribution-and-roadmap.md) · 차가원([@gawounnx](https://github.com/gawounnx))의 개발 범위와 후속 과제
+- [검증 규칙](AGENTS.md) · 검색·배포·UI 변경 시 확인할 항목
