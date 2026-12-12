@@ -1,0 +1,367 @@
+{
+ "mode": "analyze",
+ "level": "minimal",
+ "as_of": "2026-12-07T12:03:35+09:00",
+ "rows": [
+  {
+   "repeat": 1,
+   "id": "oil-and-airlines",
+   "question": "유가 하락과 항공주",
+   "used_fallback": false,
+   "news_query": "국제 유가 하락 대한항공 아시아나항공 항공주 실적 개선 수혜 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "155f6cbc717f1590b29f4272",
+    "689e3adf4bac0633373c7dad",
+    "a49e2ce6c2684f2b6f7de8a4",
+    "78a1ea5938416d3fbd3fdf32",
+    "03ef352c6b87135cabe538aa"
+   ],
+   "titles": [
+    "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+    "\"여행 경험 획기적 개선\"…대한항공, '올해의 항공사' 선정",
+    "다시 날개 편 항공주…고유가 악몽 딛고 주가 눈높이 '쑥쑥'[stock&톡]",
+    "엔비디아 흔들리자 꺾인 기술주 랠리···국제유가도 '들썩'",
+    "대한항공, 미국 글로벌 트래블러 선정 '올해의 항공사'"
+   ],
+   "top3": [
+    "O",
+    "X",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 1,
+   "id": "chip-and-kospi",
+   "question": "반도체 주가 변동과 코스피",
+   "used_fallback": false,
+   "news_query": "반도체 주가 변동 코스피 지수 영향 삼성전자 SK하이닉스 시가총액 비중",
+   "same_query_as_saved": false,
+   "ids": [
+    "944bce15a8e5568f54a32810",
+    "535cb8d87fe5a126ab11f3f2",
+    "b7c6328fbee4e34e23f7256d",
+    "8567b4788716b1a903dbcb9a",
+    "4fcd80c70635e65540aeb364"
+   ],
+   "titles": [
+    "코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍",
+    "코스피 야간선물 상승세…삼성전자·SK하이닉스 또 오를까",
+    "코스피, 반도체 투톱 훈풍에 5370선…SK하이닉스 130만원 돌파(종합)",
+    "AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'",
+    "[오늘의 증시]코스피, 상승세 이어갈까…美 반도체주 강세에도 단기 과..."
+   ],
+   "top3": [
+    "O",
+    "O",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": true
+  },
+  {
+   "repeat": 1,
+   "id": "dollar-and-gold",
+   "question": "달러 상승과 금값의 관계",
+   "used_fallback": false,
+   "news_query": "달러 강세 달러인덱스 상승 금값 시세 하락 원인 안전자산 가격 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "7f3cedf75c70b06c86722bdf",
+    "957426f6087bf1add2e1305f",
+    "9df4e3f7ecfc5355847b8eff",
+    "761d33238e2a3832b08a8fb0",
+    "7f356d269b5fc2ad2b562b61"
+   ],
+   "titles": [
+    "달러화, 美 예상 밖 고용 감소에 하락…6주 상승 흐름은 유지",
+    "'안전자산의 배신' 금·은 가격 급락···월가가 주목한 반등 시점은",
+    "[금시세] 국제 금값 18k 얼마?",
+    "[채권/외환] 미 국채 수익률 상승·달러 5거래일째 강세…유가 상승에 ...",
+    "달러 절상 속...금값·은값·유가 '하락', 비트코인 & 암호화폐주 '뚝'"
+   ],
+   "top3": [
+    "X",
+    "O",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 0.5,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 1,
+   "id": "rate-and-realestate",
+   "question": "금리와 부동산의 관계",
+   "used_fallback": false,
+   "news_query": "기준금리 변동 주택담보대출 금리 부동산 시장 집값 영향 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "a0c98d1cd3e067fde3d225f5",
+    "0eeaf488c08ce8d1fa0149b7",
+    "4529fb310e1988c9ede06889",
+    "0ba6f50c45d030eae13aba4a",
+    "25b4737dd9356a377d0c71ec"
+   ],
+   "titles": [
+    "하반기 기준금리 3회 인상에 울산 보금자리론 공급도 감소",
+    "기준금리 오름세에도…생보사 공시이율 '제자리'",
+    "\"주담대 금리 7% 넘을 수도\"…서울 집값 하락세 이어지나",
+    "서울 집값 2년 8개월 만에 하락 … 전문가 \"장기 하락 가능성 작아\"",
+    "일본은행, 정부에 기준금리 0.25% 인상 방침 전달"
+   ],
+   "top3": [
+    "O",
+    "X",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 1,
+   "id": "fx-and-exports",
+   "question": "환율 변동이 수출에 미치는 영향",
+   "used_fallback": false,
+   "news_query": "최근 원달러 환율 변동 국내 수출 실적 및 무역수지 영향",
+   "same_query_as_saved": false,
+   "ids": [
+    "99aa54808a5bdb7c9d39d192",
+    "8362aa8c243ff019e5ae7ef4",
+    "f5d44b70e76a632185c5e8e3",
+    "d3d31a0bac92051ffc838a68",
+    "5aa322fa54b132eb1746e37b"
+   ],
+   "titles": [
+    "삼전닉스 반도체 7천억달러 시대 열린다…내년 수출 1.4조달러 질주",
+    "내년 韓 수출 1조4000억달러 전망…반도체 7000억달러 '사상 최대'",
+    "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑...",
+    "하나증권 \"수출 라면 가격 인상 가능성, CJ제일제당 2027년 실적 개선 전...",
+    "일본 엔화 환율 800원대 위협...원달러 환율 1310원대, 엔저 어디까지"
+   ],
+   "top3": [
+    "O",
+    "X",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 1,
+   "id": "oil-and-prices",
+   "question": "유가 상승이 물가에 미치는 영향",
+   "used_fallback": false,
+   "news_query": "국제 유가 급등 원유 가격 상승 국내 소비자물가 인플레이션 영향 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "b5c797e8e9a5550a83f05933",
+    "fba713ea55b9d37ea967a140",
+    "957426f6087bf1add2e1305f",
+    "155f6cbc717f1590b29f4272",
+    "ee76eb2548658a874a2a8fcb"
+   ],
+   "titles": [
+    "원·달러 NDF 2.3원 상승, 유가·미 금리 급등",
+    "환율은 안정됐지만… 소비자물가 석달째 2%대 후반",
+    "'안전자산의 배신' 금·은 가격 급락···월가가 주목한 반등 시점은",
+    "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+    "뉴욕증시, AI주 약세 속 혼조…국제유가, 이틀째 상승"
+   ],
+   "top3": [
+    "X",
+    "O",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 0.5,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 2,
+   "id": "oil-and-airlines",
+   "question": "유가 하락과 항공주",
+   "used_fallback": false,
+   "news_query": "국제 유가 하락 대한항공 아시아나항공 항공주 수혜 실적 전망 유류할증료",
+   "same_query_as_saved": false,
+   "ids": [
+    "155f6cbc717f1590b29f4272",
+    "a49e2ce6c2684f2b6f7de8a4",
+    "ee76eb2548658a874a2a8fcb",
+    "78a1ea5938416d3fbd3fdf32",
+    "1b33eb930fc27785d8a08cf9"
+   ],
+   "titles": [
+    "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+    "다시 날개 편 항공주…고유가 악몽 딛고 주가 눈높이 '쑥쑥'[stock&톡]",
+    "뉴욕증시, AI주 약세 속 혼조…국제유가, 이틀째 상승",
+    "엔비디아 흔들리자 꺾인 기술주 랠리···국제유가도 '들썩'",
+    "대한항공, 세계 여행잡지 '올해의 항공사'"
+   ],
+   "top3": [
+    "O",
+    "O",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 2,
+   "id": "chip-and-kospi",
+   "question": "반도체 주가 변동과 코스피",
+   "used_fallback": false,
+   "news_query": "삼성전자 SK하이닉스 반도체 주가 변동 코스피 지수 영향 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "944bce15a8e5568f54a32810",
+    "535cb8d87fe5a126ab11f3f2",
+    "b7c6328fbee4e34e23f7256d",
+    "8567b4788716b1a903dbcb9a",
+    "4fcd80c70635e65540aeb364"
+   ],
+   "titles": [
+    "코스피 상승 출발할까…삼성전자·SK하이닉스 훈풍",
+    "코스피 야간선물 상승세…삼성전자·SK하이닉스 또 오를까",
+    "코스피, 반도체 투톱 훈풍에 5370선…SK하이닉스 130만원 돌파(종합)",
+    "AI 우려 부각..장중 삼성전자·SK하이닉스 '하락', 코스피는 '반등'",
+    "[오늘의 증시]코스피, 상승세 이어갈까…美 반도체주 강세에도 단기 과..."
+   ],
+   "top3": [
+    "O",
+    "O",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": true
+  },
+  {
+   "repeat": 2,
+   "id": "dollar-and-gold",
+   "question": "달러 상승과 금값의 관계",
+   "used_fallback": false,
+   "news_query": "달러 강세 달러인덱스 상승 국제 금 시세 하락 원인 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "a72304b2e9ad840aa64cbbd7",
+    "9df4e3f7ecfc5355847b8eff",
+    "7f356d269b5fc2ad2b562b61",
+    "7e9c6d0aff05311f9dfc1c82",
+    "7f3cedf75c70b06c86722bdf"
+   ],
+   "titles": [
+    "눌린 국제 금값…국내 금시세는?",
+    "[금시세] 국제 금값 18k 얼마?",
+    "달러 절상 속...금값·은값·유가 '하락', 비트코인 & 암호화폐주 '뚝'",
+    "[다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나",
+    "달러화, 美 예상 밖 고용 감소에 하락…6주 상승 흐름은 유지"
+   ],
+   "top3": [
+    "O",
+    "X",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 2,
+   "id": "rate-and-realestate",
+   "question": "금리와 부동산의 관계",
+   "used_fallback": false,
+   "news_query": "최근 기준금리 인하 동결 부동산 집값 주택담보대출 영향",
+   "same_query_as_saved": false,
+   "ids": [
+    "0ba6f50c45d030eae13aba4a",
+    "a0c98d1cd3e067fde3d225f5",
+    "a90128a9ee0ea04d5f964c54",
+    "2bd6b144d4137638e9a6d7de",
+    "25b4737dd9356a377d0c71ec"
+   ],
+   "titles": [
+    "서울 집값 2년 8개월 만에 하락 … 전문가 \"장기 하락 가능성 작아\"",
+    "하반기 기준금리 3회 인상에 울산 보금자리론 공급도 감소",
+    "[이슈 직썰] 트럼프 \"금리 인하\" vs 월가 \"100% 인상\"…FOMC 정면충돌",
+    "[글로벌 마켓시황] 한국시간 10일 기준금리 결정…주가 지수 선물 일제...",
+    "일본은행, 정부에 기준금리 0.25% 인상 방침 전달"
+   ],
+   "top3": [
+    "O",
+    "O",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 2,
+   "id": "fx-and-exports",
+   "question": "환율 변동이 수출에 미치는 영향",
+   "used_fallback": false,
+   "news_query": "최근 원달러 환율 변동 수출 기업 채산성 및 무역수지 영향",
+   "same_query_as_saved": false,
+   "ids": [
+    "99aa54808a5bdb7c9d39d192",
+    "8362aa8c243ff019e5ae7ef4",
+    "d4f21fdfa17ea3ac0249a219",
+    "f4f0e01538fcd5f6b7206efd",
+    "f5d44b70e76a632185c5e8e3"
+   ],
+   "titles": [
+    "삼전닉스 반도체 7천억달러 시대 열린다…내년 수출 1.4조달러 질주",
+    "내년 韓 수출 1조4000억달러 전망…반도체 7000억달러 '사상 최대'",
+    "기업 10곳 중 8곳 “올해보다 내년 수출 증가”…조선·반도체 성장 주...",
+    "수출 1조달러 시대…대구경북 138개 기업 ‘수출의 탑’ 쌓았다",
+    "美 고용 쇼크에 꺾인 강달러…반도체 네고에 환율 추가 하락[외환브리핑..."
+   ],
+   "top3": [
+    "O",
+    "X",
+    "O"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  },
+  {
+   "repeat": 2,
+   "id": "oil-and-prices",
+   "question": "유가 상승이 물가에 미치는 영향",
+   "used_fallback": false,
+   "news_query": "국제유가 급등 상승 소비자물가 인플레이션 영향 한국은행 전망",
+   "same_query_as_saved": false,
+   "ids": [
+    "fba713ea55b9d37ea967a140",
+    "155f6cbc717f1590b29f4272",
+    "b5c797e8e9a5550a83f05933",
+    "ab739bcec9c32272a1b830fe",
+    "ee76eb2548658a874a2a8fcb"
+   ],
+   "titles": [
+    "환율은 안정됐지만… 소비자물가 석달째 2%대 후반",
+    "[특징주] 항공주, 국제유가·환율 하락에 기대감…제주항공, 13%대 상승",
+    "원·달러 NDF 2.3원 상승, 유가·미 금리 급등",
+    "[채권/외환] 美 국채 금리 급등…10년물 5% 돌파, 달러 21개월 만에 최고",
+    "뉴욕증시, AI주 약세 속 혼조…국제유가, 이틀째 상승"
+   ],
+   "top3": [
+    "O",
+    "X",
+    "X"
+   ],
+   "hit3": 1,
+   "mrr3": 1.0,
+   "matches_fixed_top5": false
+  }
+ ]
+}

@@ -1,0 +1,6536 @@
+[
+  {
+    "arm": "B",
+    "repeat": 1,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 44.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.6,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.62
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 48.16
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.94
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.4
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.65
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.05
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.13
+      },
+      {
+        "name": "encode",
+        "ms": 0.3,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.31
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 31.87
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.73
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 32.33
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.43
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.77
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.22
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.51
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.0
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.21,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 6.49
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.97
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.07
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 229.15
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 190,
+        "thinking_tokens": 215,
+        "ms": 3705.99
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2466,
+        "output_tokens": 397,
+        "api_first_text_ms": 1379.44,
+        "ms": 4456.02
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션(Duration)은 채권에 투자한 자금을 현금흐름을 통해 실제로 회수하기까지 걸리는 평균적인 기간을 말합니다. 다시 말해 투자금의 평균 회수기간을 뜻합니다.\n\n채권의 만기는 원금을 돌려받는 최종 시점만을 나타내지만, 듀레이션은 만기 이전에 정기적으로 들어오는 이자 등 모든 현금흐름을 반영하여 계산합니다. 채권 가격에서 각 시점의 현금흐름이 차지하는 비중을 반영해 가중평균하기 때문에, 주기적으로 이자를 받는 이표채권의 듀레이션은 항상 원래 만기보다 짧아집니다. 반면, 만기 이전에 이자를 주지 않고 만기에 한 번만 현금을 주는 할인채는 듀레이션과 만기가 동일합니다.\n\n듀레이션을 해석할 때는 다음 두 가지 핵심 원리를 기억하면 좋습니다.\n\n첫째, 채권의 만기가 길어질수록 투자금을 모두 회수하는 데 더 많은 시간이 걸리므로 듀레이션도 함께 길어집니다. \n둘째, 채권의 표면금리(지급하기로 약속된 이자율)가 높을수록 초기에 많은 돈을 이자로 돌려받게 되므로, 원금을 포함한 투자금의 평균 회수기간인 듀레이션은 짧아집니다.\n\n예를 들어, 만기가 10년인 채권이라도 매년 높은 이자를 꼬박꼬박 돌려받는다면 투자자는 10년이 다 지나기 전에 이미 원금의 상당 부분을 회수한 셈이 됩니다. 따라서 실제 투자금 회수 시점인 듀레이션은 10년보다 훨씬 앞당겨지게 됩니다.\n\n참고한 금융용어: 듀레이션",
+    "news_query": "채권 듀레이션 금리 인하 기대 장기채 단기채 투자 동향",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "스왑"
+    ],
+    "news_titles": [
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "우리은행, 주담대·전세대출 금리 인하…중도상환수수료도 면제",
+      "모기지 금리 내년에도 7% 웃돈다...주택시장 회복 더뎌질 듯",
+      "대출금리 지표 은행채 ‘연 4%대’… 서민 ‘이자 폭탄’ 우려",
+      "\"연준 금리 인상, AI 투자 억제 못하고 서민만 압박\" 블랙록 CIO"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 3935.7,
+      "term_search": 231.2,
+      "term_rerank": 0.1,
+      "news_search": 15.6,
+      "sources_ready_at": 4395.3,
+      "answer_first_chunk_at": 5830.8,
+      "answer_generation": 4456.4,
+      "total": 8907.7
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 8917.6
+    },
+    "return_to_rendered_ms": 8.04,
+    "app_test_wall_ms": 8950.22,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 1,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 44.58
+      },
+      {
+        "name": "encode",
+        "ms": 0.51,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.53
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 47.57
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.82
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.59
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.81
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.28
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.77
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.28
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.17,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.18
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.51
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 29.16
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.54
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.28
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.73
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.19,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 7.71
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.71
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.08
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 291.82
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 190,
+        "thinking_tokens": 201,
+        "ms": 4307.51
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 60000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 260.4
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2516,
+        "output_tokens": 330,
+        "thinking_tokens": 1245,
+        "api_first_text_ms": 9941.43,
+        "ms": 12320.86
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션은 채권에 투자한 자금을 완전히 회수하는 데 걸리는 평균적인 기간, 즉 투자자금의 평균회수기간을 의미합니다. \n\n채권의 발행만기가 원금을 돌려받는 최종 시점만을 나타낸다면, 듀레이션은 만기 이전에 정기적으로 들어오는 이자 등을 모두 반영하여 각 현금흐름의 현재가치를 가중평균해 계산합니다.\n\n듀레이션은 다음과 같이 해석할 수 있습니다.\n\n첫째, 채권의 만기가 길수록 듀레이션도 길어집니다. 만기 자체가 길어지면 전반적인 자금 회수 시점도 뒤로 밀리기 때문입니다.\n\n둘째, 채권의 표면금리가 높을수록 듀레이션은 짧아집니다. 표면금리가 높으면 만기가 오기 전 초기에 많은 이자를 지급받게 되어 투자한 자금을 더 빨리 회수할 수 있기 때문입니다.\n\n셋째, 채권의 유형에 따라 다르게 나타납니다. 만기 전에 정기적으로 이자를 주는 이표채권은 중간에 돈이 계속 들어오므로 듀레이션이 항상 발행만기보다 짧습니다. 반면, 중간 이자 없이 만기에 원금과 수익을 한 번에 받는 할인채는 현금흐름이 만기 시점에 딱 한 번만 발생하므로 듀레이션과 만기가 서로 같습니다.\n\n참고한 금융용어: 듀레이션\n참고한 뉴스: 없음",
+    "news_query": "채권 듀레이션 투자 전략 기준금리 변동 채권형 펀드 수익률",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "금리스왑"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "韓 최종 기준금리 어디까지…헤지펀드 등 설문·IRS·FRA의 세 가지 신호",
+      "블랙록 CIO \"美 기준금리 인상, AI 과열 냉각 효과 미미…서민만 부담\"",
+      "\"연금계좌 절세 혜택 적극 활용해라\"…노후자산 불리는 투자 전략",
+      "일본은행, 정부에 기준금리 0.25% 인상 방침 전달"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 4599.8,
+      "term_search": 227.6,
+      "term_rerank": 0.1,
+      "news_search": 16.6,
+      "sources_ready_at": 5058.8,
+      "answer_first_chunk_at": 15312.3,
+      "answer_generation": 12581.6,
+      "total": 17691.8
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17699.0
+    },
+    "return_to_rendered_ms": 6.94,
+    "app_test_wall_ms": 17734.83,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 1,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 50.61
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.49
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.14
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.5
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.13
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.38
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.47
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.8
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.64
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.93
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.66
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.96
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.35
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.65
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.57,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 12.62
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.41
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 164,
+        "thinking_tokens": null,
+        "ms": 2481.34
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2795,
+        "output_tokens": 72,
+        "thinking_tokens": null,
+        "ms": 2628.33
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2434,
+        "output_tokens": 406,
+        "thinking_tokens": 1394,
+        "api_first_text_ms": 11125.0,
+        "ms": 14155.1
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "듀레이션이란 채권에 투자한 원금과 이자 등 투자자금을 회수하는 데 걸리는 평균적인 기간(가중평균만기)을 의미합니다. 채권의 최종 만기일뿐만 아니라 만기 이전에 정기적으로 들어오는 이자까지 모두 감안하여 투자 원금을 실제로 언제 회수할 수 있는지를 계산한 개념입니다.\n\n듀레이션은 다음과 같이 해석할 수 있습니다.\n\n첫째, 채권의 종류에 따라 최종 만기와 듀레이션의 관계가 다릅니다. 정기적으로 이자를 지급하는 이표채의 경우, 만기가 되기 전에도 중간중간 이자를 받으므로 원금을 회수하는 속도가 앞당겨집니다. 따라서 이표채의 듀레이션은 항상 원래 정해진 발행만기보다 짧습니다. 반면 중간에 이자를 주지 않고 만기에 원금과 이자를 한 번에 주는 할인채는 현금 회수가 만기에 한 번만 일어나므로 만기와 듀레이션이 같습니다.\n\n둘째, 만기가 길고 표면금리(이자율)가 낮을수록 듀레이션은 길어집니다. 듀레이션은 만기에 비례하기 때문에 채권의 만기가 길수록 투자금 회수 기간도 길어집니다. 반대로 표면금리가 높으면 초기에 받을 수 있는 이자 금액이 커져 자금이 더 빠르게 회수되므로 듀레이션은 짧아집니다.\n\n예를 들어 만기가 3년인 채권이라도, 매년 높은 이자를 꼬박꼬박 받는다면 투자한 돈을 만기인 3년보다 훨씬 빠른 시점에 평균적으로 회수하게 되므로 듀레이션은 3년보다 짧게 나타납니다. \n\n참고한 금융용어: 듀레이션, 이표채\n참고한 뉴스: 없음",
+    "news_query": "채권 듀레이션 금리 변동 투자 전략 영향",
+    "terms": [
+      "듀레이션",
+      "이표채"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "대출금리 지표 은행채 ‘연 4%대’… 서민 ‘이자 폭탄’ 우려",
+      "모기지 금리 내년에도 7% 웃돈다...주택시장 회복 더뎌질 듯",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2481.5,
+      "term_search": 230.8,
+      "term_rerank": 2628.6,
+      "news_search": 22.1,
+      "sources_ready_at": 5575.3,
+      "answer_first_chunk_at": 16756.6,
+      "answer_generation": 14155.4,
+      "total": 19786.8
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 2,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 19796.0
+    },
+    "return_to_rendered_ms": 7.56,
+    "app_test_wall_ms": 19833.3,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 1,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 49.67
+      },
+      {
+        "name": "encode",
+        "ms": 0.37,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.39
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.15
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 69.46
+      },
+      {
+        "name": "encode",
+        "ms": 0.23,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.24
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 70.95
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.15
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.35
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.6
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 25.68
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.07,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.07
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 25.93
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.43
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.7
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.82
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 25.87
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.02
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.29,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.02
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.61
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 5.52
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.09
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 304.06
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 212,
+        "thinking_tokens": 906,
+        "ms": 7710.93
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 215.49
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2825,
+        "output_tokens": 80,
+        "thinking_tokens": 586,
+        "ms": 6684.86
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2911,
+        "output_tokens": 648,
+        "api_first_text_ms": 1335.54,
+        "ms": 5911.45
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "관련 뉴스에 따르면 이번 주 코스피 시장에서 외국인 투자자가 대규모 순매도를 나타낸 핵심 배경은 미국의 추가 통화긴축 가능성과 인공지능(AI) 산업 투자에 대한 우려, 그리고 원·달러 환율 상승 부담입니다. 이에 따라 미국 증시가 폭락하면서 국내 증시에서도 외국인 자금 이탈이 이어졌습니다.\n\n'코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매도' 기사(2026년 12월 11일 발행)에 따르면, 국내 증시는 미국의 통화긴축과 AI 산업의 투자 지속 가능성에 대한 우려가 맞물리면서 큰 변동성을 보였고, 이에 외국인이 약 2조 7000억 원 규모를 순매도했습니다. 또한 '美 증시 3% 폭락…코스피·반도체주 비상' 기사(2026년 12월 10일 발행)에 따르면, 미국의 추가 긴축 가능성이 외환시장에 부담을 주면서 미국 증시 폭락과 함께 외국인 자금 이탈 및 환율 상승 우려를 키웠습니다.\n\n관련 금융 개념으로 위험회피심리가 있습니다. 위험회피심리란 투자자들이 동일한 기대 수익에 대해 더 안전하고 위험이 적은 투자 대상을 선호하는 경향을 뜻합니다. 보통은 글로벌 금융시장에 긴축이나 산업 불안 같은 불확실성이 커질 때 투자자들의 위험회피심리가 강해지면서 주식과 같은 위험자산에서 자금을 회수하려는 움직임이 나타납니다.\n\n또한 환율 변동과 관련해 환차손 개념을 살펴볼 수 있습니다. 환차손은 환율이 변하면서 보유한 자산의 가치가 떨어져 손실이 발생하는 것을 의미합니다. 보통은 외국인 투자자가 국내 주식에 투자한 상황에서 원·달러 환율이 오르면(원화 가치 하락), 주가 변동 외에도 달러로 환전할 때 손실인 환차손이 발생할 수 있어 매도 유인이 커지게 됩니다. 뉴스에서도 외국인의 주식 매도가 달러화 수요를 늘려 환율 상승을 부추기는 악순환 우려를 언급하고 있습니다.\n\n이러한 외국인 수급과 환율 변화는 국내 기업의 자금 조달 여건과 개인 투자자의 투자 심리에 직접적인 영향을 미치므로 시장 흐름을 주의 깊게 살펴볼 필요가 있습니다.\n\n참고한 금융용어: 위험회피심리, 환차손/환차익\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., 美 증시 3% 폭락…코스피·반도체주 '비상'",
+    "news_query": "이번 주 외국인 코스피 순매도 원인 환율 달러 강세 증시",
+    "terms": [
+      "위험회피심리",
+      "환차손/환차익",
+      "캐리트레이드"
+    ],
+    "news_titles": [
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘...",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 8015.5,
+      "term_search": 256.7,
+      "term_rerank": 6900.8,
+      "news_search": 24.5,
+      "sources_ready_at": 15419.3,
+      "answer_first_chunk_at": 16811.3,
+      "answer_generation": 5912.0,
+      "total": 21387.5
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 21398.7
+    },
+    "return_to_rendered_ms": 8.04,
+    "app_test_wall_ms": 21434.98,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 1,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 48.14
+      },
+      {
+        "name": "encode",
+        "ms": 0.55,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.57
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 51.93
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.61
+      },
+      {
+        "name": "encode",
+        "ms": 0.27,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.28
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.26
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.93
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.32
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.68
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.94
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.15
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.9
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 25.95
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.88
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.08
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.96
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.09
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.02
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.06
+      },
+      {
+        "name": "encode",
+        "ms": 0.51,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 12.03
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 10.0
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.13
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.07
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 213,
+        "thinking_tokens": null,
+        "ms": 2316.28
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2661,
+        "output_tokens": 69,
+        "thinking_tokens": null,
+        "ms": 1762.12
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2740,
+        "output_tokens": 575,
+        "thinking_tokens": 1728,
+        "api_first_text_ms": 12770.1,
+        "ms": 16568.36
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 코스피 시장에서는 외국인 투자자의 대규모 매도세가 이어지며 주가가 큰 폭으로 하락했습니다. 뉴스에 따르면 2026년 12월 11일 코스피가 5% 넘게 급락한 가운데 외국인은 약 2조 7000억 원어치의 주식을 순매도했습니다.\n\n외국인이 코스피에서 주식을 순매도한 직접적인 배경은 다음과 같습니다.\n\n첫째, 미국의 통화긴축과 인공지능(AI) 산업에 대한 불안입니다. 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매... 기사에 따르면, 반도체 업황 개선 기대감에도 불구하고 미국의 통화긴축과 AI 산업의 투자 지속 가능성에 대한 우려가 함께 맞물린 점이 주요 원인으로 작용했습니다.\n\n둘째, 미국의 추가 긴축 가능성과 이에 따른 외환시장 부담입니다. 美 증시 3% 폭락…코스피·반도체주 '비상' 기사에 따르면, 미국의 추가 긴축 가능성이 국내 외환시장에 부담을 주면서 외국인 자금 이탈과 주식 매도를 불러일으켰습니다. \n\n이러한 현상과 관련하여 투자자들의 심리와 환율 구조를 이해하면 도움이 됩니다. 위험회피심리란 같은 수익이 예상될 때 상대적으로 덜 위험한 투자 대상을 선호하는 경향을 뜻합니다. 보통은 시장에 통화긴축이나 경기 불확실성이 커지면 투자자들 사이에 위험회피심리가 강해져 위험자산인 주식을 줄이고 안전한 자산을 찾는 움직임이 나타납니다.\n\n환차손은 환율 변동으로 인해 외국 돈으로 보유한 자산이나 부채의 가치를 자국 통화로 환산했을 때 손실이 발생하는 것을 말합니다. 일반적으로는 환율이 상승할 때 외국인 투자자가 원화로 된 국내 주식을 계속 보유하고 있으면 달러로 환산한 투자 가치가 줄어드는 환차손을 겪을 수 있어, 이를 피하기 위해 주식을 매도하고 자금을 회수하려는 유인이 생깁니다.\n\n참고한 금융용어: 위험회피심리, 환차손/환차익\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., 美 증시 3% 폭락…코스피·반도체주 '비상'",
+    "news_query": "이번 주 외국인 코스피 순매도 배경 원인 원달러 환율 증시",
+    "terms": [
+      "위험회피심리",
+      "환차손/환차익",
+      "CVIX"
+    ],
+    "news_titles": [
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+      "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘...",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2316.7,
+      "term_search": 248.7,
+      "term_rerank": 1762.4,
+      "news_search": 33.9,
+      "sources_ready_at": 4577.7,
+      "answer_first_chunk_at": 17402.2,
+      "answer_generation": 16568.6,
+      "total": 21200.5
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 21209.4
+    },
+    "return_to_rendered_ms": 7.7,
+    "app_test_wall_ms": 21243.34,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 1,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 44.22
+      },
+      {
+        "name": "encode",
+        "ms": 0.59,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.61
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 47.29
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.26,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.26
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.5
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.52
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.03
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.24
+      },
+      {
+        "name": "encode",
+        "ms": 0.05,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.05
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.51
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.51
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.95
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.3
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.6
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.96
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.39
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.32,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.95
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.8
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.41
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 224.01
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 195,
+        "thinking_tokens": 352,
+        "ms": 4524.72
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 3005,
+        "output_tokens": 70,
+        "thinking_tokens": 102,
+        "ms": 2645.04
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2795,
+        "output_tokens": 398,
+        "api_first_text_ms": 1687.25,
+        "ms": 4508.65
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "제공된 뉴스에 따르면 이번 주 외국인 투자자가 코스피 시장에서 주식을 대규모로 팔아치우며 순매도를 이어간 배경에는 미국의 긴축 우려와 환율 변동성 확대 등이 있습니다. 美 증시 3% 폭락…코스피·반도체주 '비상' 기사에 따르면 미국의 추가 긴축 가능성이 제기되면서 외환시장에 부담을 주었고, 이에 따라 외국인 자금 이탈 우려가 커졌습니다. 또한 [주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적' 기사에서도 물가와 소비가 견조할 경우 미국 연방준비제도의 추가 금리 인상 명분이 강화되어 주요국 통화정책 방향에 따른 글로벌 채권금리와 환율 변동성이 확대될 수 있다는 점이 지적되었습니다.\n\n외국인 순매도는 주식을 사들인 금액보다 팔아치운 금액이 더 많다는 뜻입니다. 보통은 미국 등 주요국의 금리가 더 오를 가능성이 커지면 글로벌 금융시장에서 안전한 자산을 선호하고 위험한 투자를 피하려는 위험회피심리가 강해집니다. 또한 일반적으로는 환율이 오를 것으로 예상될 때 외국인 투자자는 환리스크, 즉 장래 환율 변동으로 인해 투자 자산의 가치가 떨어지는 위험을 피하고자 국내 주식을 매도하여 본국 자금으로 회수하려는 움직임을 보이기도 합니다.\n\n참고한 금융용어: 위험회피심리, 환리스크\n참고한 뉴스: 美 증시 3% 폭락…코스피·반도체주 '비상', [주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'",
+    "news_query": "이번 주 외국인 코스피 순매도 원인 달러 환율 금리 증시 하락",
+    "terms": [
+      "위험회피심리",
+      "환리스크",
+      "CVIX"
+    ],
+    "news_titles": [
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'",
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "원·달러 환율, 美연준 금리 결정 앞두고 소폭 하락...1319.9원 마감",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 4749.1,
+      "term_search": 227.4,
+      "term_rerank": 2645.3,
+      "news_search": 28.0,
+      "sources_ready_at": 7864.6,
+      "answer_first_chunk_at": 9607.9,
+      "answer_generation": 4508.8,
+      "total": 12429.3
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 12436.1
+    },
+    "return_to_rendered_ms": 6.15,
+    "app_test_wall_ms": 12472.36,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 1,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 35.98
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 38.7
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.74
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.09
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.42
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.78
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.77
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.0
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.57
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.71
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.19
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.59
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.89
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.03
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.3,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 12.89
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.24
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.45
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.04
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 213,
+        "thinking_tokens": null,
+        "ms": 3214.06
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2864,
+        "output_tokens": 80,
+        "thinking_tokens": null,
+        "ms": 2129.71
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2943,
+        "output_tokens": 633,
+        "thinking_tokens": 1885,
+        "api_first_text_ms": 15310.45,
+        "ms": 19732.17
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "제공된 뉴스에는 원·달러 환율과 수입물가의 관계에 대한 직접적인 원인이나 구체적인 인과 근거가 충분히 나와 있지 않습니다.\n\n다만 최근 시장 상황을 살펴보면, 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승 기사에 따르면 원·달러 환율은 수입업체의 결제 수요를 비롯한 달러 매수세가 유입되면서 소폭 상승해 1,321원대를 기록했습니다. \n\n일반적으로는 원·달러 환율이 오르면 같은 가격의 물건을 수입하더라도 더 많은 원화를 지불해야 하므로 수입 상품의 가격이 오르게 됩니다. 이는 수출입물가지수 중 수입물가를 상승시켜 수입업체와 기업의 원가 부담을 늘리고, 궁극적으로 국내 소비자물가 상승으로 이어질 수 있습니다.\n\n기준금리와 시장금리는 금리를 결정하는 주체와 방식에서 차이가 있습니다.\n\n기준금리는 한국은행 금융통화위원회에서 결정하는 정책금리입니다. 한국은행과 일반 금융기관이 환매조건부채권매매나 대기성 여수신 등의 자금거래를 할 때 기준으로 적용되며, 한 나라의 금리 체계를 이끄는 중심 역할을 합니다.\n\n시장금리는 금융시장에서 돈을 빌리려는 사람과 빌려주려는 사람 사이의 수요와 공급에 따라 자율적으로 결정되는 금리입니다. 초단기 금융시장의 자금 상황을 반영하는 콜금리가 대표적입니다.\n\n기준금리가 중앙은행이 정책 목표를 위해 정하는 기준점이라면, 시장금리는 시장의 자금 사정에 따라 매일 실시간으로 변동하는 실제 거래 금리입니다. 한국은행은 금융기관을 상대로 증권을 사고파는 공개시장운영을 통해 시장금리가 기준금리에서 크게 벗어나지 않도록 조절합니다.\n\n실생활에 비유하자면, 기준금리는 도로의 제한속도를 정해주는 표지판과 같고, 시장금리는 도로 위 차량들이 도로 상황이나 날씨에 따라 실제로 달리는 주행 속도와 같습니다. 환율 상승으로 수입물가가 오르면 해외에서 들여오는 기름이나 밀가루 가격이 올라 일상생활의 장바구니 물가가 오르는 영향을 줍니다.\n\n참고한 금융용어: 기준금리, 수출입물가지수, 공개시장운영\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원 달러 환율 급등 수입물가 상승 영향 한국은행 기준금리",
+    "terms": [
+      "기준금리",
+      "수출입물가지수",
+      "공개시장운영"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "원/달러 환율, 외국인 매매에 장중 급등 후 하락…1,319.9원 마감",
+      "[매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 3214.3,
+      "term_search": 212.4,
+      "term_rerank": 2130.0,
+      "news_search": 32.4,
+      "sources_ready_at": 5805.3,
+      "answer_first_chunk_at": 21167.4,
+      "answer_generation": 19732.4,
+      "total": 25589.2
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 25600.3
+    },
+    "return_to_rendered_ms": 9.17,
+    "app_test_wall_ms": 25637.58,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 1,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 51.31
+      },
+      {
+        "name": "encode",
+        "ms": 0.53,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.54
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 55.68
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 33.34
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.93
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.95
+      },
+      {
+        "name": "encode",
+        "ms": 0.35,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.36
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.08
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.53
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.06
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.65
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.16
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.57
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.1
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.23
+      },
+      {
+        "name": "encode",
+        "ms": 0.08,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.09
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.51
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.03
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.24,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 11.13
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.75
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.43
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 231.96
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 219,
+        "thinking_tokens": 427,
+        "ms": 5690.26
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2954,
+        "output_tokens": 66,
+        "thinking_tokens": null,
+        "ms": 1815.28
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2897,
+        "output_tokens": 706,
+        "api_first_text_ms": 2543.77,
+        "ms": 6401.4
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 환율 동향과 관련하여, 2026년 12월 10일 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승 기사에 따르면 수입업체의 결제 및 달러 매수 수요 등의 영향으로 원·달러 환율이 1,321원 20전 수준으로 상승 전환했습니다. 또한 12월 11일 [다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나 기사에서는 미국 연방준비제도의 추가 긴축 우려 등으로 환율이 1,330원대에 진입할 수 있다는 전망을 다루었습니다.\n\n다만, 제공된 뉴스에는 원·달러 환율의 변동이 수입물가에 미친 구체적인 결과나 둘 사이의 직접적인 영향 관계에 대한 근거가 충분히 나와 있지 않습니다.\n\n일반적으로는 환율이 오르면(원화 가치 하락) 해외에서 들여오는 물품의 원화 가격이 비싸지기 때문에 수입물가가 상승하는 경향이 있습니다. 금융용어 자료에 따르면 수입물가지수는 수입상품의 가격 변동을 측정하는 지표로, 대외의존도가 높은 우리나라에서 수입원가 부담이나 국내 물가에 미치는 영향을 파악하는 데 사용됩니다.\n\n기준금리와 시장금리의 차이를 설명해 드리겠습니다.\n\n기준금리의 핵심 정의는 한국은행 금융통화위원회에서 결정하는 정책금리입니다. 이는 한국은행과 금융기관이 환매조건부채권매매(RP)나 대기성 여수신 등의 자금거래를 할 때 기준으로 적용되는 중앙은행의 공식 금리입니다.\n\n반면 시장금리는 금융시장에서 자금의 수요와 공급에 따라 자율적으로 결정되는 금리를 뜻합니다. 자료에 언급된 초단기 금융시장의 콜금리가 대표적인 시장금리 중 하나입니다.\n\n이 둘의 관계는 중앙은행의 정책 작동 방식으로 이해할 수 있습니다. 중앙은행은 금융시장에서 증권을 사고파는 공개시장운영을 통해 시중 유동성을 조절하고, 이를 바탕으로 시장금리인 콜금리가 정책금리인 기준금리에서 크게 벗어나지 않도록 유도합니다. 즉, 기준금리는 정책적으로 정해지는 기준점이고, 시장금리는 실제 시장 참가자들의 거래와 자금 사정을 반영해 움직이는 금리입니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: [다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나, 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원 달러 환율 상승 고환율 수입물가 영향 물가 부담 기준금리",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "비트코인 5만달러 지구력이?…美 추가 긴축 변수",
+      "유가 급락·AI 우려 완화 속...달러 가치 '약세', 엔화 환율 '하락'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5923.0,
+      "term_search": 235.7,
+      "term_rerank": 1815.6,
+      "news_search": 31.1,
+      "sources_ready_at": 8218.7,
+      "answer_first_chunk_at": 10818.9,
+      "answer_generation": 6401.6,
+      "total": 14676.6
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 14684.8
+    },
+    "return_to_rendered_ms": 7.46,
+    "app_test_wall_ms": 14720.7,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 1,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 53.28
+      },
+      {
+        "name": "encode",
+        "ms": 0.75,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.78
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 60.47
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 33.55
+      },
+      {
+        "name": "encode",
+        "ms": 0.91,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.92
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 35.8
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.98
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.49
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.68
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.06
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.23
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.56
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.17
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.48
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.38
+      },
+      {
+        "name": "encode",
+        "ms": 0.27,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.28
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.91
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.13
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.09
+      },
+      {
+        "name": "encode",
+        "ms": 0.63,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 16.96
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 9.99
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.08
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.09
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 230.95
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 226,
+        "thinking_tokens": 403,
+        "ms": 5307.62
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 288.58
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2954,
+        "output_tokens": 60,
+        "thinking_tokens": 652,
+        "ms": 6307.29
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2871,
+        "output_tokens": 567,
+        "api_first_text_ms": 2570.35,
+        "ms": 5126.41
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 원·달러 환율과 수입물가의 관계를 살펴보면, 제공된 뉴스에는 환율 변동과 수입물가 사이의 직접적인 인과관계나 구체적인 수입물가 수치가 충분히 나와 있지 않습니다. 다만 2026년 12월 10일 자 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승 기사에 따르면, 당시 원·달러 환율은 1,321원 20전으로 소폭 상승했으며, 여기에는 수입업체의 결제 수요 및 달러 매수 수요가 영향을 미친 것으로 나타났습니다.\n\n일반적으로는 환율이 오르면(원화 가치 하락) 해외에서 들여오는 상품의 원화 환산 가격이 높아져 수입물가지수가 상승하고 수입업체의 원가 부담이 커지게 됩니다. 수출입물가지수는 수출과 수입 상품의 가격변동을 측정하는 지표로, 대외의존도가 높은 우리나라에서 수입 상품의 가격 변동이 국내 물가나 기업의 수입 원가 부담에 미치는 영향을 미리 파악하는 데 사용됩니다.\n\n기준금리와 시장금리의 차이는 금리를 결정하는 주체와 형성되는 방식에 있습니다. 기준금리는 한국은행 금융통화위원회에서 결정하는 정책금리로, 한국은행과 금융기관 사이의 환매조건부채권매매(RP)나 대기성 여수신 등 자금거래 시 기준이 되는 금리입니다. 반면 시장금리는 금융시장에서 자금의 수요와 공급에 따라 자유롭게 결정되는 금리로, 초단기 금융시장의 자금 상황을 반영하는 콜금리가 대표적입니다. \n\n중앙은행인 한국은행은 공개시장운영이라는 정책수단을 통해 금융기관을 상대로 증권을 사고팔아 시중 유동성을 조절하며, 이를 통해 시장금리인 콜금리가 중앙은행이 정한 기준금리에서 크게 벗어나지 않도록 유도합니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원달러 환율 상승 고환율 수입물가 영향 한국은행 기준금리 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "신현송 금리 인상 속도 조절 시사…한국·미국·일본 기준금리 전망",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "래대팰 시세보다 11억↓…고가 아파트 경매로 ‘갈아타기’ 기회?",
+      "전국 집값 오르는데… 밴쿠버 상승률 0.5% 그쳐"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5539.5,
+      "term_search": 240.0,
+      "term_rerank": 6596.7,
+      "news_search": 38.7,
+      "sources_ready_at": 12635.9,
+      "answer_first_chunk_at": 15262.6,
+      "answer_generation": 5126.8,
+      "total": 17818.8
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17824.4
+    },
+    "return_to_rendered_ms": 4.34,
+    "app_test_wall_ms": 17860.24,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 2,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 51.27
+      },
+      {
+        "name": "encode",
+        "ms": 0.53,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.55
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.96
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.35
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.73
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.98
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.31
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.77
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.29
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.56
+      },
+      {
+        "name": "encode",
+        "ms": 0.08,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.08
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.92
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.85
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.26
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.23
+      },
+      {
+        "name": "encode",
+        "ms": 0.08,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.08
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.56
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.22,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 6.53
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.17
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.13
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.11
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 203.25
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 207,
+        "thinking_tokens": 351,
+        "ms": 4815.89
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 60000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 257.14
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2538,
+        "output_tokens": 519,
+        "thinking_tokens": 1350,
+        "api_first_text_ms": 12675.15,
+        "ms": 16464.5
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션(Duration)은 채권에 투자한 자금을 완전히 회수하기까지 걸리는 평균적인 기간, 즉 투자자금의 평균회수기간을 뜻합니다. 단순히 원금을 돌려받는 마지막 날짜를 나타내는 만기와 달리, 중간에 들어오는 이자까지 모두 계산에 넣어 투자금이 평균적으로 언제 회수되는지를 보여주는 지표입니다.\n\n듀레이션의 작동 방식과 해석 방법은 다음과 같습니다.\n\n첫째, 듀레이션은 돈이 들어오는 시점마다 그 현금의 현재가치가 전체 채권 가격에서 차지하는 비중을 곱해 가중평균하여 계산합니다.\n\n둘째, 채권의 종류에 따라 만기와 듀레이션의 관계가 다릅니다. 정기적으로 이자를 지급하는 이표채권은 만기 전에 돈이 계속 회수되기 때문에 듀레이션이 항상 채권의 발행만기보다 짧습니다. 반면 중간 이자 없이 만기에 원리금을 한 번에 돌려주는 할인채는 현금흐름이 만기 시점에 딱 한 번만 생기므로 듀레이션과 만기가 동일합니다.\n\n셋째, 채권의 조건에 따라 듀레이션이 달라집니다. 채권의 만기가 길어질수록 자금을 회수하는 데 걸리는 시간도 늘어나므로 듀레이션은 길어집니다. 반대로 채권의 표면금리(채권에 적혀 있는 약정 이율)가 높을수록 초기에 돌려받는 이자가 많아지므로 자금 회수 속도가 빨라져 듀레이션은 짧아집니다. 또한 채권을 만기까지 보유했을 때 예상되는 연간 수익률인 만기수익률에 따라서도 듀레이션이 결정됩니다.\n\n실생활 예시로 이해하기\n만기가 3년인 채권이라도 매년 높은 이자를 차곡차곡 돌려받는다면, 원금과 이자를 돌려받는 평균 기간은 3년보다 훨씬 앞당겨집니다. 따라서 투자자는 듀레이션을 확인함으로써 단순히 마지막 만기일만 보는 것을 넘어, 투자한 돈이 실제로 언제쯤 내 손에 평균적으로 회수되는지 현실적인 자금 회수 일정을 가늠할 수 있습니다.\n\n참고한 금융용어: 듀레이션, 만기수익률\n참고한 뉴스: 없음",
+    "news_query": "최근 기준금리 변동 국채 채권 투자 장단기 듀레이션 운용 전략",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "금리스왑"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "투자 기회 어디에…누빈자산운용이 꼽은 '5대 테마'는",
+      "[이주의 ETF] 한국투자신탁운용 'ACE K휴머노이드로봇산업TOP2+' 12%대 올라...",
+      "블랙록 CIO \"美 기준금리 인상, AI 과열 냉각 효과 미미…서민만 부담\"",
+      "원유 대신 반도체가 떠받치는 달러… 'AI·칩 달러' 시대 개막과 투자 둔..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5019.5,
+      "term_search": 236.1,
+      "term_rerank": 0.1,
+      "news_search": 21.2,
+      "sources_ready_at": 5494.2,
+      "answer_first_chunk_at": 18479.9,
+      "answer_generation": 16722.0,
+      "total": 22269.3
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 22280.8
+    },
+    "return_to_rendered_ms": 11.2,
+    "app_test_wall_ms": 22322.32,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 2,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 46.79
+      },
+      {
+        "name": "encode",
+        "ms": 0.45,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.47
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 49.39
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.19
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 32.53
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.61
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.82
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.32
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.58
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.16
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.55
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.83
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.16
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.33
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.71
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.02
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.37,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.47
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 10.16
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.12
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 195,
+        "thinking_tokens": null,
+        "ms": 2819.85
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2795,
+        "output_tokens": 79,
+        "thinking_tokens": null,
+        "ms": 2241.57
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2433,
+        "output_tokens": 398,
+        "thinking_tokens": 1493,
+        "api_first_text_ms": 11145.69,
+        "ms": 13879.39
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "채권의 듀레이션은 채권에 투자한 자금을 회수하는 데 걸리는 평균적인 기간을 말합니다. 채권에서 발생하는 모든 현금흐름의 가중평균만기를 의미하며, 쉽게 말해 내 투자 원금을 돌려받는 데 평균적으로 몇 년이 걸리는지를 나타내는 지표입니다.\n\n채권의 발행만기는 마지막 원금을 돌려받는 최종 시점만을 나타냅니다. 반면 듀레이션은 만기 이전에 정기적으로 들어오는 이자까지 모두 감안하여 계산합니다. \n\n듀레이션을 해석할 때는 다음과 같은 기준을 활용합니다.\n\n첫째, 만기 이전에 정기적으로 이자를 지급하는 이표채는 이자를 중간중간 미리 받기 때문에 투자 원금을 회수하는 기간이 앞당겨집니다. 따라서 이표채의 듀레이션은 항상 원래 발행만기보다 짧습니다. 반면 중간 이자 없이 만기에 한 번만 지급하는 할인채는 만기 이전에 들어오는 돈이 없으므로 듀레이션과 발행만기가 같습니다.\n\n둘째, 채권의 만기가 길수록 자금을 완전히 회수하기까지 시간이 더 오래 걸리므로 듀레이션도 함께 길어집니다.\n\n셋째, 채권의 표면금리(약속된 이자율)가 높을수록 초기에 더 많은 이자를 돌려받게 되므로 원금 회수 속도가 빨라져 듀레이션은 짧아집니다.\n\n예를 들어 만기가 3년인 채권이라도 중간에 꾸준히 이자를 받는 채권이라면, 실제 투자 원금을 평균적으로 회수하는 시간인 듀레이션은 3년보다 짧게 산출됩니다.\n\n참고한 금융용어: 듀레이션, 이표채\n참고한 뉴스: 없음",
+    "news_query": "채권 금리 변동 듀레이션 영향 장기채 단기채 투자 전략",
+    "terms": [
+      "듀레이션",
+      "이표채"
+    ],
+    "news_titles": [
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "대출금리 지표 은행채 ‘연 4%대’… 서민 ‘이자 폭탄’ 우려",
+      "모기지 금리 내년에도 7% 웃돈다...주택시장 회복 더뎌질 듯",
+      "\"연준 금리 인상, AI 투자 억제 못하고 서민만 압박\" 블랙록 CIO"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2820.2,
+      "term_search": 220.8,
+      "term_rerank": 2241.7,
+      "news_search": 22.5,
+      "sources_ready_at": 5513.3,
+      "answer_first_chunk_at": 16713.3,
+      "answer_generation": 13879.6,
+      "total": 19447.0
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 2,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 19450.5
+    },
+    "return_to_rendered_ms": 3.16,
+    "app_test_wall_ms": 19485.8,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 2,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 52.94
+      },
+      {
+        "name": "encode",
+        "ms": 0.52,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.55
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 56.84
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.96
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.39
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.89
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.34
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.37
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.72
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.36
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.74
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.11
+      },
+      {
+        "name": "encode",
+        "ms": 0.18,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.19
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.71
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 29.47
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 31.07
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.04
+      },
+      {
+        "name": "encode",
+        "ms": 0.51,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 13.55
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.67
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.08
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 329.58
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 185,
+        "thinking_tokens": 380,
+        "ms": 5308.26
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2594,
+        "output_tokens": 384,
+        "api_first_text_ms": 1409.83,
+        "ms": 4261.92
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션(Duration)이란 채권에 투자한 원금과 이자 등 투자자금을 회수하는 데 걸리는 평균적인 기간을 의미합니다. 단순히 마지막 원금을 돌려받는 최종 만기와 달리, 만기 이전에 정기적으로 들어오는 이자(현금흐름)의 가치와 시점을 모두 고려하여 계산한 가중평균만기입니다.\n\n듀레이션을 해석하고 이해하는 주요 방법은 다음과 같습니다.\n\n첫째, 채권의 종류에 따라 듀레이션이 달라집니다. 중간중간 정기적으로 이자를 지급하는 일반적인 이표채권은 중간에 돈을 일부씩 돌려받기 때문에 듀레이션이 항상 최종 발행만기보다 짧습니다. 반면, 중간 이자 없이 만기에 원금과 이자를 한 번에 받는 할인채의 경우에는 돈이 들어오는 시점이 만기 한 번뿐이므로 듀레이션과 만기가 같습니다.\n\n둘째, 만기가 길수록 듀레이션도 길어집니다. 듀레이션 자체가 일종의 기간 개념이기 때문에 최종 만기가 길어지면 평균 회수기간도 함께 늘어납니다.\n\n셋째, 채권의 표면금리가 높을수록 듀레이션은 짧아집니다. 표면금리는 채권에 적혀 있는 약정 이자율을 뜻합니다. 표면금리가 높아 초기에 지급되는 이자 금액이 크면 투자 원금을 더 빠르게 회수할 수 있어 평균 회수기간이 짧아지게 됩니다. \n\n이처럼 듀레이션은 투자한 자금을 실제로 회수하는 데 시간이 얼마나 걸리는지 파악할 때 활용할 수 있습니다.\n\n참고한 금융용어: 듀레이션\n참고한 뉴스: 없음",
+    "news_query": "채권 듀레이션 금리 인하 기대감 장기채 단기채 투자 전략",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "금리스왑"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "오늘의 금값시세(12월 12일자) 금값 \"금리인상 기대감\"",
+      "\"연금계좌 절세 혜택 적극 활용해라\"…노후자산 불리는 투자 전략",
+      "대출금리 지표 은행채 ‘연 4%대’… 서민 ‘이자 폭탄’ 우려"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5638.2,
+      "term_search": 236.9,
+      "term_rerank": 0.1,
+      "news_search": 23.4,
+      "sources_ready_at": 6118.7,
+      "answer_first_chunk_at": 7584.6,
+      "answer_generation": 4262.1,
+      "total": 10436.7
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 10440.1
+    },
+    "return_to_rendered_ms": 2.89,
+    "app_test_wall_ms": 10477.84,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 2,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 42.38
+      },
+      {
+        "name": "encode",
+        "ms": 0.59,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.6
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 45.52
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 33.37
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.85
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.77
+      },
+      {
+        "name": "encode",
+        "ms": 0.18,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.18
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.29
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.43
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.46
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.87
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.46
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.84
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.13
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.54
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.03
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.05
+      },
+      {
+        "name": "encode",
+        "ms": 0.52,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.84
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 12.83
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.96
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.08
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 187,
+        "thinking_tokens": null,
+        "ms": 1961.97
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2898,
+        "output_tokens": 66,
+        "thinking_tokens": null,
+        "ms": 1606.64
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2806,
+        "output_tokens": 659,
+        "thinking_tokens": 1610,
+        "api_first_text_ms": 11725.78,
+        "ms": 16202.85
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "이번 주 국내 주식시장에서 코스피가 큰 폭으로 하락한 가운데 외국인 투자자의 대규모 매도세가 이어졌습니다. 2026년 12월 11일 자 '또다시 검은 금요일...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...' 기사와 '코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...' 기사에 따르면, 코스피가 5.36% 급락한 날 외국인은 국내 주식시장에서 약 2조 7000억 원어치를 순매도(사들인 주식보다 내다 판 주식이 더 많은 상태)했습니다.\n\n외국인이 이번 주에 주식을 대규모로 매도한 배경은 뉴스 자료에 다음과 같이 서술되어 있습니다.\n'코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...' 기사에 따르면, 미국의 통화긴축과 인공지능(AI) 산업의 투자 지속 가능성에 대한 우려가 맞물린 점이 시장의 높은 변동성과 외국인 매도를 불러왔습니다. 또한 2026년 12월 10일 자 '美 증시 3% 폭락…코스피·반도체주 비상' 기사에 따르면, 미국의 추가 긴축 가능성이 국내 외환시장에 부담을 주면서 외국인의 주식 매도가 환율 상승을 부추기는 악순환에 대한 우려를 키웠습니다.\n\n이러한 외국인의 움직임은 금융용어인 위험회피심리와 연결해 이해할 수 있습니다. 위험회피심리는 투자자가 같은 수익을 기대할 수 있다면 위험이 더 큰 상품보다 덜 위험하고 안전한 투자 대상을 선호하는 마음가짐을 말합니다.\n\n보통은 글로벌 시장에서 기준금리 인상 가능성이나 특정 산업의 성장 둔화 우려 같은 불확실성이 커지면, 투자자들은 위험자산으로 분류되는 신흥국 주식을 처분하고 더 안전한 자산으로 이동하려는 경향을 보입니다. 외국인 자금 이탈은 환율과 주가에 직접적인 영향을 미쳐 개인 투자자의 자산 가치에도 큰 변동을 줄 수 있으므로 시장 상황을 주의 깊게 살피는 것이 중요합니다.\n\n참고한 금융용어: 위험회피심리\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., 美 증시 3% 폭락…코스피·반도체주 '비상', 또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+    "news_query": "이번 주 외국인 코스피 순매도 배경 원인 원달러 환율 증시",
+    "terms": [
+      "위험회피심리",
+      "금융불안지수(FSI)",
+      "CVIX"
+    ],
+    "news_titles": [
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+      "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘...",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 1962.4,
+      "term_search": 226.4,
+      "term_rerank": 1606.9,
+      "news_search": 34.6,
+      "sources_ready_at": 4043.5,
+      "answer_first_chunk_at": 15825.0,
+      "answer_generation": 16203.2,
+      "total": 20302.3
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 20310.7
+    },
+    "return_to_rendered_ms": 6.64,
+    "app_test_wall_ms": 20345.09,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 2,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 51.46
+      },
+      {
+        "name": "encode",
+        "ms": 1.89,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 1.92
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 57.18
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.27
+      },
+      {
+        "name": "encode",
+        "ms": 0.26,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.27
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.83
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.97
+      },
+      {
+        "name": "encode",
+        "ms": 0.18,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.19
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.41
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.59
+      },
+      {
+        "name": "encode",
+        "ms": 0.17,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.18
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.08
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.39
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.8
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.26
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 31.69
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.24
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.09
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.65
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.31,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 8.91
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.02
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.46
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.08
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 233.96
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 214,
+        "thinking_tokens": 1072,
+        "ms": 9332.41
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 3045,
+        "output_tokens": 48,
+        "thinking_tokens": null,
+        "ms": 1944.73
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2289,
+        "output_tokens": 358,
+        "api_first_text_ms": 2187.3,
+        "ms": 3914.47
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 코스피 시장에서 외국인 투자자들은 큰 규모의 순매도를 기록했습니다. 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매... 기사에 따르면, 미국의 통화긴축과 함께 AI(인공지능) 산업에 대한 투자가 계속 이어질 수 있을지에 대한 우려가 맞물리면서 국내 증시의 변동성이 커졌고 외국인이 약 2조 7000억 원을 순매도한 것으로 나타났습니다. \n\n순매도란 주식을 사들인 금액보다 팔아치운 금액이 더 많은 상태를 의미합니다. 관련 금융용어로 위험회피심리가 있는데, 이는 투자자들이 같은 수익을 기대할 수 있다면 위험이 더 적은 안전한 투자 대상을 선호하는 경향을 뜻합니다. \n\n일반적으로는 시장의 불확실성이 커지거나 주요국의 통화긴축 우려가 생기면 투자자들 사이에서 위험회피심리가 강해져 위험자산으로 분류되는 주식을 팔고 안전자산을 찾는 경향이 나타납니다. 외국인 투자자의 자금 유출은 국내 주식시장 전반의 가격 하락 압력으로 이어질 수 있어, 개인 투자자나 기업의 자금 조달 환경 등 경제 전반에 큰 영향을 미칩니다.\n\n참고한 금융용어: 위험회피심리\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+    "news_query": "이번 주 외국인 코스피 순매도 배경 원달러 환율 증시 동향",
+    "terms": [
+      "위험회피심리"
+    ],
+    "news_titles": [
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 9566.9,
+      "term_search": 240.7,
+      "term_rerank": 1945.0,
+      "news_search": 27.0,
+      "sources_ready_at": 11992.6,
+      "answer_first_chunk_at": 14235.2,
+      "answer_generation": 3914.7,
+      "total": 15962.4
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 1,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 15967.5
+    },
+    "return_to_rendered_ms": 4.47,
+    "app_test_wall_ms": 16004.99,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 2,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 49.35
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 52.04
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.07
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 32.36
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.23
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.42
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.58
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.99
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.47
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.78
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.2
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.44
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.91
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.24
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 17.3,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 114.83
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 12.83
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.67
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.83
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 232.32
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 198,
+        "thinking_tokens": 340,
+        "ms": 5042.93
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 288.82
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2870,
+        "output_tokens": 66,
+        "thinking_tokens": 558,
+        "ms": 6014.5
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2778,
+        "output_tokens": 512,
+        "api_first_text_ms": 2358.9,
+        "ms": 5239.99
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 시장 뉴스에 따르면 코스피 지수가 5% 넘게 급락한 가운데, 외국인 투자자들은 약 2조 7000억 원 규모의 주식을 순매도하며 대규모로 자금을 회수했습니다. '코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...' 기사에 따르면 외국인이 주식을 대거 팔아치운 배경에는 미국의 통화긴축과 인공지능(AI) 산업의 투자 지속 가능성에 대한 우려가 맞물린 점이 직접적인 원인으로 작용했습니다. 또한 '美 증시 3% 폭락…코스피·반도체주 '비상'' 기사에 따르면, 미국의 추가 긴축 가능성으로 인해 국내 외환시장의 부담이 커지고 외국인의 주식 매도가 다시 달러화 수요를 늘려 환율 상승을 부추기는 악순환 우려가 커진 점도 배경으로 나타났습니다.\n\n외국인의 순매도는 주식을 사들인 금액보다 팔아치운 금액이 더 많아 국내 주식시장에서 자금을 뺐다는 뜻입니다. 보통은 시장에 불안 요소가 생길 때 투자자들이 위험을 피하려는 위험회피심리가 작동합니다. 위험회피심리란 투자자들이 동일한 기대 수익에 대해 상대적으로 덜 위험한 투자 대상을 선호하는 경향을 뜻합니다. 일반적으로는 글로벌 긴축이나 특정 산업에 대한 불확실성이 커지면, 외국인 투자자들은 상대적으로 위험성이 높은 신흥국 주식 자산을 줄이고 안전한 자산으로 이동하려는 태도를 보이게 됩니다.\n\n이러한 외국인 자금의 이탈은 국내 증시 전반의 가격 하락을 유발할 뿐만 아니라 원·달러 환율 상승으로 이어져 수입 물가를 올리고 기업과 가계 전반의 금융 부담을 키울 수 있다는 점에서 경제적으로 중요한 의미를 가집니다.\n\n참고한 금융용어: 위험회피심리\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., 美 증시 3% 폭락…코스피·반도체주 '비상'",
+    "news_query": "이번 주 코스피 외국인 순매도 배경 원달러 환율 증시 하락 원인",
+    "terms": [
+      "위험회피심리",
+      "환리스크",
+      "CVIX"
+    ],
+    "news_titles": [
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "[12월 둘째 주 세계경제동향 브리핑] 코스피 5,000선 위협…美 증시 동반...",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5275.7,
+      "term_search": 228.3,
+      "term_rerank": 6303.7,
+      "news_search": 136.9,
+      "sources_ready_at": 12155.1,
+      "answer_first_chunk_at": 14572.0,
+      "answer_generation": 5241.5,
+      "total": 17453.2
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17461.4
+    },
+    "return_to_rendered_ms": 6.85,
+    "app_test_wall_ms": 17499.96,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 2,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 49.42
+      },
+      {
+        "name": "encode",
+        "ms": 0.42,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.43
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.08
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.24
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.57
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.7
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.9
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.2
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.09
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.31
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.05
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.25
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.31
+      },
+      {
+        "name": "encode",
+        "ms": 0.08,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.08
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.34
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 24.54
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 25.57
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.02
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.27,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 8.28
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 6.98
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 5.85
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.09
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 506.85
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 221,
+        "thinking_tokens": 893,
+        "ms": 8737.42
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 3094,
+        "output_tokens": 76,
+        "thinking_tokens": null,
+        "ms": 1968.92
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 3061,
+        "output_tokens": 543,
+        "api_first_text_ms": 2195.49,
+        "ms": 6020.47
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 환율 동향과 관련하여, 2026년 12월 10일 보도된 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사에 따르면 달러-원 환율은 미국의 기준금리 인상에도 1,320원대 초반에서 소폭 상승하는 데 그쳤으며, 수입업체 결제 수요를 비롯한 저가 매수세가 유입되면서 상승 전환했습니다. \n\n다만, 제공된 뉴스에는 환율 변동이 수입물가에 미친 영향이나 두 지표 간의 직접적인 인과관계에 대한 구체적인 근거가 충분히 나와 있지 않습니다. 일반적으로는 수입물가가 외국에서 들여오는 상품의 가격을 뜻하므로, 원·달러 환율이 오르면 같은 달러 가격의 물건이라도 원화로 환전해 지불해야 하는 금액이 커져 원화 기준 수입물가가 상승하는 경향을 보입니다. 수입물가는 기업의 생산 비용과 가계의 소비 지출에 직접적인 영향을 주기 때문에 중요한 경제 지표로 다루어집니다.\n\n기준금리와 시장금리의 차이를 살펴보면 다음과 같습니다.\n\n기준금리는 한국은행 금융통화위원회가 정책적으로 결정하는 중심 금리입니다. 한국은행과 일반 금융기관이 자금을 거래할 때 기준이 되는 금리로, 나라 전체의 통화량과 물가를 조절하는 출발점 역할을 합니다.\n\n반면 시장금리는 금융시장에서 돈을 빌리려는 수요와 빌려주려는 공급에 따라 매일 자유롭게 변동하는 금리입니다. 자료에 언급된 초단기 금융시장의 콜금리나 채권 시장에서 거래되는 국고채 금리 등이 대표적인 시장금리에 해당합니다. \n\n이 둘의 관계는 중앙은행의 정책과 시장의 자율성에 있습니다. 기준금리가 일종의 길잡이 금리라면, 시장금리는 그 신호를 바탕으로 실제 시장에서 경제 주체들이 체감하는 돈의 가격입니다. 중앙은행이 정책금리를 조정하면 단기 및 장기 시장금리와 은행의 여수신금리가 영향을 받으며 실물경제로 그 효과가 전달됩니다.\n\n참고한 금융용어: 기준금리, 물가지수, 통화정책·파급경로\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+    "news_query": "최근 원달러 환율 급등 수입물가 영향 한국은행 기준금리 시장금리 국고채 금리 추이",
+    "terms": [
+      "기준금리",
+      "물가지수",
+      "통화정책·파급경로"
+    ],
+    "news_titles": [
+      "신현송 금리 인상 속도 조절 시사…한국·미국·일본 기준금리 전망",
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "기준금리 인상에 11월 국고채 장기금리 하락... 개인 순매수 3.2조",
+      "[그래픽] 한·미 기준금리 추이",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 9244.7,
+      "term_search": 219.1,
+      "term_rerank": 1969.2,
+      "news_search": 23.3,
+      "sources_ready_at": 11674.0,
+      "answer_first_chunk_at": 13925.9,
+      "answer_generation": 6020.8,
+      "total": 17750.9
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17755.5
+    },
+    "return_to_rendered_ms": 3.97,
+    "app_test_wall_ms": 17789.81,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 2,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 49.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.24,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.25
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.52
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.62
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 31.86
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.81
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.06
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.52
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.77
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.12
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.1
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.41
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.15
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.41
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.03
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.48,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 13.67
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 9.3
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.34
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 222.02
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 220,
+        "thinking_tokens": 444,
+        "ms": 4963.77
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 297.97
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2954,
+        "output_tokens": 69,
+        "thinking_tokens": 923,
+        "ms": 8358.55
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2958,
+        "output_tokens": 658,
+        "api_first_text_ms": 1957.36,
+        "ms": 7166.24
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 시장 상황 및 원·달러 환율과 수입물가의 관계\n\n제공된 뉴스에는 원·달러 환율의 변동이 수입물가에 미치는 직접적인 영향이나 인과관계에 대한 구체적인 내용이 충분히 나와 있지 않습니다.\n\n다만 최근 뉴스에 따르면 원·달러 환율은 수입업체의 결제 및 달러 매수 수요, 미국 연방준비제도의 추가 긴축 우려 등의 영향으로 1,320원대에서 1,330원대 진입 흐름을 보이며 소폭 상승 압력을 받았습니다(2026년 12월 10일 자 SBS Biz, 청년일보 및 12월 11일 자 굿경영뉴스 기사).\n\n일반적으로는 환율이 오르면(원화 가치 하락) 같은 물건을 수입하더라도 더 많은 원화를 지불해야 하므로 수입 상품의 가격인 수입물가가 상승하는 경향이 있습니다. 수출입물가지수 자료에 따르면, 우리나라는 대외의존도가 높아 수입상품의 가격 변동이 수입원가 부담이나 국내 물가에 큰 영향을 미치게 됩니다.\n\n\n기준금리와 시장금리의 차이\n\n기준금리는 한 나라의 중앙은행(한국은행 금융통화위원회)이 결정하는 정책금리입니다. 이는 한국은행과 시중 금융기관 사이에서 환매조건부채권매매(RP)나 대기성 여수신 등 자금을 거래할 때 기준으로 적용되는 핵심 금리입니다.\n\n반면 시장금리는 금융시장에서 자금을 빌려주려는 공급과 자금을 빌리려는 수요에 따라 자연스럽게 결정되는 금리입니다. 금융용어 자료에 나오는 콜금리(금융기관끼리 초단기로 돈을 빌릴 때 쓰는 금리)나 국고채 금리 등이 대표적인 시장금리입니다.\n\n작동 방식을 살펴보면, 한국은행은 기준금리를 정한 뒤 공개시장운영(시장에서 금융기관을 상대로 증권을 사고파는 방식) 등을 통해 시중의 자금량을 조절하여 시장금리가 기준금리 수준에서 크게 벗어나지 않도록 유도합니다.\n\n쉽게 비유하자면, 기준금리는 정부나 본사에서 정해주는 일종의 권장 소비자가격 기준과 같고, 시장금리는 동네 시장의 수요와 공급 상황에 따라 매일 달라지는 실제 판매 가격과 같습니다.\n\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승, [다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+    "news_query": "최근 원 달러 환율 상승 수입물가 영향 한국은행 기준금리 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "[매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "유가 급락·AI 우려 완화 속...달러 가치 '약세', 엔화 환율 '하락'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5186.1,
+      "term_search": 223.2,
+      "term_rerank": 8657.0,
+      "news_search": 34.8,
+      "sources_ready_at": 14314.5,
+      "answer_first_chunk_at": 16323.7,
+      "answer_generation": 7166.5,
+      "total": 21532.6
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 21537.7
+    },
+    "return_to_rendered_ms": 4.49,
+    "app_test_wall_ms": 21572.05,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 2,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 47.8
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 49.75
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.93
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.37
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 29.1
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.44
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.14
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.46
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.46
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.63
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.8
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.19
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.41
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.03
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 4.4,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 14.34
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 10.27
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.2
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.05
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 216,
+        "thinking_tokens": null,
+        "ms": 2629.99
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2864,
+        "output_tokens": 74,
+        "thinking_tokens": null,
+        "ms": 2149.6
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2958,
+        "output_tokens": 618,
+        "thinking_tokens": 1526,
+        "api_first_text_ms": 10352.3,
+        "ms": 14355.95
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "제공된 뉴스에는 원·달러 환율 변동이 수입물가에 미친 직접적인 영향이나 수입물가 통계에 대한 구체적인 내용이 충분히 나와 있지 않습니다.\n\n다만 최근 뉴스에서 확인되는 환율과 수입업체의 관계를 살펴보면, 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 회복…원·달러 환율은 소폭 상승 기사에 따르면 수입업체들이 물품 결제를 위해 달러를 사들이는 수요(저가 매수세)가 유입되면서 원·달러 환율이 1,321원대로 소폭 상승 전환했습니다.\n\n보통은 원·달러 환율이 상승하면 달러 가치가 비싸지기 때문에, 외국에서 원자재나 상품을 수입해 오는 기업의 수입 원가 부담이 커지게 됩니다. 이는 수입물가를 밀어 올려 국내 완제품 가격이나 소비자물가 상승으로 이어지는 경향이 있습니다. 금융용어 설명에 따르면 수입물가지수는 이러한 수입상품의 가격 변동을 측정하여 기업의 원가 부담과 국내 물가에 미치는 영향을 사전에 파악하는 지표로 활용됩니다.\n\n기준금리와 시장금리의 핵심 정의와 차이는 다음과 같습니다.\n\n기준금리는 한국은행 금융통화위원회에서 결정하는 정책금리입니다. 중앙은행과 일반 금융기관이 자금을 거래할 때 기준으로 삼는 나침반 역할을 하며, 국가 전체의 경제 상황을 조절하기 위해 정책적으로 결정됩니다.\n\n시장금리는 금융시장에서 돈을 빌리려는 수요와 빌려주려는 공급에 따라 자율적으로 결정되는 금리입니다. 금융용어 자료에서 언급된 콜금리처럼 초단기 금융시장의 실제 자금 사정을 반영하거나, 채권 시장에서 거래되는 국고채 금리 등이 대표적인 시장금리입니다.\n\n두 금리의 가장 큰 차이는 결정 주체와 형성 방식입니다. 기준금리는 중앙은행이 목표로 제시하는 공식적인 금리인 반면, 시장금리는 시장 참여자들의 거래에 의해 매 순간 변동합니다. 한국은행은 공개시장운영 등을 통해 금융기관 간 자금 규모를 조절함으로써 시장금리인 콜금리가 정책 목표인 기준금리에서 크게 벗어나지 않도록 관리합니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원 달러 환율 상승 수입물가 영향 한국은행 기준금리 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "[매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "유가 급락·AI 우려 완화 속...달러 가치 '약세', 엔화 환율 '하락'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2630.1,
+      "term_search": 226.9,
+      "term_rerank": 2150.0,
+      "news_search": 35.1,
+      "sources_ready_at": 5263.3,
+      "answer_first_chunk_at": 15672.0,
+      "answer_generation": 14356.3,
+      "total": 19675.8
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 19684.0
+    },
+    "return_to_rendered_ms": 6.77,
+    "app_test_wall_ms": 19720.57,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 3,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 42.19
+      },
+      {
+        "name": "encode",
+        "ms": 0.51,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.52
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 46.11
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 33.36
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.87
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.37
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.65
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.12
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.37
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.2
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.58
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.29
+      },
+      {
+        "name": "encode",
+        "ms": 0.18,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.19
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.62
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.6
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.85
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.02
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.3,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 8.74
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.03
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.09
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 183,
+        "thinking_tokens": null,
+        "ms": 2273.62
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2795,
+        "output_tokens": 82,
+        "thinking_tokens": null,
+        "ms": 2157.91
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2348,
+        "output_tokens": 435,
+        "thinking_tokens": 1035,
+        "api_first_text_ms": 8726.46,
+        "ms": 11876.32
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "채권의 듀레이션은 채권에 투자한 자금을 모두 회수하는 데 걸리는 평균 기간을 의미합니다. 즉, 채권에서 들어오는 여러 번의 이자와 마지막 원금을 고려해 계산한 가중평균만기입니다.\n\n듀레이션을 해석하고 이해하는 방법은 다음과 같습니다.\n\n첫째, 최종 만기와의 차이입니다. 채권의 발행만기는 원금을 최종적으로 돌려받는 마지막 날짜를 뜻합니다. 하지만 정기적으로 이자를 지급하는 일반적인 채권(이표채)은 만기 전에 이미 이자를 받기 시작하므로, 투자 원금을 회수하는 평균 기간인 듀레이션이 최종 만기보다 항상 짧습니다. 반면 만기 때 원금과 이자를 한 번에 받는 할인채는 중간에 들어오는 돈이 없으므로 듀레이션과 최종 만기가 같습니다.\n\n둘째, 만기와 표면금리에 따른 변화입니다. 듀레이션은 기본적으로 만기 개념이므로, 채권의 만기가 길어질수록 듀레이션도 비례하여 길어집니다. 반대로 채권의 표면금리(약정된 이자율)가 높을수록 초기에 더 많은 이자를 돌려받게 되므로, 자금을 회수하는 기간인 듀레이션은 더 짧아집니다.\n\n이해를 돕는 예시:\n만기가 3년인 채권에 투자했을 때, 3년 뒤에 한 번에 원금과 이자를 모두 돌려받는다면 자금 회수 기간은 그대로 3년이 됩니다. 하지만 매년 일정한 이자를 꼬박꼬박 받는 채권이라면, 1년째와 2년째에 이미 투자금의 일부를 돌려받은 셈이 되므로 실제 투자금을 회수하는 평균 기간(듀레이션)은 3년보다 짧아지게 됩니다.\n\n참고한 금융용어: 듀레이션, 이표채\n참고한 뉴스: 없음",
+    "news_query": "채권 듀레이션 금리 인하 인상 채권 투자 전략 민감도",
+    "terms": [
+      "듀레이션",
+      "이표채"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "\"연준 금리 인상, AI 투자 억제 못하고 서민만 압박\" 블랙록 CIO",
+      "트럼프 대통령, 금리 인하 요구… 연준은 금리 인상 예상",
+      "블랙록 CIO \"美 기준금리 인상, AI 과열 냉각 효과 미미…서민만 부담\"",
+      "일본은행, 정부에 기준금리 0.25% 인상 방침 전달"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2274.0,
+      "term_search": 221.1,
+      "term_rerank": 2158.2,
+      "news_search": 18.5,
+      "sources_ready_at": 4887.8,
+      "answer_first_chunk_at": 13670.2,
+      "answer_generation": 11876.6,
+      "total": 16820.0
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 2,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 16825.8
+    },
+    "return_to_rendered_ms": 5.22,
+    "app_test_wall_ms": 16863.16,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 3,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 50.6
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 53.56
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.76
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.13
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.39
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.6
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.93
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.17
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.55
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.93
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.74
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.99
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.11
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.34
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.0
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.0
+      },
+      {
+        "name": "encode",
+        "ms": 0.19,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 7.07
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.26
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.04
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 242.01
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 188,
+        "thinking_tokens": 258,
+        "ms": 3979.74
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2535,
+        "output_tokens": 349,
+        "api_first_text_ms": 1580.2,
+        "ms": 4240.44
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션(Duration)이란 채권에 투자한 자금을 회수하는 데 걸리는 평균 회수 기간을 의미합니다. 다시 말해, 채권에서 앞으로 발생할 여러 번의 현금흐름(이자 및 원금)의 현재 가치를 고려하여 계산한 가중평균만기입니다.\n\n듀레이션은 다음과 같이 해석하고 이해할 수 있습니다.\n\n첫째, 채권의 실제 최종 만기와 비교해 해석합니다. 최종 원금을 돌려받는 만기 이전에 주기적으로 이자를 받는 채권(이표채)은 중간중간 투자금이 회수되므로 듀레이션이 실제 발행 만기보다 항상 짧습니다. 반면, 중간 이자 지급 없이 만기에 한 번에 원금과 이자를 받는 채권(할인채)은 현금 흐름이 만기 시점에 단 한 번만 발생하므로 만기와 듀레이션이 같습니다.\n\n둘째, 채권의 조건에 따라 회수 기간이 달라집니다. 듀레이션은 채권의 최종 만기가 길어질수록 함께 길어집니다. 반대로 채권의 표면금리(약정된 이자율)가 높을수록 초기에 많은 이자 금액을 돌려받게 되므로, 원금을 회수하는 평균 기간인 듀레이션은 짧아지게 됩니다. 또한 채권을 만기까지 보유했을 때 예상되는 연간 수익률인 만기수익률 등 여러 조건의 영향도 함께 받습니다.\n\n참고한 금융용어: 듀레이션, 만기수익률\n참고한 뉴스: 없음",
+    "news_query": "채권 시장 금리 변동 듀레이션 장기채 단기채 투자 전략",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "수익률곡선"
+    ],
+    "news_titles": [
+      "모기지 금리 내년에도 7% 웃돈다...주택시장 회복 더뎌질 듯",
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "[초점] 美 연준 기준금리 4.25%로 인상…글로벌 에너지시장 '수요·투자...",
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 4222.2,
+      "term_search": 224.8,
+      "term_rerank": 0.1,
+      "news_search": 15.1,
+      "sources_ready_at": 4669.0,
+      "answer_first_chunk_at": 6301.7,
+      "answer_generation": 4240.6,
+      "total": 8961.9
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 8968.8
+    },
+    "return_to_rendered_ms": 6.42,
+    "app_test_wall_ms": 9003.11,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 3,
+    "kind": "term",
+    "question": "채권의 듀레이션이란 무엇이고 어떻게 해석하나요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 45.54
+      },
+      {
+        "name": "encode",
+        "ms": 0.17,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.19
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 48.77
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 33.06
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 34.56
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.45
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.73
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.21
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.55
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 29.13
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.55
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.84
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.26
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.41
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.88
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 7.04
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 5.8
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.05
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 314.58
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 651,
+        "output_tokens": 194,
+        "thinking_tokens": 212,
+        "ms": 3848.91
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 60000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 287.43
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2595,
+        "output_tokens": 509,
+        "thinking_tokens": 1496,
+        "api_first_text_ms": 11991.85,
+        "ms": 15306.74
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": true,
+    "answer": "채권의 듀레이션(Duration)이란 채권에 투자한 자금을 회수하는 데 걸리는 가중평균 기간, 즉 투자자금의 평균회수기간을 의미합니다. 채권에서 앞으로 발생할 현금흐름(이자 및 원금)이 채권 가격에서 차지하는 비중을 계산해 평균적으로 돈을 돌려받는 시점을 나타낸 지표입니다.\n\n듀레이션은 채권의 만기, 표면금리, 만기수익률에 따라 달라지며 다음과 같이 해석할 수 있습니다.\n\n1. 최종 만기와 듀레이션의 차이\n채권의 발행만기는 마지막 원금을 돌려받는 최종 시점만을 나타냅니다. 반면 듀레이션은 만기 전에 정기적으로 들어오는 모든 이자까지 감안한 실제 회수 기간입니다. 따라서 중간에 이자를 정기적으로 지급하는 채권(이표채)은 만기 전에도 돈이 회수되므로 듀레이션이 항상 최종 만기보다 짧습니다. 반면 중간 이자 없이 만기에 원금을 한 번에 받는 할인채는 돈을 만기에만 돌려받기 때문에 듀레이션과 만기가 같습니다.\n\n2. 만기와의 관계\n듀레이션은 만기 개념이 포함되어 있어 채권의 만기가 길어질수록 듀레이션도 길어집니다.\n\n3. 표면금리와의 관계\n표면금리(채권 증서에 적힌 약정 이자율)가 높을수록 초기에 회수하는 이자 금액이 많아집니다. 이에 따라 투자금을 더 빨리 회수할 수 있어 듀레이션은 짧아집니다. 채권을 만기까지 보유했을 때 얻는 예상 연간 수익률인 만기수익률 역시 듀레이션의 길이를 결정하는 요인으로 작용합니다.\n\n이처럼 듀레이션을 살펴보면 채권의 최종 만기 날짜만 보는 것을 넘어 내 투자금이 실제로 언제쯤 평균적으로 회수되는지 파악할 수 있습니다. 예를 들어 똑같이 5년 뒤에 끝나는 채권이라도 이자를 많이 주는 채권은 초기에 회수되는 돈이 많아 듀레이션이 더 짧게 계산됩니다.\n\n참고한 금융용어: 듀레이션, 만기수익률\n참고한 뉴스: 없음",
+    "news_query": "채권 듀레이션 금리 변동 채권 투자 전략 수익률",
+    "terms": [
+      "듀레이션",
+      "만기수익률",
+      "금리스왑"
+    ],
+    "news_titles": [
+      "[투자노트] 예상보다 강한 Fed ‘긴축 신호’…“자산배분 전략 짚어봐...",
+      "AI 투자 불안에 주식 팔고 채권 사고…국고채 3·10년물 금리차 2년 4개...",
+      "개인투자자, 하반기 美 '주식+채권' 역대 최대 33조원 매수",
+      "대출금리 지표 은행채 ‘연 4%대’… 서민 ‘이자 폭탄’ 우려",
+      "모기지 금리 내년에도 7% 웃돈다...주택시장 회복 더뎌질 듯"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 4163.9,
+      "term_search": 227.4,
+      "term_rerank": 0.1,
+      "news_search": 13.7,
+      "sources_ready_at": 4618.8,
+      "answer_first_chunk_at": 16951.9,
+      "answer_generation": 15594.6,
+      "total": 20266.8
+    },
+    "fields": {
+      "question_length": 26,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 20273.8
+    },
+    "return_to_rendered_ms": 6.62,
+    "app_test_wall_ms": 20311.02,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 3,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 92.88
+      },
+      {
+        "name": "encode",
+        "ms": 0.39,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.4
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 96.06
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.18
+      },
+      {
+        "name": "encode",
+        "ms": 0.24,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.24
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.68
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 31.46
+      },
+      {
+        "name": "encode",
+        "ms": 0.18,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.19
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.05
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.94
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.52
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.19
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.48
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.84
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.42
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.01
+      },
+      {
+        "name": "encode",
+        "ms": 0.55,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.28
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.98
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 5.58
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.03
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 199.18
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 199,
+        "thinking_tokens": 937,
+        "ms": 8333.3
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2742,
+        "output_tokens": 64,
+        "thinking_tokens": null,
+        "ms": 1777.18
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2558,
+        "output_tokens": 438,
+        "api_first_text_ms": 1898.63,
+        "ms": 5019.36
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 시장 뉴스에 따르면 이번 주 외국인 투자자가 코스피 시장에서 대규모 순매도를 나타낸 주된 배경은 미국의 추가 통화긴축 가능성과 인공지능(AI) 산업 투자에 대한 지속 가능성 우려입니다. \n\n구체적으로 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매도 기사에 따르면, 미국 통화긴축과 AI 산업의 투자 지속 가능성에 대한 우려가 맞물리면서 시장 변동성이 커졌고 이에 따라 외국인이 2조 7000억 원가량을 순매도한 것으로 나타났습니다. 또한 美 증시 3% 폭락…코스피·반도체주 비상 기사에서도 미국의 추가 긴축 가능성이 외환시장에 부담을 주면서 외국인 자금 이탈을 부추겼다고 전하고 있습니다. \n\n외국인 투자자의 대규모 매도는 국내 증시와 외환시장에 큰 영향을 미칩니다. 외국인이 한국 주식을 팔고 원화를 달러로 바꿔 나가게 되면 환율이 상승(원화 가치 하락)할 수 있으며, 이는 수입 물가 상승으로 이어져 기업과 가계 전반의 부담을 키울 수 있습니다.\n\n보통은 투자자들이 시장에 불안 요인이 생기면 위험한 자산보다 안전한 자산을 선호하는 위험회피심리를 보이게 되며, 환율 변동으로 인해 투자 수익이 줄어들 수 있는 환리스크를 피하기 위해 신흥국 주식과 같은 자산을 매도하는 경향이 있습니다.\n\n참고한 금융용어: 위험회피심리, 환리스크\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., 美 증시 3% 폭락…코스피·반도체주 '비상'",
+    "news_query": "이번 주 코스피 외국인 순매도 원인 환율 달러 강세 증시 동향",
+    "terms": [
+      "위험회피심리",
+      "환리스크"
+    ],
+    "news_titles": [
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘...",
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 8532.8,
+      "term_search": 274.8,
+      "term_rerank": 1777.4,
+      "news_search": 27.3,
+      "sources_ready_at": 10822.4,
+      "answer_first_chunk_at": 12777.1,
+      "answer_generation": 5019.5,
+      "total": 15897.8
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 2,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 15903.4
+    },
+    "return_to_rendered_ms": 4.98,
+    "app_test_wall_ms": 15940.27,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 3,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 37.04
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 38.77
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.94
+      },
+      {
+        "name": "encode",
+        "ms": 0.23,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.24
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.39
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.9
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.22
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.84
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.07
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.59
+      },
+      {
+        "name": "encode",
+        "ms": 0.09,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.8
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.71
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.1
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.89
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.14
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.03
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.05
+      },
+      {
+        "name": "encode",
+        "ms": 0.44,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 13.95
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 10.7
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.62
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.05
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 289.13
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 205,
+        "thinking_tokens": 366,
+        "ms": 4864.17
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 393.24
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2562,
+        "output_tokens": 69,
+        "thinking_tokens": 358,
+        "ms": 4359.63
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2802,
+        "output_tokens": 490,
+        "api_first_text_ms": 2001.85,
+        "ms": 4757.53
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "이번 주 외국인 투자자가 코스피 시장에서 주식을 대규모로 팔아치운(순매도) 주된 배경은 미국의 추가 긴축 우려와 인공지능(AI) 산업 투자에 대한 불안감 때문입니다. '美 증시 3% 폭락…코스피·반도체주 비상' 기사와 '코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매도' 기사에 따르면, 미국 증시의 급락과 미국의 추가적인 통화긴축 가능성이 국내 외환 및 주식시장에 큰 부담으로 작용했습니다. 여기에 더해 AI 산업 투자의 지속 가능성에 대한 의구심까지 겹치면서 외국인 자금 이탈을 부추겼고, 12월 11일 하루에만 외국인이 약 2조 7000억 원어치를 순매도하는 등 매도세가 이어졌습니다.\n\n이러한 외국인의 주식 매도는 환율과 맞물려 국내 경제와 금융시장에 큰 영향을 줍니다. 기사에 따르면 외국인이 국내 주식을 팔고 이를 달러로 바꾸는 과정에서 달러 수요가 늘어나 원·달러 환율이 상승하는 흐름이 나타났습니다. \n\n일반적으로는 예상하지 못한 환율 변동으로 보유한 자산 가치가 변할 수 있는 불확실성을 '환리스크'라고 부르며, 환율 변동으로 인해 손실을 보면 '환차손', 이익을 보면 '환차익'이라고 합니다. 보통은 외국인 투자자 입장에서 원화 가치가 떨어지면(원·달러 환율 상승) 주가 변동 외에도 환차손을 입을 위험이 커지기 때문에 자금을 회수하려는 움직임이 더 강해질 수 있습니다.\n\n참고한 금융용어: 환리스크, 환차손/환차익\n참고한 뉴스: 美 증시 3% 폭락…코스피·반도체주 '비상', 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+    "news_query": "이번 주 외국인 코스피 순매도 원인 환율 반도체 차익실현 증시 동향",
+    "terms": [
+      "위험회피심리",
+      "환리스크",
+      "환차손/환차익"
+    ],
+    "news_titles": [
+      "美 증시 3% 폭락…코스피·반도체주 '비상'",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "[주간증시] 금리 고비 넘으니 경기 걱정…코스피 반등 열쇠는 'AI 실적'",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..."
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5153.7,
+      "term_search": 205.5,
+      "term_rerank": 4753.3,
+      "news_search": 36.4,
+      "sources_ready_at": 10367.3,
+      "answer_first_chunk_at": 12423.7,
+      "answer_generation": 4757.8,
+      "total": 15179.4
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 15186.2
+    },
+    "return_to_rendered_ms": 6.08,
+    "app_test_wall_ms": 15224.71,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 3,
+    "kind": "market",
+    "question": "이번 주 외국인이 코스피에서 순매도한 배경은 무엇인가요?",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 47.22
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 51.03
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.85
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 32.2
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 29.17
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 30.54
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.72
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.0
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.38
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.09
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.27
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.85
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.1
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.02
+      },
+      {
+        "name": "encode",
+        "ms": 0.42,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 12.61
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.38
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.91
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 654,
+        "output_tokens": 206,
+        "thinking_tokens": null,
+        "ms": 2627.59
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2862,
+        "output_tokens": 73,
+        "thinking_tokens": null,
+        "ms": 1857.92
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2973,
+        "output_tokens": 486,
+        "thinking_tokens": 1151,
+        "api_first_text_ms": 9217.9,
+        "ms": 12628.39
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "관련 뉴스에 따르면 2026년 12월 11일 코스피 시장에서 외국인 투자자는 약 2조 7000억 원어치의 주식을 순매도하며 지수 급락을 이끌었습니다. 외국인은 앞서 12월 10일에도 5거래일 연속 순매도를 기록하며 매도세를 이어왔습니다.\n\n'코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...' 기사에 따르면 이번 외국인 순매도의 주요 배경은 미국의 통화긴축과 인공지능(AI) 산업에 대한 투자 지속 가능성 우려입니다. 또한 '[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나' 기사에 따르면 미국 물가 충격으로 인한 추가 긴축 우려와 글로벌 금융시장의 위험회피 심리 확대 역시 시장에 영향을 주었습니다.\n\n여기서 위험회피심리란 투자자가 기대 수익이 비슷하다면 위험이 덜한 안전한 투자 대상을 더 선호하는 심리를 말합니다. 보통은 미래에 대한 불안감이 커지거나 금리가 오를 것으로 예상될 때, 투자자들은 주식처럼 가격 변동 위험이 큰 자산을 팔고 상대적으로 안전한 자산으로 자금을 옮기려는 경향을 보입니다.\n\n외국인 투자자의 대규모 순매도는 국내 증시의 변동성을 키우고 환율 상승 압력으로 이어질 수 있어, 개인 투자자와 기업 모두에게 경제적 불확실성을 높이는 중요한 요인이 됩니다.\n\n참고한 금융용어: 위험회피심리\n참고한 뉴스: 코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매..., [다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "이번 주 외국인 코스피 순매도 배경 원인 환율 달러 강세",
+    "terms": [
+      "위험회피심리",
+      "환차손/환차익",
+      "캐리트레이드"
+    ],
+    "news_titles": [
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "또다시 '검은 금요일'...코스피 5.36% 폭락, 외국인 약 2조7000억원 순매...",
+      "코스피, AI 투자 우려·美 긴축 충격에 5.36% 급락…외국인 2.7조원 순매...",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "[위클리오늘] 코스피 5.36% 급락 5064···외국인 2조6909억 순매도"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2627.8,
+      "term_search": 223.6,
+      "term_rerank": 1858.2,
+      "news_search": 33.1,
+      "sources_ready_at": 4960.3,
+      "answer_first_chunk_at": 14230.5,
+      "answer_generation": 12628.6,
+      "total": 17640.9
+    },
+    "fields": {
+      "question_length": 31,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17647.6
+    },
+    "return_to_rendered_ms": 6.04,
+    "app_test_wall_ms": 17686.73,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "C",
+    "repeat": 3,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 41.53
+      },
+      {
+        "name": "encode",
+        "ms": 0.42,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.44
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 44.98
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.3
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.76
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 28.26
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.62
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.07
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.36
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.23
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.13
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.53
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.81
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.0
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.31
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.15
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.57
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.02
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.05
+      },
+      {
+        "name": "encode",
+        "ms": 0.68,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 13.87
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 9.67
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 7.86
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.06
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 279.21
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 209,
+        "thinking_tokens": 261,
+        "ms": 4134.54
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 254.64
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2905,
+        "output_tokens": 73,
+        "thinking_tokens": 715,
+        "ms": 6459.88
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2958,
+        "output_tokens": 600,
+        "api_first_text_ms": 1599.27,
+        "ms": 5943.25
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 시장 상황 및 원·달러 환율과 수입물가의 관계\n\n제공된 뉴스에 따르면 2026년 12월 10일 기준 원·달러 환율은 수입업체의 결제 및 달러 매수 수요, 저가 매수세 등이 유입되면서 1,321원 20전 수준으로 소폭 상승했습니다. 다만 제공된 뉴스에는 원·달러 환율 상승이 최근 국내 수입물가에 미친 구체적인 변동 수치나 직접적인 영향에 대한 내용은 충분히 나와 있지 않습니다.\n\n일반적으로는 환율이 오르면 같은 물건을 들여올 때 더 많은 원화를 지불해야 하므로 수입물가가 상승하는 압력을 받게 됩니다. 수입물가지수는 수입상품의 가격 변동을 측정하는 지표로, 대외 의존도가 높은 우리나라에서 수입원가 부담이나 국내 물가에 미치는 영향을 사전에 파악하는 데 활용됩니다. 수입물가가 오르면 해외에서 들여오는 원자재나 부품 가격이 비싸져 기업의 생산 비용이 늘어나고, 이는 가계가 소비하는 완제품 가격 상승으로 이어질 수 있습니다.\n\n기준금리와 시장금리의 차이\n\n기준금리는 한국은행 금융통화위원회에서 결정하는 정책금리입니다. 이는 한국은행과 금융기관이 환매조건부채권매매(RP)나 여수신 등의 자금거래를 할 때 기준으로 적용되는 중앙은행의 중심 금리입니다.\n\n반면 시장금리는 금융시장에서 자금의 수요와 공급에 따라 자유롭게 결정되는 금리입니다. 예를 들어 초단기 금융시장의 자금 상황을 반영하는 콜금리나 국고채 금리 등이 대표적인 시장금리에 해당합니다.\n\n작동 방식을 살펴보면, 기준금리가 모든 금리의 나침반 역할을 한다면 시장금리는 시장의 돈이 오가는 실제 흐름을 나타냅니다. 중앙은행은 금융시장에서 증권을 매매하는 공개시장운영 등을 통해 금융기관의 자금 사정을 조절하고, 이를 통해 시장금리(콜금리)가 기준금리 수준에서 크게 벗어나지 않도록 유도합니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승, [매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+    "news_query": "최근 원 달러 환율 상승 수입물가 영향 한국은행 기준금리 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "[매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "유가 급락·AI 우려 완화 속...달러 가치 '약세', 엔화 환율 '하락'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 4414.2,
+      "term_search": 219.9,
+      "term_rerank": 6714.9,
+      "news_search": 35.7,
+      "sources_ready_at": 11599.9,
+      "answer_first_chunk_at": 13255.2,
+      "answer_generation": 5943.5,
+      "total": 17599.3
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 17606.5
+    },
+    "return_to_rendered_ms": 6.52,
+    "app_test_wall_ms": 17642.11,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "A",
+    "repeat": 3,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 45.95
+      },
+      {
+        "name": "encode",
+        "ms": 0.14,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 48.83
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 32.35
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 33.78
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.72
+      },
+      {
+        "name": "encode",
+        "ms": 0.13,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.14
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.02
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.07
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.11
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.28
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.85
+      },
+      {
+        "name": "encode",
+        "ms": 0.12,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.07
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.4
+      },
+      {
+        "name": "encode",
+        "ms": 0.1,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.1
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.56
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.17
+      },
+      {
+        "name": "encode",
+        "ms": 0.17,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 27.42
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.03
+      },
+      {
+        "name": "encode",
+        "ms": 0.4,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 10.14
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 9.4
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 8.53
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.05
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 211,
+        "thinking_tokens": null,
+        "ms": 2522.54
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2954,
+        "output_tokens": 81,
+        "thinking_tokens": null,
+        "ms": 2125.08
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2958,
+        "output_tokens": 596,
+        "thinking_tokens": 1500,
+        "api_first_text_ms": 10699.27,
+        "ms": 14370.14
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "[최근 원·달러 환율과 수입물가]\n2026년 12월 10일 보도된 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 회복…원·달러 환율은 소폭 상승 기사에 따르면, 당시 원·달러 환율은 미국의 금리 인상 속에서도 수입업체의 결제 및 달러 매수 수요가 유입되면서 1,321원대로 소폭 상승 전환했습니다. \n\n다만 제공된 뉴스에는 원·달러 환율 변동과 수입물가 사이의 직접적인 인과관계나 수입물가 동향에 대한 직접적인 근거가 충분히 나와 있지 않습니다. \n\n일반적으로는 원·달러 환율이 상승하면 해외에서 원자재나 상품을 사 올 때 지불해야 하는 원화 가격이 비싸지기 때문에 수입물가가 오르게 됩니다. 수출입물가지수 자료에서 보듯 수입물가의 변동은 기업의 수입원가 부담을 키우고 국내 물가에도 영향을 미치게 되는데, 뉴스에서는 수입업체들이 필요한 달러를 사들이는 결제 수요가 환율 상승의 한 원인으로 작용했다고 전하고 있습니다.\n\n[기준금리와 시장금리의 차이]\n기준금리는 우리나라 중앙은행인 한국은행의 금융통화위원회가 결정하는 정책금리입니다. 이는 한국은행과 시중 금융기관이 돈을 거래할 때 기준으로 적용되는 나침반 역할을 합니다.\n\n반면 시장금리는 금융시장에서 돈을 빌리려는 수요와 빌려주려는 공급에 따라 자유롭게 결정되는 금리입니다. 예를 들어 금융기관끼리 아주 짧은 기간 돈을 빌릴 때 쓰는 콜금리가 대표적인 시장금리입니다.\n\n두 금리의 차이를 작동 방식으로 보면, 기준금리는 정책적으로 정해지는 하나의 기준선이며, 시장금리는 시장 상황에 따라 매일 출렁이는 실제 금리입니다. 중앙은행은 금융기관을 상대로 채권을 사고파는 공개시장운영을 통해 시중의 돈을 조절함으로써 콜금리와 같은 시장금리가 기준금리에서 크게 벗어나지 않도록 관리합니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원 달러 환율 상승 수입물가 영향 한국은행 기준금리 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "[매일 금리·환율 브리핑] 12월 8일, 원/달러 환율 5.8원 상승",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나",
+      "유가 급락·AI 우려 완화 속...달러 가치 '약세', 엔화 환율 '하락'"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 2522.8,
+      "term_search": 220.0,
+      "term_rerank": 2125.3,
+      "news_search": 31.6,
+      "sources_ready_at": 5117.2,
+      "answer_first_chunk_at": 15871.7,
+      "answer_generation": 14370.3,
+      "total": 19542.6
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 19551.1
+    },
+    "return_to_rendered_ms": 7.66,
+    "app_test_wall_ms": 19588.35,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  },
+  {
+    "arm": "B",
+    "repeat": 3,
+    "kind": "compound",
+    "question": "최근 원·달러 환율과 수입물가의 관계를 뉴스로 설명하고, 기준금리와 시장금리의 차이도 알려주세요.",
+    "spans": [
+      {
+        "name": "search_by_keyword",
+        "ms": 51.32
+      },
+      {
+        "name": "encode",
+        "ms": 0.47,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.49
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 54.86
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 30.54
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 32.13
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.81
+      },
+      {
+        "name": "encode",
+        "ms": 0.16,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.17
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 29.32
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.69
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.89
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 25.3
+      },
+      {
+        "name": "encode",
+        "ms": 0.11,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.12
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 26.49
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 26.86
+      },
+      {
+        "name": "encode",
+        "ms": 0.17,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.18
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.27
+      },
+      {
+        "name": "search_by_keyword",
+        "ms": 27.1
+      },
+      {
+        "name": "encode",
+        "ms": 0.15,
+        "texts": 1
+      },
+      {
+        "name": "create_query_embedding",
+        "ms": 0.16
+      },
+      {
+        "name": "search_financial_terms",
+        "ms": 28.5
+      },
+      {
+        "name": "load_news_articles",
+        "ms": 0.01
+      },
+      {
+        "name": "find_event_evidence",
+        "ms": 0.05
+      },
+      {
+        "name": "encode",
+        "ms": 0.54,
+        "texts": 1
+      },
+      {
+        "name": "search_vector_candidates",
+        "ms": 13.15
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 11.16
+      },
+      {
+        "name": "search_keyword_candidates",
+        "ms": 9.2
+      },
+      {
+        "name": "build_rag_prompt",
+        "ms": 0.07
+      }
+    ],
+    "calls": [
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.MINIMAL",
+        "timeout_ms": 30000,
+        "error": "ClientError",
+        "status": 400,
+        "ms": 301.08
+      },
+      {
+        "stage": "query_analysis",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "default",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 669,
+        "output_tokens": 224,
+        "thinking_tokens": 484,
+        "ms": 5423.2
+      },
+      {
+        "stage": "term_rerank",
+        "kind": "regular",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 30000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2954,
+        "output_tokens": 76,
+        "thinking_tokens": null,
+        "ms": 1803.06
+      },
+      {
+        "stage": "answer_generation",
+        "kind": "stream",
+        "alias": "gemini-flash-latest",
+        "thinking": "ThinkingLevel.LOW",
+        "timeout_ms": 60000,
+        "model_version": "gemini-3.8-flash",
+        "prompt_tokens": 2904,
+        "output_tokens": 582,
+        "api_first_text_ms": 2003.79,
+        "ms": 5667.23
+      }
+    ],
+    "fallbacks": {
+      "analysis": false,
+      "term_rerank": false
+    },
+    "rerank_skipped": false,
+    "answer": "최근 원·달러 환율과 수입물가의 관계를 살펴보면, 제공된 최신 뉴스 자료에는 원·달러 환율의 변동과 수입물가 사이의 직접적인 관계나 인과에 대한 근거가 충분히 나와 있지 않습니다. \n\n다만 최근 뉴스 내용을 살펴보면, 2026년 12월 10일 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전 기사와 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승 기사에서 수입업체의 결제 및 달러 매수 수요 등이 원·달러 환율 상승의 배경으로 언급되었습니다. \n\n일반적으로는 환율이 오르면 외국에서 물건을 들여올 때 원화로 지불해야 하는 가격이 높아져 수입물가가 상승하는 구조를 보입니다. 수출입물가지수 자료에 따르면, 우리나라는 대외의존도가 높아 수입상품의 가격 변동이 수입업체의 원가 부담과 국내 물가에 직접적인 영향을 미치게 됩니다.\n\n기준금리와 시장금리의 차이는 다음과 같습니다.\n\n기준금리는 한국은행 금융통화위원회가 정책적으로 결정하는 중심 금리입니다. 한국은행이 시중 금융기관과 환매조건부채권(RP) 매매나 대기성 여수신 등의 자금거래를 할 때 기준으로 삼는 정책의 출발점 역할을 합니다. \n\n반면 시장금리는 금융시장에서 자금의 수요와 공급에 따라 자유롭게 결정되는 금리입니다. 예를 들어 초단기 금융시장의 자금 상황을 반영하는 콜금리가 대표적인 시장금리에 해당합니다. 한국은행은 금융기관을 상대로 증권을 사고파는 공개시장운영을 통해 시장금리인 콜금리가 정책 기준금리에서 크게 벗어나지 않도록 조율합니다.\n\n쉽게 비유하자면 기준금리는 정부 기관이 물가나 경제 안정을 위해 정해둔 나침반 기준선과 같고, 시장금리는 돈이 필요한 사람과 빌려주는 사람 간의 거래 상황에 따라 매일 실제로 오르내리는 실제 시장의 금리라고 볼 수 있습니다.\n\n참고한 금융용어: 기준금리, 공개시장운영, 수출입물가지수\n참고한 뉴스: 달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전, 코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+    "news_query": "최근 원달러 환율 상승 수입물가 인플레이션 압력 한국은행 기준금리 국고채 시장금리 추이",
+    "terms": [
+      "기준금리",
+      "공개시장운영",
+      "수출입물가지수"
+    ],
+    "news_titles": [
+      "달러-원 환율, 미 금리인상에도 소폭 상승…1321원 20전",
+      "미국증시 장초반 보합…나스닥 소폭 상승, 엔비디아 약세·마이크론 강...",
+      "코스피, 반도체株 강세에 5,350선 '회복'…원·달러 환율은 소폭 상승",
+      "오늘(12일) 금시세 1만원 상승...순금 한 돈 69만9000원",
+      "[다음주 환율전망] 美 물가 충격에 1330원대 진입…달러 강세 이어지나"
+    ],
+    "outcome": "ok",
+    "timings_ms": {
+      "query_analysis": 5724.7,
+      "term_search": 226.5,
+      "term_rerank": 1803.3,
+      "news_search": 38.2,
+      "sources_ready_at": 8003.4,
+      "answer_first_chunk_at": 10063.4,
+      "answer_generation": 5667.5,
+      "total": 13726.8
+    },
+    "fields": {
+      "question_length": 54,
+      "reference_count": 3,
+      "news_count": 5,
+      "answer_source": "realtime",
+      "latency_ms": 13734.3
+    },
+    "return_to_rendered_ms": 6.78,
+    "app_test_wall_ms": 13771.08,
+    "app_exceptions": 0,
+    "rendered_reply": true
+  }
+]

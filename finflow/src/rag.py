@@ -2,20 +2,23 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from typing import Any
 from urllib.parse import urlsplit
 
+from . import llm
 from .llm import generate_answer, generate_answer_stream
 from .news_retriever import (
     format_news_context,
+    has_cause_intent,
     has_recency_intent,
     search_financial_news,
 )
 from .prompt import build_rag_prompt
 from .query_analyzer import analyze_user_query
 from .reranker import rerank_financial_terms
-from .retriever import search_financial_terms
+from .retriever import create_term_variants, normalize_match_text, search_financial_terms
 from .timing import StageTimer
 
 # (금융용어 출처, 뉴스 출처)를 받는 콜백.
@@ -23,6 +26,37 @@ SourcesCallback = Callable[[list[dict[str, Any]], list[dict[str, Any]]], None]
 
 
 DEFAULT_TOP_K = 3
+
+# 정의형 질문에 질문 속 용어와 정확히 같은 후보가 있으면 Gemini 재정렬을 건너뛴다.
+SKIP_RERANK_FOR_EXACT_DEFINITION = False
+DEFINITION_INTENT = re.compile(r"이란|(?<=[가-힣])란(?=\s|$)|뭐야|뭐예요|뭔가요|뭐지|무엇|뜻|의미|정의|개념")
+
+
+def is_definition_question(question: str) -> bool:
+    """원인·관계를 묻지 않고 용어의 뜻을 묻는 질문인지 판단한다."""
+    return not has_cause_intent(question) and bool(DEFINITION_INTENT.search(question))
+
+
+def exact_term_matches(
+    question: str,
+    candidates: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """질문에 용어명이 그대로 들어 있는 후보를, 더 긴(구체적인) 용어부터 돌려준다."""
+    normalized_question = normalize_match_text(question)
+    matched: list[tuple[int, int, dict[str, Any]]] = []
+
+    for order, candidate in enumerate(candidates):
+        metadata = candidate.get("metadata") or {}
+        term = str(metadata.get("term") or candidate.get("term") or "")
+        lengths = [
+            len(variant)
+            for variant in create_term_variants(term)
+            if len(variant) >= 2 and variant in normalized_question
+        ]
+        if lengths:
+            matched.append((-max(lengths), order, candidate))
+
+    return [candidate for *_, candidate in sorted(matched, key=lambda row: row[:2])]
 
 
 def validate_rag_input(
@@ -252,12 +286,33 @@ def _run_pipeline(
             top_k=candidate_top_k,
         )
 
+    definition_question = is_definition_question(clean_query)
+
     with timer.stage("term_rerank"):
-        rerank_result = rerank_financial_terms(
-            query=clean_query,
-            candidates=candidate_results,
-            top_k=top_k,
+        exact_matches = (
+            exact_term_matches(clean_query, candidate_results)
+            if SKIP_RERANK_FOR_EXACT_DEFINITION and definition_question
+            else []
         )
+
+        if exact_matches:
+            rest = [
+                candidate
+                for candidate in candidate_results
+                if all(candidate is not match for match in exact_matches)
+            ]
+            rerank_result = {
+                "results": (exact_matches + rest)[:top_k],
+                "reason": "질문 속 용어와 정확히 일치하는 후보가 있어 재정렬을 생략했습니다.",
+                "used_fallback": False,
+                "skipped": True,
+            }
+        else:
+            rerank_result = rerank_financial_terms(
+                query=clean_query,
+                candidates=candidate_results,
+                top_k=top_k,
+            )
 
     search_results = rerank_result["results"]
 
@@ -293,9 +348,22 @@ def _run_pipeline(
             news_results=news_results,
         )
 
+        answer_thinking_level = (
+            llm.DEFINITION_ANSWER_THINKING_LEVEL
+            if definition_question
+            else llm.ANSWER_THINKING_LEVEL
+        )
+        # 모델 기본값을 쓸 때는 인자를 넘기지 않아 기존 호출과 같게 둔다.
+        thinking_kwargs = (
+            {}
+            if answer_thinking_level is None
+            else {"thinking_level": answer_thinking_level}
+        )
+
         if on_answer_chunk is None:
             answer = generate_answer(
                 prompt=prompt,
+                **thinking_kwargs,
             )
         else:
             def forward(piece: str) -> None:
@@ -305,6 +373,7 @@ def _run_pipeline(
             answer = generate_answer_stream(
                 prompt,
                 forward,
+                **thinking_kwargs,
             )
 
     return {
@@ -313,6 +382,7 @@ def _run_pipeline(
         "rerank_info": {
             "reason": rerank_result["reason"],
             "used_fallback": rerank_result["used_fallback"],
+            "skipped": rerank_result.get("skipped", False),
             "candidate_count": len(candidate_results),
         },
         "answer": answer,
