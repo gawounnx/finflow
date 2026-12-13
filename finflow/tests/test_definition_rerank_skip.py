@@ -105,6 +105,34 @@ def test_two_separate_terms_are_not_a_single_match():
     assert rag.single_exact_term("기준금리와 시장금리는 무엇인가요?", candidates) == []
 
 
+def test_short_term_named_separately_is_counted():
+    candidates = [candidate("금리", 0.1), candidate("기준금리", 0.2)]
+
+    assert rag.single_exact_term("금리와 기준금리는 무엇인가요?", candidates) == []
+
+
+def test_term_inside_another_word_is_not_a_match():
+    candidates = [candidate("금리", 0.1), candidate("환율", 0.2)]
+
+    assert rag.single_exact_term("금리스왑이란 무엇인가요?", candidates) == []
+
+
+def test_multi_word_term_beats_its_last_word():
+    candidates = [candidate("물가지수", 0.1), candidate("소비자 물가지수", 0.2)]
+
+    matches = rag.single_exact_term("소비자 물가지수는 무엇인가요?", candidates)
+
+    assert terms(matches) == ["소비자 물가지수"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["듀레이션이란 무엇인가요?", "듀레이션은 무엇인가요?", "듀레이션 뜻", "채권의 듀레이션이란?"],
+)
+def test_term_followed_by_particle_is_a_match(question):
+    assert terms(rag.single_exact_term(question, CANDIDATES)) == ["듀레이션"]
+
+
 def test_no_exact_term_is_not_a_match():
     assert rag.single_exact_term("채권 만기 민감도란?", CANDIDATES) == []
 
@@ -149,6 +177,25 @@ def test_time_and_comparison_questions_are_reranked(monkeypatch, pipeline, quest
     result = rag.ask_finflow(question)
 
     assert len(pipeline["rerank"]) == 1
+    assert result["rerank_info"]["skipped"] is False
+
+
+@pytest.mark.parametrize(
+    ("question", "terms_found"),
+    [
+        # 짧은 용어가 따로 나오면 두 용어로 보고 재정렬한다.
+        ("금리와 기준금리는 무엇인가요?", ["금리", "기준금리"]),
+        # 질문의 대상(금리스왑)이 후보에 없고 다른 단어 속 일치뿐이면 재정렬한다.
+        ("금리스왑이란 무엇인가요?", ["금리", "환율"]),
+    ],
+)
+def test_ambiguous_matches_fall_back_to_rerank(monkeypatch, pipeline, question, terms_found):
+    found = [candidate(term, 0.1 * (order + 1)) for order, term in enumerate(terms_found)]
+    monkeypatch.setattr(rag, "search_financial_terms", lambda **kwargs: list(found))
+
+    result = rag.ask_finflow(question)
+
+    assert pipeline["rerank"] == [question]
     assert result["rerank_info"]["skipped"] is False
 
 

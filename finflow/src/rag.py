@@ -49,43 +49,78 @@ def is_definition_question(question: str) -> bool:
     )
 
 
-def _matched_variants(question: str, candidate: dict[str, Any]) -> set[str]:
+# 용어 뒤에 붙어도 같은 용어로 보는 조사·어미. 그 밖의 글자가 붙으면
+# 다른 단어의 일부로 보고(금리스왑 속 금리) 일치로 치지 않는다.
+TERM_SUFFIX = re.compile(
+    r"(?:이란|란|이라는|라는|이라|라|이야|야|이에요|예요|이|가|은|는|을|를|의|와|과|도|에|에서|으로|로)?"
+)
+
+
+def _term_spans(
+    question: str,
+    candidate: dict[str, Any],
+) -> set[tuple[int, int]]:
+    """질문에서 후보 용어가 한 단어로 등장한 위치를 공백 없앤 문자열 기준으로 돌려준다.
+
+    용어는 어절 첫 글자에서 시작해야 하고, 용어가 끝난 뒤 그 어절의 나머지는
+    조사여야 한다. 여러 어절에 걸친 용어(소비자 물가지수)도 찾는다.
+    """
+    tokens = [normalize_match_text(token) for token in question.split()]
+    tokens = [token for token in tokens if token]
+    compact = "".join(tokens)
+    starts: set[int] = set()
+    ends: list[int] = []
+    position = 0
+    for token in tokens:
+        starts.add(position)
+        position += len(token)
+        ends.append(position)
+
     metadata = candidate.get("metadata") or {}
     term = str(metadata.get("term") or candidate.get("term") or "")
-    return {
-        variant
-        for variant in create_term_variants(term)
-        if len(variant) >= 2 and variant in question
-    }
+    spans: set[tuple[int, int]] = set()
+
+    for variant in create_term_variants(term):
+        if len(variant) < 2:
+            continue
+        begin = compact.find(variant)
+        while begin != -1:
+            finish = begin + len(variant)
+            token_end = next(end for end in ends if end >= finish)
+            if begin in starts and TERM_SUFFIX.fullmatch(compact[finish:token_end]):
+                spans.add((begin, finish))
+            begin = compact.find(variant, begin + 1)
+
+    return spans
 
 
 def single_exact_term(
     question: str,
     candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """질문에 이름이 그대로 들어 있는 용어가 하나뿐이면 그 후보만 담아 돌려준다.
+    """질문에 한 단어로 등장한 용어가 하나뿐이면 그 후보만 담아 돌려준다.
 
-    더 긴 일치 용어의 일부로만 나온 짧은 용어(기준금리 속 금리)는 세지 않는다.
+    다른 후보 용어가 차지한 자리 안에서만 나온 짧은 용어(소비자 물가지수 속 물가지수)는
+    세지 않는다. 질문 안에 따로 나오면(금리와 기준금리) 센다.
     용어가 둘 이상 남거나 하나도 없으면 빈 리스트를 돌려 재정렬을 쓰게 한다.
     """
-    normalized_question = normalize_match_text(question)
     matched = [
-        (candidate, variants)
+        (candidate, spans)
         for candidate in candidates
-        if (variants := _matched_variants(normalized_question, candidate))
+        if (spans := _term_spans(question, candidate))
     ]
-    all_variants = {variant for _, variants in matched for variant in variants}
+    all_spans = {span for _, spans in matched for span in spans}
 
-    def only_inside_longer_term(variants: set[str]) -> bool:
-        return all(
-            any(variant != other and variant in other for other in all_variants)
-            for variant in variants
+    def inside_longer_span(span: tuple[int, int]) -> bool:
+        return any(
+            other != span and other[0] <= span[0] and span[1] <= other[1]
+            for other in all_spans
         )
 
     remaining = [
         candidate
-        for candidate, variants in matched
-        if not only_inside_longer_term(variants)
+        for candidate, spans in matched
+        if not all(inside_longer_span(span) for span in spans)
     ]
     return remaining if len(remaining) == 1 else []
 
