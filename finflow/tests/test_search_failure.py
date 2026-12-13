@@ -25,7 +25,7 @@ def submit(at, question: str):
 def test_failed_question_does_not_show_previous_answer(search_app):  # noqa: F811
     at, spy, _ = search_app
     spy.responses[QUESTION_A] = {
-        "answer": ANSWER_A,
+        "answer": f"{ANSWER_A}\n원인 근거 뉴스: [1]\n최근 관련 동향: 없음",
         "references": [{"term": TERM_A, "document": "A 원문"}],
         "news_sources": [{"title": NEWS_A, "summary": "A 뉴스 요약"}],
     }

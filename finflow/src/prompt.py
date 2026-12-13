@@ -2,7 +2,29 @@
 
 from __future__ import annotations
 
+import re
+from datetime import datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
+
+
+CAUSE_NEWS_LABEL = "원인 근거 뉴스"
+RELATED_NEWS_LABEL = "최근 관련 동향"
+
+NEWS_DURATIONS = (
+    (re.compile(r"(?:최근|지난)\s*(\d{1,3})\s*일(?![자물])"), 1),
+    (re.compile(r"(?<!\d)(\d{1,3})\s*일\s*(?:동안|간)"), 1),
+    (re.compile(r"(?:최근|지난|직전)\s*(\d{1,3})\s*주(?!년|물)"), 7),
+    (re.compile(r"(?<!\d)(\d{1,3})\s*주\s*(?:동안|간|째|전)"), 7),
+    (re.compile(r"(?<!\d)(\d{1,3})\s*개월(?!물)"), 30),
+    (re.compile(r"(?<!\d)(\d{1,3})\s*년(?![물차])"), 365),
+)
+CALENDAR_PERIOD = re.compile(r"올해|작년|지난해|이번\s*달|지난\s*달")
+INVESTMENT_DECISION = re.compile(
+    r"(?:보유|유지)\s*(?:할까|해도|하는\s*게|해야|할지)|"
+    r"계속\s*(?:보유|들고|가지고|넣어)|팔아(?:야|도)|(?:팔|살)까|(?<![가-힣])사(?:야|도)|"
+    r"(?:매수|매도|손절)\s*(?:할까|해도|해야|할지|하는\s*게)"
+)
 
 
 SYSTEM_INSTRUCTION = """
@@ -123,14 +145,68 @@ CAUSE_QUESTION_RULES = """
 - 뉴스 자료에 질문한 일의 직접적인 원인이나 인과가 나와 있지 않으면, 간접적으로 관련된 뉴스(해외 사례, 단순 금리·시황 변동 등)가 있더라도 먼저 "제공된 뉴스에는 ○○에 대한 직접적인 원인·근거가 충분히 나와 있지 않습니다"처럼 한계를 분명히 밝히세요.
 - 뉴스에 없는 일반적인 경제 원리나 작동 메커니즘을 설명하는 문장은 예외 없이 "일반적으로는" 또는 "보통은"으로 시작해 일반론임을 분명히 구분하고, 이번 일에도 그렇다고 단정하지 마세요.
 - 뉴스 자료에 질문한 일의 직접적인 원인이 나와 있으면 그 원인을 구체적으로 빠짐없이 설명하세요. 근거가 있는 원인까지 흐리게 말하지 마세요.
+- 직접 근거가 부족하면 일반 원리는 필요한 경우 한 문장까지만 쓰세요. 질문 대상의 실제 원인으로 읽힐 수 있는 구체적인 예시는 피하세요.
 """.strip()
 
 
-def build_cause_rules(query: str) -> str:
-    """원인 질문이면 원인 질문 규칙을, 아니면 빈 문자열을 돌려준다."""
-    from .news_retriever import has_cause_intent
+def explicit_news_period_days(query: str) -> int:
+    """검색용 여유 기간을 더하지 않고, 질문에 명시된 기간만 일수로 환산한다."""
+    days = [
+        int(match[1]) * multiplier
+        for pattern, multiplier in NEWS_DURATIONS
+        for match in pattern.finditer(query)
+    ]
+    if re.search(r"(?:최근|지난)\s*몇\s*주|몇\s*주\s*(?:동안|간|째|전)", query):
+        days.append(14)
+    if re.search(r"몇\s*(?:달|개월)|지난\s*한\s*달|한\s*달\s*(?:간|동안)", query):
+        days.append(30)
+    calendar_periods = CALENDAR_PERIOD.findall(query)
+    if calendar_periods:
+        today = datetime.now(ZoneInfo("Asia/Seoul")).date()
+        month_start = today.replace(day=1)
+        previous_year_start = today.replace(year=today.year - 1, month=1, day=1)
+        period_starts = {
+            "올해": today.replace(month=1, day=1),
+            "작년": previous_year_start,
+            "지난해": previous_year_start,
+            "이번달": month_start,
+            "지난달": (month_start - timedelta(days=1)).replace(day=1),
+        }
+        days.extend((today - period_starts["".join(period.split())]).days + 1 for period in calendar_periods)
+    return max(days, default=0)
 
-    return f"\n{CAUSE_QUESTION_RULES}\n" if has_cause_intent(query) else ""
+
+def build_answer_rules(query: str) -> tuple[str, str]:
+    """원인·기간·투자 판단에 맞는 규칙과 인용 형식을 돌려준다."""
+    from .news_retriever import get_news_retention_days, has_cause_intent
+
+    rules: list[str] = []
+    news_format = "참고한 뉴스: 기사 제목"
+    if has_cause_intent(query):
+        rules.extend((
+            CAUSE_QUESTION_RULES,
+            f"- 마지막 두 줄에 '{CAUSE_NEWS_LABEL}'와 '{RELATED_NEWS_LABEL}'을 나누어 적으세요. "
+            "실제로 답변에서 사용한 [뉴스 자료 N]의 번호를 [N] 형태로 쉼표로 구분해 적고, "
+            "해당 기사가 없으면 '없음'이라고 적으세요.",
+            "- 원인 근거에는 질문 대상의 원인이나 인과를 직접 설명하는 기사만 넣으세요. "
+            "원인을 설명하지 않는 같은 대상의 최신 소식은 최근 관련 동향으로만 다루고, "
+            "질문과 무관한 기사나 그 주제는 답변과 목록 모두에서 빼세요.",
+        ))
+        news_format = f"{CAUSE_NEWS_LABEL}: [N], [N] 또는 없음\n{RELATED_NEWS_LABEL}: [N], [N] 또는 없음"
+
+    retention_days = get_news_retention_days()
+    if explicit_news_period_days(query) > retention_days:
+        rules.append(
+            f'- 첫 문장은 "FinFlow의 뉴스 검색 범위는 최근 {retention_days}일입니다."로 쓰세요. '
+            "요청 기간 전체를 이 자료로 확인하기 어렵다는 점과 최근 확인 가능한 동향을 구분하세요."
+        )
+    if INVESTMENT_DECISION.search(query):
+        rules.append(
+            "- 보유·매수·매도를 대신 결정하지 마세요. 투자 판단 부분은 다음 확인 항목을 짧게 안내하세요. "
+            "실제 가격 변동 구간과 폭, 같은 기간 공시·실적·수주 변화, 처음 투자한 근거가 달라졌는지. "
+            "자료 없이 해당 항목의 결과를 추정하지 마세요."
+        )
+    return "\n".join(rules) + "\n" if rules else "", news_format
 
 
 def build_rag_prompt(
@@ -154,6 +230,7 @@ def build_rag_prompt(
     news_context = build_news_context(
         news_results=news_results,
     )
+    answer_rules, news_format = build_answer_rules(clean_query)
 
     prompt = f"""
 {SYSTEM_INSTRUCTION}
@@ -177,7 +254,7 @@ def build_rag_prompt(
 - 질문에 답할 근거가 부족하면 정보가 부족하다고 명확히 말하세요.
 - 검색 유사도와 검색 점수는 답변에 포함하지 마세요.
 - 투자 매수·매도 판단을 단정적으로 권유하지 마세요.
-{build_cause_rules(clean_query)}
+{answer_rules}
 [답변 작성 방식]
 - 금융 개념 질문이면 핵심 정의를 먼저 설명하세요.
 - 최근 시장 질문이면 관련 뉴스의 핵심 내용을 먼저 2~3문장으로 정리하세요.
@@ -193,7 +270,7 @@ def build_rag_prompt(
 필요한 경우 추가 설명 또는 예시
 
 참고한 금융용어: 용어명
-참고한 뉴스: 기사 제목
+{news_format}
 
 별표를 이용한 굵게 또는 기울임 표시는 사용하지 마세요.
 """.strip()

@@ -38,6 +38,39 @@ def test_non_cause_prompt_is_unchanged():
     assert "권유하지 마세요.\n\n[답변 작성 방식]" in prompt
 
 
+def test_long_stock_question_adds_retention_and_holding_rules(monkeypatch):
+    monkeypatch.setenv("NEWS_RETENTION_DAYS", "7")
+    prompt = build_rag_prompt(
+        "몇달동안 예시조선 주가가 하락한 이유는 뭐야? 계속 넣어놓는 게 맞을까?",
+        [],
+        [{"title": "다른 시장 소식"}, {"title": "예시조선 수주 소식"}],
+    )
+
+    assert '첫 문장은 "FinFlow의 뉴스 검색 범위는 최근 7일입니다."' in prompt
+    assert "가격 변동 구간과 폭, 같은 기간 공시·실적·수주 변화" in prompt
+    assert "질문과 무관한 기사나 그 주제는 답변과 목록 모두에서 빼세요" in prompt
+    assert "[뉴스 자료 2]\n제목: 예시조선 수주 소식" in prompt
+    assert "원인 근거 뉴스: [N], [N] 또는 없음" in prompt
+    assert "최근 관련 동향: [N], [N] 또는 없음" in prompt
+    assert "참고한 뉴스: 기사 제목" not in prompt
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["최근 주가 하락 이유", "지난 7일간 하락 이유", "국채 10년물 금리가 오른 이유", "주식 30주를 보유할까?"],
+)
+def test_news_scope_does_not_confuse_other_numbers_with_an_explicit_long_period(monkeypatch, query):
+    monkeypatch.setenv("NEWS_RETENTION_DAYS", "7")
+    assert "FinFlow의 뉴스 검색 범위" not in build_rag_prompt(query, [], [])
+
+
+def test_period_notice_uses_configured_retention(monkeypatch):
+    monkeypatch.setenv("NEWS_RETENTION_DAYS", "10")
+    assert "최근 10일입니다" in build_rag_prompt("지난 2주 동안 주가 하락 이유", [], [])
+    monkeypatch.setenv("NEWS_RETENTION_DAYS", "14")
+    assert "FinFlow의 뉴스 검색 범위" not in build_rag_prompt("지난 2주 동안 주가 하락 이유", [], [])
+
+
 def test_cause_questions_dedupe_and_skip_non_cause():
     cases = [
         {"question": "이번 주 코스피 변동 원인"},
