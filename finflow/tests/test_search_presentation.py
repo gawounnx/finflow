@@ -102,6 +102,19 @@ def test_citations_can_mix_comma_titles_and_other_confirmed_titles():
     assert titles == {TITLE_WITH_COMMA, "증시 동향"}
 
 
+def test_cause_citations_use_valid_unambiguous_candidate_ids():
+    body, cause, related = app_ui.split_cause_news_citations(
+        "본문의 기사 [1]을 설명합니다.\n"
+        "**원인 근거 뉴스:** [2], [2], [3], [99], 설명 [4]\n"
+        "- 최근 관련 동향: [3], [1], [0]",
+        candidate_count=4,
+    )
+
+    assert body == "본문의 기사 [1]을 설명합니다."
+    assert cause == {2}
+    assert related == {1}
+
+
 @pytest.mark.parametrize(
     ("document", "term", "expected"),
     [
@@ -278,6 +291,60 @@ def test_result_screen_keeps_unconfirmed_citations_visible(search_app):  # noqa:
     assert '<span class="ff-item-title">기준금리</span><span class="ff-badge">답변에 사용</span>' in shown
     assert f'{TITLE_WITH_COMMA}</span><span class="ff-badge">답변에 사용</span>' in shown
     assert shown.count("답변에 사용") == 2
+
+
+@pytest.mark.parametrize(("cause_citation", "cause_count"), [("[1]", 1), ("없음", 0)])
+def test_cause_result_separates_news_groups_and_omits_unused_candidates(search_app, cause_citation, cause_count):  # noqa: F811
+    at, spy, _ = search_app
+    question = "예시조선 주가가 하락한 이유는 뭐야?"
+    spy.responses[question] = {
+        "answer": (
+            "질문한 원인과 최근 동향을 확인했습니다.\n\n"
+            "투자 판단에는 가격 변동 구간과 폭을 직접 확인해 보세요.\n\n"
+            "참고한 금융용어: 없음\n"
+            f"원인 근거 뉴스: {cause_citation}\n최근 관련 동향: [2]"
+        ),
+        "news_sources": [
+            {"title": "예시조선 하락 원인 분석"},
+            {"title": "예시조선 사업 소식"},
+            {"title": "다른 종목 기사"},
+        ],
+    }
+
+    at.text_input(key="search_question").input(question)
+    at.button(key="analyze_button").click().run()
+
+    assert not at.exception
+    shown = page_text(at)
+    assert f"원인 근거 {cause_count}건" in shown
+    assert "최근 관련 동향 1건" in shown
+    assert "예시조선 사업 소식" in shown
+    assert ("예시조선 하락 원인 분석" in shown) == bool(cause_count)
+    assert "다른 종목 기사" not in shown
+    assert "원인 근거 뉴스:" not in shown
+    assert "참고한 금융용어: 없음" not in shown
+    assert "최근 관련 동향: [2]" not in shown
+    assert ("뉴스 근거 · 시장 흐름" in shown) == bool(cause_count)
+    assert [tab.label for tab in at.tabs] == ["금융용어 근거 0", f"관련 뉴스 {1 + cause_count}"]
+    assert any('"news_count": 3' in element.value for element in at.json)
+
+
+def test_legacy_cause_answer_still_renders_without_promoting_a_title_to_evidence(search_app):  # noqa: F811
+    at, spy, _ = search_app
+    question = "예시조선 주가가 하락한 이유는 뭐야?"
+    spy.responses[question] = {
+        "answer": "직접적인 원인 근거는 없습니다.\n참고한 뉴스: 관련 시황",
+        "news_sources": [{"title": "관련 시황"}],
+    }
+
+    at.text_input(key="search_question").input(question)
+    at.button(key="analyze_button").click().run()
+
+    assert not at.exception
+    shown = page_text(at)
+    assert "직접적인 원인 근거는 없습니다." in shown
+    assert "원인 근거 0건" in shown
+    assert "관련 시황" not in shown
 
 
 def test_split_answer_sections_separates_summary_news_and_general_principle():

@@ -22,7 +22,7 @@ from src.news_snapshot import (
     NewsSnapshotStatus,
     sync_latest_news_snapshot,
 )
-from src.news_retriever import get_news_retention_days
+from src.news_retriever import get_news_retention_days, has_cause_intent
 from src.pipeline_status import (
     PipelineHealth,
     PipelineState,
@@ -30,6 +30,7 @@ from src.pipeline_status import (
     format_kst,
 )
 from src import internal_device, rate_decisions, request_timing, startup_timing, suggestion_answers
+from src.prompt import CAUSE_NEWS_LABEL, RELATED_NEWS_LABEL
 from src.rag import ask_finflow
 from src.suggestions import SUGGESTED_QUESTIONS, SUGGESTIONS
 from utils.event_logger import send_event
@@ -582,6 +583,11 @@ CITATION_LINE = re.compile(
     rf"(?P<emphasis>\*{{1,2}})?(?P<label>{CITED_TERMS_LABEL}|{CITED_NEWS_LABEL})"
     r"(?P<label_close>(?P=emphasis))?:(?P<items>.*)"
 )
+NEWS_CATEGORY_LINE = re.compile(
+    rf"(?:[-•]\s+)?\*{{0,2}}(?P<label>{CAUSE_NEWS_LABEL}|{RELATED_NEWS_LABEL})"
+    r"\*{0,2}\s*[:：]\s*\*{0,2}(?P<items>.*?)\*{0,2}"
+)
+NEWS_CITATION_ID = re.compile(r"\[([1-9][0-9]{0,2})\]")
 
 
 def match_citation_items(items: str, candidates: set[str]) -> tuple[set[str], bool]:
@@ -638,6 +644,8 @@ def split_answer_citations(
                 else:
                     items = items.removesuffix(emphasis)
 
+            if items.strip() == "없음":
+                continue
             matched, all_matched = match_citation_items(items, candidates)
             cited.update(matched)
             if all_matched:
@@ -646,6 +654,25 @@ def split_answer_citations(
         body_lines.append(line)
 
     return "\n".join(body_lines).strip(), cited_terms, cited_titles
+
+
+def split_cause_news_citations(answer: str, candidate_count: int) -> tuple[str, set[int], set[int]]:
+    """원인 근거와 동향 번호를 읽고 유효한 후보에만 연결합니다."""
+    body_lines: list[str] = []
+    citations: dict[str, set[int]] = {CAUSE_NEWS_LABEL: set(), RELATED_NEWS_LABEL: set()}
+    for line in answer.splitlines():
+        citation = NEWS_CATEGORY_LINE.fullmatch(line.strip())
+        if citation is None:
+            body_lines.append(line)
+            continue
+        for item in citation["items"].split(","):
+            match = NEWS_CITATION_ID.fullmatch(item.strip())
+            if match and (rank := int(match[1])) <= candidate_count:
+                citations[citation["label"]].add(rank)
+
+    cause = citations[CAUSE_NEWS_LABEL]
+    related = citations[RELATED_NEWS_LABEL]
+    return "\n".join(body_lines).strip(), cause - related, related - cause
 
 
 def format_published_at(value: str) -> str:
@@ -822,7 +849,7 @@ def split_answer_sections(body: str) -> tuple[str, list[tuple[str, str]]]:
     return summary, detail_blocks
 
 
-def render_structured_answer_html(body: str, terms: list[str]) -> str:
+def render_structured_answer_html(body: str, terms: list[str], *, show_news_evidence: bool = True) -> str:
     """답변 본문을 1단(핵심 요약) + 2단(인과 경로 · 근거 구분) HTML로 렌더링합니다."""
     summary, detail_blocks = split_answer_sections(body)
     if not summary:
@@ -841,7 +868,7 @@ def render_structured_answer_html(body: str, terms: list[str]) -> str:
 
     if detail_blocks:
         has_general = any(kind == "general" for kind, _ in detail_blocks)
-        has_news = any(kind == "news" for kind, _ in detail_blocks)
+        has_news = show_news_evidence and any(kind == "news" for kind, _ in detail_blocks)
         legend_items: list[str] = []
         if has_news:
             legend_items.append(
@@ -859,6 +886,8 @@ def render_structured_answer_html(body: str, terms: list[str]) -> str:
 
         step_cards: list[str] = []
         for kind, text in detail_blocks:
+            if kind == "news" and not show_news_evidence:
+                kind = "detail"
             badge_label, badge_tone = ANSWER_STEP_META.get(kind, ("핵심 풀이", "detail"))
             rendered_text = highlight_terms_in_answer(text, terms, seen=seen)
             step_cards.append(
@@ -888,6 +917,8 @@ def render_structured_answer_html(body: str, terms: list[str]) -> str:
 def render_source_cards_strip(
     news_articles: list[dict[str, Any]],
     cited_titles: set[str] | None = None,
+    *,
+    section_title: str = "근거 기사",
 ) -> None:
     """답변 3단: Perplexity 스타일 근거 기사 카드 그리드."""
     if not news_articles:
@@ -946,7 +977,7 @@ def render_source_cards_strip(
         compact_html(f"""
         <section class="ff-sources-section">
             <div class="ff-sources-head">
-                <p class="ff-sources-title">근거 기사</p>
+                <p class="ff-sources-title">{html.escape(section_title)}</p>
                 <span class="ff-sources-count">총 {len(news_articles[:6])}건</span>
             </div>
             <div class="ff-source-grid">{"".join(cards_html)}</div>
@@ -1027,10 +1058,31 @@ def render_search_results(
         if isinstance(saved_query, str):
             question = saved_query.strip()
 
+    cause_question = has_cause_intent(question)
+    show_news_evidence = True
+    if cause_question:
+        answer, cause_ids, related_ids = split_cause_news_citations(answer, len(news_sources))
+        cause_articles = [article for rank, article in enumerate(news_sources, 1) if rank in cause_ids]
+        related_articles = [article for rank, article in enumerate(news_sources, 1) if rank in related_ids]
+        news_groups = [("원인 근거", cause_articles), (RELATED_NEWS_LABEL, related_articles)]
+        show_news_evidence = bool(cause_articles)
+    else:
+        news_groups = [("근거 기사", news_sources)]
+
     body, cited_terms, cited_titles = split_answer_citations(
         answer=answer,
         terms=reference_terms,
         news_titles=news_titles,
+    )
+    if cause_question:
+        cited_titles = {
+            str(article.get("title", "")).strip()
+            for _, articles in news_groups
+            for article in articles
+        }
+    news_pills = "".join(
+        f'<span class="ff-meta-pill ff-meta-pill--neutral">{label} {len(articles)}건</span>'
+        for label, articles in news_groups
     )
 
     with st.container(key="answer_card"):
@@ -1041,7 +1093,7 @@ def render_search_results(
         )
         evidence_pills = (
             f'{mode_pill}'
-            f'<span class="ff-meta-pill ff-meta-pill--neutral">근거 기사 {len(news_sources)}건</span>'
+            f'{news_pills}'
             f'<span class="ff-meta-pill ff-meta-pill--neutral">금융용어 {len(references)}건</span>'
         )
         header_html = (
@@ -1059,19 +1111,20 @@ def render_search_results(
         st.markdown(
             header_html
             + '<div class="ai-answer-content">'
-            + render_structured_answer_html(body, reference_terms)
+            + render_structured_answer_html(body, reference_terms, show_news_evidence=show_news_evidence)
             + "</div>",
             unsafe_allow_html=True,
         )
         if suggestion_snapshot_at is not None:
             st.caption(f"{format_kst(suggestion_snapshot_at)} 뉴스 기준으로 미리 만든 답변입니다.")
 
-    render_source_cards_strip(news_sources, cited_titles)
+    for label, articles in news_groups:
+        render_source_cards_strip(articles, cited_titles, section_title=label)
 
     term_tab, news_tab = st.tabs(
         [
             f"금융용어 근거 {len(references)}",
-            f"관련 뉴스 {len(news_sources)}",
+            f"관련 뉴스 {sum(len(articles) for _, articles in news_groups)}",
         ]
     )
 
@@ -1084,7 +1137,13 @@ def render_search_results(
             st.info("검색된 금융용어 근거가 없습니다.")
 
     with news_tab:
-        render_news_results(news_sources, cited_titles)
+        if cause_question:
+            for label, articles in news_groups:
+                st.markdown(f"**{label} {len(articles)}건**")
+                if articles:
+                    render_news_results(articles, cited_titles)
+        else:
+            render_news_results(news_sources, cited_titles)
 
     with (
         st.container(key="process_detail"),
@@ -1165,16 +1224,16 @@ def describe_reference(
 def render_sources_preview(
     references: list[dict[str, Any]],
     news_sources: list[dict[str, Any]],
+    *,
+    include_news: bool = True,
 ) -> None:
     """답변을 만드는 동안 먼저 보여 주는 근거 목록입니다.
 
     답변이 끝나면 같은 실행 안에서 최종 결과로 바뀌므로, key가 있는 요소를 쓰지 않습니다.
     답변이 어떤 근거를 인용했는지는 답변이 끝나야 알 수 있어 표시하지 않습니다.
     """
-    st.caption(
-        f"답변을 작성하는 동안 찾은 근거를 먼저 보여 드려요 · "
-        f"금융용어 {len(references)}건 · 뉴스 {len(news_sources)}건"
-    )
+    caption = f"답변을 작성하는 동안 찾은 근거를 먼저 보여 드려요 · 금융용어 {len(references)}건"
+    st.caption(f"{caption} · 뉴스 {len(news_sources)}건" if include_news else caption)
 
     term_items = "".join(
         compact_html(f"""
@@ -1191,7 +1250,7 @@ def render_sources_preview(
     )
     news_items = "".join(
         render_news_article(article=article, index=index)
-        for index, article in enumerate(news_sources[:6], start=1)
+        for index, article in enumerate(news_sources[:6] if include_news else [], start=1)
     )
 
     for items in (term_items, news_items):
@@ -1360,14 +1419,18 @@ def run_realtime_search(question: str, answer_anchor: Any) -> dict[str, Any]:
     early_sources = st.empty()
     progress = st.empty()
     answer_so_far: list[str] = []
+    cause_question = has_cause_intent(question)
 
     def show_answer_so_far(piece: str) -> None:
         answer_so_far.append(piece)
-        streaming_answer.markdown("".join(answer_so_far))
+        answer = "".join(answer_so_far)
+        if cause_question:
+            answer, _, _ = split_cause_news_citations(answer, 0)
+        streaming_answer.markdown(answer)
 
     def show_sources_first(sources: list[dict[str, Any]], news: list[dict[str, Any]]) -> None:
         with early_sources.container():
-            render_sources_preview(sources, news)
+            render_sources_preview(sources, news, include_news=not cause_question)
 
     def show_stage(stage: str) -> None:
         label = STAGE_PROGRESS_TEXT.get(stage)
