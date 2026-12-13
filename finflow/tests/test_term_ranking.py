@@ -83,8 +83,10 @@ def test_exact_term_is_first_rerank_candidate(terms_db, monkeypatch, term_querie
         },
     )
     monkeypatch.setattr(rag, "rerank_financial_terms", fake_rerank)
+    # 재정렬에 넘기는 후보 순서를 보는 테스트라 정의형 재정렬 생략을 끈다.
+    monkeypatch.setattr(rag, "SKIP_RERANK_FOR_EXACT_DEFINITION", False)
     monkeypatch.setattr(rag, "search_financial_news", lambda **kwargs: [])
-    monkeypatch.setattr(rag, "generate_answer", lambda prompt: "ok")
+    monkeypatch.setattr(rag, "generate_answer", lambda prompt, **_: "ok")
 
     result = rag.ask_finflow("기준금리가 뭐야?")
 

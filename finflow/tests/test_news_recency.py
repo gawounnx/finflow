@@ -143,7 +143,7 @@ def test_rag_keeps_user_recency_intent_when_analysis_drops_it(monkeypatch):
     monkeypatch.setattr(
         rag, "search_financial_news", lambda **k: captured.update(k) or []
     )
-    monkeypatch.setattr(rag, "generate_answer", lambda prompt: "ok")
+    monkeypatch.setattr(rag, "generate_answer", lambda prompt, **_: "ok")
 
     rag.ask_finflow("최근 기준금리 관련 뉴스와 함께 설명해줘.")
     assert captured["prefer_recent"] is True

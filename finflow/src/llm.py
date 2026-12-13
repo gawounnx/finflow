@@ -25,10 +25,12 @@ STRUCTURED_THINKING_LEVEL = "low"
 # 질문 분석·재정렬·답변 생성의 지연과 품질을 따로 비교할 수 있게 나눠 둔다.
 QUERY_ANALYSIS_THINKING_LEVEL: str | None = STRUCTURED_THINKING_LEVEL
 TERM_RERANK_THINKING_LEVEL: str | None = STRUCTURED_THINKING_LEVEL
-# 원인·관계·복합 질문 등 일반 답변
-ANSWER_THINKING_LEVEL: str | None = None
+# 원인·관계·복합 질문 등 일반 답변.
+# LOW로 첫 답변 조각이 15.6초에서 6.0초로 줄고 E2E 품질 기준은 유지됐다(2026-12-13).
+# gemini-3.8-flash는 MINIMAL을 거절하므로 LOW가 가장 낮은 수준이다.
+ANSWER_THINKING_LEVEL: str | None = "low"
 # 금융용어 정의형 질문(원인 의도 없음) 답변
-DEFINITION_ANSWER_THINKING_LEVEL: str | None = None
+DEFINITION_ANSWER_THINKING_LEVEL: str | None = "low"
 # 호출 한 번을 기다리는 최대 시간(초). 응답 없이 멈춘 호출이 화면을 무한히 붙잡지 않게 한다.
 # 2026-11-28~12-06 평가에서 관측한 최대치(질문 분석 9.3초, 재정렬 15.0초, 답변 생성 30.9초)의 약 2배다.
 # 세 호출이 모두 제한에 걸려도 120초로 Cloud Run 요청 제한(300초) 안에 끝난다.

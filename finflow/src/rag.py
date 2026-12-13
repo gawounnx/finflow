@@ -27,8 +27,9 @@ SourcesCallback = Callable[[list[dict[str, Any]], list[dict[str, Any]]], None]
 
 DEFAULT_TOP_K = 3
 
-# 정의형 질문에 질문 속 용어와 정확히 같은 후보가 있으면 Gemini 재정렬을 건너뛴다.
-SKIP_RERANK_FOR_EXACT_DEFINITION = False
+# 정의형 질문에 질문 속 용어와 정확히 같은 후보가 있으면 Gemini 재정렬을 건너뛰고,
+# 그 용어만 근거로 쓴다(2026-12-13 벤치마크 후보 D).
+SKIP_RERANK_FOR_EXACT_DEFINITION = True
 DEFINITION_INTENT = re.compile(r"이란|(?<=[가-힣])란(?=\s|$)|뭐야|뭐예요|뭔가요|뭐지|무엇|뜻|의미|정의|개념")
 
 
@@ -296,13 +297,10 @@ def _run_pipeline(
         )
 
         if exact_matches:
-            rest = [
-                candidate
-                for candidate in candidate_results
-                if all(candidate is not match for match in exact_matches)
-            ]
+            # 거리순 후보로 2~3순위를 채우면 덜 관련된 용어가 붙는다(2026-12-13 벤치마크).
+            # 정확히 일치한 용어만 근거로 쓴다.
             rerank_result = {
-                "results": (exact_matches + rest)[:top_k],
+                "results": exact_matches[:top_k],
                 "reason": "질문 속 용어와 정확히 일치하는 후보가 있어 재정렬을 생략했습니다.",
                 "used_fallback": False,
                 "skipped": True,
