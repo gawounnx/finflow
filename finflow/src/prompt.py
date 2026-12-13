@@ -146,6 +146,7 @@ CAUSE_QUESTION_RULES = """
 - 뉴스에 없는 일반적인 경제 원리나 작동 메커니즘을 설명하는 문장은 예외 없이 "일반적으로는" 또는 "보통은"으로 시작해 일반론임을 분명히 구분하고, 이번 일에도 그렇다고 단정하지 마세요.
 - 뉴스 자료에 질문한 일의 직접적인 원인이 나와 있으면 그 원인을 구체적으로 빠짐없이 설명하세요. 근거가 있는 원인까지 흐리게 말하지 마세요.
 - 직접 근거가 부족하면 일반 원리는 필요한 경우 한 문장까지만 쓰세요. 질문 대상의 실제 원인으로 읽힐 수 있는 구체적인 예시는 피하세요.
+- [금융용어 자료]에 나온 원리나 두 대상의 일반적인 관계로 인과를 설명하는 문장도 일반론입니다. "○○ 자료에 따르면", "따라서", "~때문에 밀접한 관련이 있습니다"로 단정하지 말고 반드시 "일반적으로는"으로 시작하세요.
 """.strip()
 
 
@@ -176,9 +177,10 @@ def explicit_news_period_days(query: str) -> int:
     return max(days, default=0)
 
 
-def build_answer_rules(query: str) -> tuple[str, str]:
-    """원인·기간·투자 판단에 맞는 규칙과 인용 형식을 돌려준다."""
+def build_answer_rules(query: str, companies: list[str] | None = None) -> tuple[str, str]:
+    """원인·기간·투자 판단·종목에 맞는 규칙과 인용 형식을 돌려준다."""
     from .news_retriever import get_news_retention_days, has_cause_intent
+    from .stock_entities import question_direction
 
     rules: list[str] = []
     news_format = "참고한 뉴스: 기사 제목"
@@ -188,13 +190,31 @@ def build_answer_rules(query: str) -> tuple[str, str]:
             f"- 마지막 두 줄에 '{CAUSE_NEWS_LABEL}'와 '{RELATED_NEWS_LABEL}'을 나누어 적으세요. "
             "실제로 답변에서 사용한 [뉴스 자료 N]의 번호를 [N] 형태로 쉼표로 구분해 적고, "
             "해당 기사가 없으면 '없음'이라고 적으세요.",
-            "- 원인 근거에는 질문 대상의 원인이나 인과를 직접 설명하는 기사만 넣으세요. "
-            "원인을 설명하지 않는 같은 대상의 최신 소식은 최근 관련 동향으로만 다루고, "
-            "질문과 무관한 기사나 그 주제는 답변과 목록 모두에서 빼세요.",
+            "- 기사마다 다음 순서로 판단하세요. ① 질문 대상을 다루는가 ② (질문 방향이 있으면) 같은 방향의 "
+            "움직임을 보도했는가 ③ 이미 일어난 그 움직임의 이유를 기사가 직접 서술하는가. "
+            "세 조건을 모두 만족하는 기사만 원인 근거입니다. ①만 만족하는 같은 대상의 최신 소식은 "
+            "최근 관련 동향으로만 다루고, ①을 만족하지 않는 기사나 그 주제는 답변과 목록 모두에서 빼세요.",
+            "- 기사가 보도한 시장 요인은 예정된 일정(금리 결정, 만기일 등)이나 투자자 우려라도 원인 근거가 될 수 있습니다. "
+            "원인 근거에서 빼는 것은 칼럼·사설 필자가 '만약 ~하면 ~할 수 있다'처럼 가정해서 주장한 내용뿐이며, "
+            "이런 기사는 최근 관련 동향으로만 다루세요.",
         ))
+        direction = question_direction(query)
+        if direction is not None:
+            opposite = "하락" if direction == "상승" else "상승"
+            rules.append(
+                f"- 질문 방향: {direction}. 질문 대상이 {opposite}했다고 보도한 기사는 원인 근거에 넣지 마세요. "
+                f"같은 대상이면 최근 관련 동향으로만 다루고, {direction}의 원인처럼 설명하지 마세요."
+            )
         news_format = f"{CAUSE_NEWS_LABEL}: [N], [N] 또는 없음\n{RELATED_NEWS_LABEL}: [N], [N] 또는 없음"
 
     retention_days = get_news_retention_days()
+    if companies:
+        names = ", ".join(companies)
+        rules.append(
+            f"- 질문 대상 종목: {names}. [금융뉴스 자료]에는 이 종목이 언급된 기사만 넣었습니다. "
+            f"뉴스 자료가 없으면 최근 {retention_days}일 뉴스에서 {names} 관련 기사를 찾지 못했다고 밝히고, "
+            "다른 종목이나 시장 전반의 기사·일반 시황으로 그 종목의 상황을 설명하지 마세요."
+        )
     if explicit_news_period_days(query) > retention_days:
         rules.append(
             f'- 첫 문장은 "FinFlow의 뉴스 검색 범위는 최근 {retention_days}일입니다."로 쓰세요. '
@@ -213,6 +233,7 @@ def build_rag_prompt(
     query: str,
     search_results: list[dict[str, Any]],
     news_results: list[dict[str, Any]],
+    companies: list[str] | None = None,
 ) -> str:
     """질문, 금융용어, 뉴스 검색 결과를 결합해 최종 프롬프트를 만든다."""
     clean_query = query.strip()
@@ -230,7 +251,7 @@ def build_rag_prompt(
     news_context = build_news_context(
         news_results=news_results,
     )
-    answer_rules, news_format = build_answer_rules(clean_query)
+    answer_rules, news_format = build_answer_rules(clean_query, companies)
 
     prompt = f"""
 {SYSTEM_INSTRUCTION}
