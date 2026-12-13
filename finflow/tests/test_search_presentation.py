@@ -111,8 +111,57 @@ def test_cause_citations_use_valid_unambiguous_candidate_ids():
     )
 
     assert body == "본문의 기사 [1]을 설명합니다."
-    assert cause == {2}
+    # 양쪽에 있는 [3]은 원인 근거로 본다. 범위 밖 번호([99], [0])는 버린다.
+    assert cause == {2, 3, 4}
     assert related == {1}
+
+
+def test_body_line_starting_with_label_is_kept():
+    answer = (
+        "FinFlow의 뉴스 검색 범위는 최근 7일입니다.\n"
+        "최근 관련 동향: 이 종목은 이번 주 해외 함정 사업 수주 소식이 있었습니다.\n"
+        "원인 근거 뉴스: 없음\n"
+        "최근 관련 동향: [2]"
+    )
+
+    body, cause, related = app_ui.split_cause_news_citations(answer, candidate_count=5)
+
+    assert body == (
+        "FinFlow의 뉴스 검색 범위는 최근 7일입니다.\n"
+        "최근 관련 동향: 이 종목은 이번 주 해외 함정 사업 수주 소식이 있었습니다."
+    )
+    assert cause == set()
+    assert related == {2}
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        ("원인 근거 뉴스: [1] [3]", {1, 3}),
+        ("원인 근거 뉴스: [1],[3]", {1, 3}),
+        ("원인 근거 뉴스: [1] 및 [3]", {1, 3}),
+        ("원인 근거 뉴스: [뉴스 자료 1], [뉴스 자료 3]", {1, 3}),
+        ("원인 근거 뉴스: [ 1 ]", {1}),
+    ],
+)
+def test_cause_citation_ids_are_read_in_any_separator_or_name(line, expected):
+    body, cause, related = app_ui.split_cause_news_citations(
+        f"본문\n{line}\n최근 관련 동향: 없음", candidate_count=5
+    )
+
+    assert body == "본문"
+    assert cause == expected
+    assert related == set()
+
+
+def test_id_in_both_lists_counts_as_cause_evidence():
+    body, cause, related = app_ui.split_cause_news_citations(
+        "본문\n원인 근거 뉴스: [1]\n최근 관련 동향: [1], [2]", candidate_count=5
+    )
+
+    assert body == "본문"
+    assert cause == {1}
+    assert related == {2}
 
 
 @pytest.mark.parametrize(

@@ -587,7 +587,9 @@ NEWS_CATEGORY_LINE = re.compile(
     rf"(?:[-•]\s+)?\*{{0,2}}(?P<label>{CAUSE_NEWS_LABEL}|{RELATED_NEWS_LABEL})"
     r"\*{0,2}\s*[:：]\s*\*{0,2}(?P<items>.*?)\*{0,2}"
 )
-NEWS_CITATION_ID = re.compile(r"\[([1-9][0-9]{0,2})\]")
+# [2] 와 [뉴스 자료 2] 를 모두 받는다. 모델이 프롬프트의 자료 이름을 그대로 쓰는 경우가 있다.
+NEWS_CITATION_ID = re.compile(r"\[\s*(?:뉴스\s*자료\s*)?([1-9][0-9]{0,2})\s*\]")
+
 
 
 def match_citation_items(items: str, candidates: set[str]) -> tuple[set[str], bool]:
@@ -657,22 +659,26 @@ def split_answer_citations(
 
 
 def split_cause_news_citations(answer: str, candidate_count: int) -> tuple[str, set[int], set[int]]:
-    """원인 근거와 동향 번호를 읽고 유효한 후보에만 연결합니다."""
+    """원인 근거와 동향 번호를 읽고 유효한 후보에만 연결합니다.
+
+    인용 줄은 번호([2], [뉴스 자료 2])가 하나 이상 있거나 '없음'인 줄입니다. 같은 라벨로
+    시작해도 번호 없이 문장만 있으면 본문으로 남깁니다. 같은 번호가 양쪽에 있으면 원인 근거로 봅니다.
+    """
     body_lines: list[str] = []
     citations: dict[str, set[int]] = {CAUSE_NEWS_LABEL: set(), RELATED_NEWS_LABEL: set()}
     for line in answer.splitlines():
         citation = NEWS_CATEGORY_LINE.fullmatch(line.strip())
-        if citation is None:
+        items = citation["items"].strip() if citation else ""
+        if citation is None or (items.rstrip(".") != "없음" and not NEWS_CITATION_ID.search(items)):
             body_lines.append(line)
             continue
-        for item in citation["items"].split(","):
-            match = NEWS_CITATION_ID.fullmatch(item.strip())
-            if match and (rank := int(match[1])) <= candidate_count:
+        for match in NEWS_CITATION_ID.finditer(items):
+            if (rank := int(match[1])) <= candidate_count:
                 citations[citation["label"]].add(rank)
 
     cause = citations[CAUSE_NEWS_LABEL]
     related = citations[RELATED_NEWS_LABEL]
-    return "\n".join(body_lines).strip(), cause - related, related - cause
+    return "\n".join(body_lines).strip(), cause, related - cause
 
 
 def format_published_at(value: str) -> str:
