@@ -27,37 +27,67 @@ SourcesCallback = Callable[[list[dict[str, Any]], list[dict[str, Any]]], None]
 
 DEFAULT_TOP_K = 3
 
-# 정의형 질문에 질문 속 용어와 정확히 같은 후보가 있으면 Gemini 재정렬을 건너뛰고,
-# 그 용어만 근거로 쓴다(2026-12-13 벤치마크 후보 D).
+# 용어 하나의 뜻만 묻는 질문에서 그 용어와 정확히 같은 후보가 하나뿐이면
+# Gemini 재정렬을 건너뛰고 그 용어만 근거로 쓴다(2026-12-13 벤치마크 후보 D, 선택지 (a)).
 SKIP_RERANK_FOR_EXACT_DEFINITION = True
 DEFINITION_INTENT = re.compile(r"이란|(?<=[가-힣])란(?=\s|$)|뭐야|뭐예요|뭔가요|뭐지|무엇|뜻|의미|정의|개념")
+# 시점·사건(결정 내용, 이번 달 수치)이나 비교·복합 질문은 용어 정의만으로 답할 수 없다.
+NON_DEFINITION_INTENT = re.compile(
+    r"차이|비교|다른\s*점|다르|구분|\bvs\b|및|그리고|"
+    r"결정|발표|전망|동향|추이|수준|이번|지난|올해|작년|내년|내일|\d+\s*(?:년|월|일|분기)",
+    re.IGNORECASE,
+)
 
 
 def is_definition_question(question: str) -> bool:
-    """원인·관계를 묻지 않고 용어의 뜻을 묻는 질문인지 판단한다."""
-    return not has_cause_intent(question) and bool(DEFINITION_INTENT.search(question))
+    """원인·관계·시점·비교를 묻지 않고 용어의 뜻만 묻는 질문인지 판단한다."""
+    return (
+        not has_cause_intent(question)
+        and not has_recency_intent(question)
+        and not NON_DEFINITION_INTENT.search(question)
+        and bool(DEFINITION_INTENT.search(question))
+    )
 
 
-def exact_term_matches(
+def _matched_variants(question: str, candidate: dict[str, Any]) -> set[str]:
+    metadata = candidate.get("metadata") or {}
+    term = str(metadata.get("term") or candidate.get("term") or "")
+    return {
+        variant
+        for variant in create_term_variants(term)
+        if len(variant) >= 2 and variant in question
+    }
+
+
+def single_exact_term(
     question: str,
     candidates: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """질문에 용어명이 그대로 들어 있는 후보를, 더 긴(구체적인) 용어부터 돌려준다."""
+    """질문에 이름이 그대로 들어 있는 용어가 하나뿐이면 그 후보만 담아 돌려준다.
+
+    더 긴 일치 용어의 일부로만 나온 짧은 용어(기준금리 속 금리)는 세지 않는다.
+    용어가 둘 이상 남거나 하나도 없으면 빈 리스트를 돌려 재정렬을 쓰게 한다.
+    """
     normalized_question = normalize_match_text(question)
-    matched: list[tuple[int, int, dict[str, Any]]] = []
+    matched = [
+        (candidate, variants)
+        for candidate in candidates
+        if (variants := _matched_variants(normalized_question, candidate))
+    ]
+    all_variants = {variant for _, variants in matched for variant in variants}
 
-    for order, candidate in enumerate(candidates):
-        metadata = candidate.get("metadata") or {}
-        term = str(metadata.get("term") or candidate.get("term") or "")
-        lengths = [
-            len(variant)
-            for variant in create_term_variants(term)
-            if len(variant) >= 2 and variant in normalized_question
-        ]
-        if lengths:
-            matched.append((-max(lengths), order, candidate))
+    def only_inside_longer_term(variants: set[str]) -> bool:
+        return all(
+            any(variant != other and variant in other for other in all_variants)
+            for variant in variants
+        )
 
-    return [candidate for *_, candidate in sorted(matched, key=lambda row: row[:2])]
+    remaining = [
+        candidate
+        for candidate, variants in matched
+        if not only_inside_longer_term(variants)
+    ]
+    return remaining if len(remaining) == 1 else []
 
 
 def validate_rag_input(
@@ -291,7 +321,7 @@ def _run_pipeline(
 
     with timer.stage("term_rerank"):
         exact_matches = (
-            exact_term_matches(clean_query, candidate_results)
+            single_exact_term(clean_query, candidate_results)
             if SKIP_RERANK_FOR_EXACT_DEFINITION and definition_question
             else []
         )
@@ -301,7 +331,7 @@ def _run_pipeline(
             # 정확히 일치한 용어만 근거로 쓴다.
             rerank_result = {
                 "results": exact_matches[:top_k],
-                "reason": "질문 속 용어와 정확히 일치하는 후보가 있어 재정렬을 생략했습니다.",
+                "reason": "질문 속 용어 하나와 정확히 일치하는 후보가 있어 재정렬을 생략했습니다.",
                 "used_fallback": False,
                 "skipped": True,
             }

@@ -81,25 +81,86 @@ def test_skip_can_be_turned_off(monkeypatch, pipeline):
     assert len(pipeline["rerank"]) == 1
 
 
-def test_longer_exact_term_comes_first():
+def terms(rows: list[dict]) -> list[str]:
+    return [row["term"] for row in rows]
+
+
+def test_shorter_term_inside_longer_term_is_not_counted():
     candidates = [candidate("금리", 0.1), candidate("기준금리", 0.2), candidate("환율", 0.3)]
 
-    matches = rag.exact_term_matches("기준금리란 무엇인가요?", candidates)
+    assert terms(rag.single_exact_term("기준금리가 뭐야?", candidates)) == ["기준금리"]
 
-    assert [row["term"] for row in matches] == ["기준금리", "금리"]
+
+def test_abbreviation_term_beats_its_substring():
+    candidates = [candidate("물가지수", 0.1), candidate("소비자물가지수(CPI)", 0.2)]
+
+    matches = rag.single_exact_term("소비자물가지수(CPI)는 무엇을 측정하나요?", candidates)
+
+    assert terms(matches) == ["소비자물가지수(CPI)"]
+
+
+def test_two_separate_terms_are_not_a_single_match():
+    candidates = [candidate("기준금리", 0.1), candidate("시장금리", 0.2), candidate("금리", 0.3)]
+
+    assert rag.single_exact_term("기준금리와 시장금리는 무엇인가요?", candidates) == []
+
+
+def test_no_exact_term_is_not_a_match():
+    assert rag.single_exact_term("채권 만기 민감도란?", CANDIDATES) == []
 
 
 @pytest.mark.parametrize(
     ("question", "expected"),
     [
         ("듀레이션이란 무엇인가요?", True),
+        ("채권의 듀레이션이란 무엇이고 어떻게 해석하나요?", True),
+        ("기준금리가 뭐야?", True),
         ("기준금리 뜻 알려줘", True),
+        ("소비자물가지수(CPI)는 무엇을 측정하나요?", True),
+        # 원인·관계
         ("코스피가 떨어진 이유는?", False),
         ("환율과 물가의 관계", False),
+        # 시점·사건
+        ("오늘 한국은행 기준금리 결정 내용은 무엇인가요?", False),
+        ("최근 기준금리는 무엇인가요?", False),
+        ("이번 달 소비자물가지수는 무엇을 보여주나요?", False),
+        ("2024년 기준금리 결정은 무엇이었나요?", False),
+        # 비교·복합
+        ("기준금리와 시장금리의 차이는 무엇인가요?", False),
+        ("고정금리와 변동금리를 비교하면 무엇이 다른가요?", False),
+        ("듀레이션 및 볼록성의 의미", False),
     ],
 )
 def test_is_definition_question(question, expected):
     assert rag.is_definition_question(question) is expected
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "오늘 한국은행 기준금리 결정 내용은 무엇인가요?",
+        "기준금리와 시장금리의 차이는 무엇인가요?",
+    ],
+)
+def test_time_and_comparison_questions_are_reranked(monkeypatch, pipeline, question):
+    rate_candidates = [candidate("기준금리", 0.1), candidate("금리", 0.2), candidate("시장금리", 0.3)]
+    monkeypatch.setattr(rag, "search_financial_terms", lambda **kwargs: list(rate_candidates))
+
+    result = rag.ask_finflow(question)
+
+    assert len(pipeline["rerank"]) == 1
+    assert result["rerank_info"]["skipped"] is False
+
+
+def test_single_term_definition_drops_substring_term(monkeypatch, pipeline):
+    rate_candidates = [candidate("금리", 0.1), candidate("기준금리", 0.2), candidate("환율", 0.3)]
+    monkeypatch.setattr(rag, "search_financial_terms", lambda **kwargs: list(rate_candidates))
+
+    result = rag.ask_finflow("기준금리가 뭐야?")
+
+    assert pipeline["rerank"] == []
+    assert result_terms(result) == ["기준금리"]
+
 
 
 def test_answers_use_low_thinking_by_default(pipeline):
