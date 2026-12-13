@@ -2,20 +2,23 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from typing import Any
 from urllib.parse import urlsplit
 
+from . import llm
 from .llm import generate_answer, generate_answer_stream
 from .news_retriever import (
     format_news_context,
+    has_cause_intent,
     has_recency_intent,
     search_financial_news,
 )
 from .prompt import build_rag_prompt
 from .query_analyzer import analyze_user_query
 from .reranker import rerank_financial_terms
-from .retriever import search_financial_terms
+from .retriever import create_term_variants, normalize_match_text, search_financial_terms
 from .timing import StageTimer
 
 # (금융용어 출처, 뉴스 출처)를 받는 콜백.
@@ -23,6 +26,103 @@ SourcesCallback = Callable[[list[dict[str, Any]], list[dict[str, Any]]], None]
 
 
 DEFAULT_TOP_K = 3
+
+# 용어 하나의 뜻만 묻는 질문에서 그 용어와 정확히 같은 후보가 하나뿐이면
+# Gemini 재정렬을 건너뛰고 그 용어만 근거로 쓴다(2026-12-13 벤치마크 후보 D, 선택지 (a)).
+SKIP_RERANK_FOR_EXACT_DEFINITION = True
+DEFINITION_INTENT = re.compile(r"이란|(?<=[가-힣])란(?=\s|$)|뭐야|뭐예요|뭔가요|뭐지|무엇|뜻|의미|정의|개념")
+# 시점·사건(결정 내용, 이번 달 수치)이나 비교·복합 질문은 용어 정의만으로 답할 수 없다.
+NON_DEFINITION_INTENT = re.compile(
+    r"차이|비교|다른\s*점|다르|구분|\bvs\b|및|그리고|"
+    r"결정|발표|전망|동향|추이|수준|이번|지난|올해|작년|내년|내일|\d+\s*(?:년|월|일|분기)",
+    re.IGNORECASE,
+)
+
+
+def is_definition_question(question: str) -> bool:
+    """원인·관계·시점·비교를 묻지 않고 용어의 뜻만 묻는 질문인지 판단한다."""
+    return (
+        not has_cause_intent(question)
+        and not has_recency_intent(question)
+        and not NON_DEFINITION_INTENT.search(question)
+        and bool(DEFINITION_INTENT.search(question))
+    )
+
+
+# 용어 뒤에 붙어도 같은 용어로 보는 조사·어미. 그 밖의 글자가 붙으면
+# 다른 단어의 일부로 보고(금리스왑 속 금리) 일치로 치지 않는다.
+TERM_SUFFIX = re.compile(
+    r"(?:이란|란|이라는|라는|이라|라|이야|야|이에요|예요|이|가|은|는|을|를|의|와|과|도|에|에서|으로|로)?"
+)
+
+
+def _term_spans(
+    question: str,
+    candidate: dict[str, Any],
+) -> set[tuple[int, int]]:
+    """질문에서 후보 용어가 한 단어로 등장한 위치를 공백 없앤 문자열 기준으로 돌려준다.
+
+    용어는 어절 첫 글자에서 시작해야 하고, 용어가 끝난 뒤 그 어절의 나머지는
+    조사여야 한다. 여러 어절에 걸친 용어(소비자 물가지수)도 찾는다.
+    """
+    tokens = [normalize_match_text(token) for token in question.split()]
+    tokens = [token for token in tokens if token]
+    compact = "".join(tokens)
+    starts: set[int] = set()
+    ends: list[int] = []
+    position = 0
+    for token in tokens:
+        starts.add(position)
+        position += len(token)
+        ends.append(position)
+
+    metadata = candidate.get("metadata") or {}
+    term = str(metadata.get("term") or candidate.get("term") or "")
+    spans: set[tuple[int, int]] = set()
+
+    for variant in create_term_variants(term):
+        if len(variant) < 2:
+            continue
+        begin = compact.find(variant)
+        while begin != -1:
+            finish = begin + len(variant)
+            token_end = next(end for end in ends if end >= finish)
+            if begin in starts and TERM_SUFFIX.fullmatch(compact[finish:token_end]):
+                spans.add((begin, finish))
+            begin = compact.find(variant, begin + 1)
+
+    return spans
+
+
+def single_exact_term(
+    question: str,
+    candidates: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """질문에 한 단어로 등장한 용어가 하나뿐이면 그 후보만 담아 돌려준다.
+
+    다른 후보 용어가 차지한 자리 안에서만 나온 짧은 용어(소비자 물가지수 속 물가지수)는
+    세지 않는다. 질문 안에 따로 나오면(금리와 기준금리) 센다.
+    용어가 둘 이상 남거나 하나도 없으면 빈 리스트를 돌려 재정렬을 쓰게 한다.
+    """
+    matched = [
+        (candidate, spans)
+        for candidate in candidates
+        if (spans := _term_spans(question, candidate))
+    ]
+    all_spans = {span for _, spans in matched for span in spans}
+
+    def inside_longer_span(span: tuple[int, int]) -> bool:
+        return any(
+            other != span and other[0] <= span[0] and span[1] <= other[1]
+            for other in all_spans
+        )
+
+    remaining = [
+        candidate
+        for candidate, spans in matched
+        if not all(inside_longer_span(span) for span in spans)
+    ]
+    return remaining if len(remaining) == 1 else []
 
 
 def validate_rag_input(
@@ -252,12 +352,30 @@ def _run_pipeline(
             top_k=candidate_top_k,
         )
 
+    definition_question = is_definition_question(clean_query)
+
     with timer.stage("term_rerank"):
-        rerank_result = rerank_financial_terms(
-            query=clean_query,
-            candidates=candidate_results,
-            top_k=top_k,
+        exact_matches = (
+            single_exact_term(clean_query, candidate_results)
+            if SKIP_RERANK_FOR_EXACT_DEFINITION and definition_question
+            else []
         )
+
+        if exact_matches:
+            # 거리순 후보로 2~3순위를 채우면 덜 관련된 용어가 붙는다(2026-12-13 벤치마크).
+            # 정확히 일치한 용어만 근거로 쓴다.
+            rerank_result = {
+                "results": exact_matches[:top_k],
+                "reason": "질문 속 용어 하나와 정확히 일치하는 후보가 있어 재정렬을 생략했습니다.",
+                "used_fallback": False,
+                "skipped": True,
+            }
+        else:
+            rerank_result = rerank_financial_terms(
+                query=clean_query,
+                candidates=candidate_results,
+                top_k=top_k,
+            )
 
     search_results = rerank_result["results"]
 
@@ -293,9 +411,22 @@ def _run_pipeline(
             news_results=news_results,
         )
 
+        answer_thinking_level = (
+            llm.DEFINITION_ANSWER_THINKING_LEVEL
+            if definition_question
+            else llm.ANSWER_THINKING_LEVEL
+        )
+        # 모델 기본값을 쓸 때는 인자를 넘기지 않아 기존 호출과 같게 둔다.
+        thinking_kwargs = (
+            {}
+            if answer_thinking_level is None
+            else {"thinking_level": answer_thinking_level}
+        )
+
         if on_answer_chunk is None:
             answer = generate_answer(
                 prompt=prompt,
+                **thinking_kwargs,
             )
         else:
             def forward(piece: str) -> None:
@@ -305,6 +436,7 @@ def _run_pipeline(
             answer = generate_answer_stream(
                 prompt,
                 forward,
+                **thinking_kwargs,
             )
 
     return {
@@ -313,6 +445,7 @@ def _run_pipeline(
         "rerank_info": {
             "reason": rerank_result["reason"],
             "used_fallback": rerank_result["used_fallback"],
+            "skipped": rerank_result.get("skipped", False),
             "candidate_count": len(candidate_results),
         },
         "answer": answer,

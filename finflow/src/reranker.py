@@ -6,8 +6,8 @@ import json
 import re
 from typing import Any
 
+from . import llm
 from .llm import (
-    STRUCTURED_THINKING_LEVEL,
     STRUCTURED_TIMEOUT_SECONDS,
     GeminiTimeoutError,
     generate_answer,
@@ -175,7 +175,7 @@ def rerank_financial_terms(
     try:
         response = generate_answer(
             prompt=prompt,
-            thinking_level=STRUCTURED_THINKING_LEVEL,
+            thinking_level=llm.TERM_RERANK_THINKING_LEVEL,
             timeout_seconds=STRUCTURED_TIMEOUT_SECONDS,
         )
         parsed = extract_json_object(response)

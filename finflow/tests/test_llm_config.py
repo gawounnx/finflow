@@ -334,3 +334,65 @@ def test_empty_stream_is_an_error(monkeypatch):
 
     with pytest.raises(RuntimeError, match="빈 답변"):
         llm.generate_answer_stream("기준금리가 뭐야?", lambda piece: None)
+
+
+THINKING_REJECTED = RuntimeError(
+    "400 INVALID_ARGUMENT. Thinking level LOW is not supported for this model."
+)
+
+
+def fake_stream_calls(monkeypatch, *runs):
+    """호출마다 다른 조각 순서를 돌려주는 스트리밍 대역. 각 호출의 config를 기록한다."""
+    from types import SimpleNamespace
+
+    configs: list = []
+    remaining = list(runs)
+
+    def generate_content_stream(**kwargs):
+        configs.append(kwargs["config"])
+        for piece in remaining.pop(0):
+            if isinstance(piece, Exception):
+                raise piece
+            yield SimpleNamespace(text=piece)
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content_stream=generate_content_stream))
+
+    def load_client():
+        return client
+
+    load_client.cache_clear = lambda: None
+    monkeypatch.setattr(llm, "load_gemini_client", load_client)
+    return configs
+
+
+def test_stream_retries_once_without_thinking_before_first_piece(monkeypatch):
+    configs = fake_stream_calls(monkeypatch, [THINKING_REJECTED], ["기본값 ", "답변"])
+    received: list[str] = []
+
+    answer = llm.generate_answer_stream("질문", received.append, thinking_level="low")
+
+    assert answer == "기본값 답변"
+    assert received == ["기본값 ", "답변"]
+    assert len(configs) == 2
+    assert configs[0].thinking_config is not None
+    assert configs[1].thinking_config is None
+
+
+def test_stream_does_not_retry_after_a_piece_was_sent(monkeypatch):
+    configs = fake_stream_calls(monkeypatch, ["앞부분", THINKING_REJECTED], ["중복될 답변"])
+    received: list[str] = []
+
+    with pytest.raises(RuntimeError):
+        llm.generate_answer_stream("질문", received.append, thinking_level="low")
+
+    assert received == ["앞부분"]
+    assert len(configs) == 1
+
+
+def test_stream_without_thinking_level_does_not_retry(monkeypatch):
+    configs = fake_stream_calls(monkeypatch, [THINKING_REJECTED], ["답변"])
+
+    with pytest.raises(RuntimeError):
+        llm.generate_answer_stream("질문", lambda piece: None)
+
+    assert len(configs) == 1

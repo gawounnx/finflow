@@ -21,6 +21,16 @@ DEFAULT_API_VERSION = "v1beta"
 # JSON만 돌려받는 호출(질문 분석·재정렬)의 사고 수준.
 # 기본값 대비 응답이 약 40% 빨라지고 출력 길이는 비슷했다(gemini-3.8-flash, 2026-12-06).
 STRUCTURED_THINKING_LEVEL = "low"
+# 호출별 사고 수준. None이면 모델 기본값이다.
+# 질문 분석·재정렬·답변 생성의 지연과 품질을 따로 비교할 수 있게 나눠 둔다.
+QUERY_ANALYSIS_THINKING_LEVEL: str | None = STRUCTURED_THINKING_LEVEL
+TERM_RERANK_THINKING_LEVEL: str | None = STRUCTURED_THINKING_LEVEL
+# 원인·관계·복합 질문 등 일반 답변.
+# LOW로 첫 답변 조각이 15.6초에서 6.0초로 줄고 E2E 품질 기준은 유지됐다(2026-12-13).
+# gemini-3.8-flash는 MINIMAL을 거절하므로 LOW가 가장 낮은 수준이다.
+ANSWER_THINKING_LEVEL: str | None = "low"
+# 금융용어 정의형 질문(원인 의도 없음) 답변
+DEFINITION_ANSWER_THINKING_LEVEL: str | None = "low"
 # 호출 한 번을 기다리는 최대 시간(초). 응답 없이 멈춘 호출이 화면을 무한히 붙잡지 않게 한다.
 # 2026-11-28~12-06 평가에서 관측한 최대치(질문 분석 9.3초, 재정렬 15.0초, 답변 생성 30.9초)의 약 2배다.
 # 세 호출이 모두 제한에 걸려도 120초로 Cloud Run 요청 제한(300초) 안에 끝난다.
@@ -188,28 +198,43 @@ def generate_answer_stream(
     prompt: str,
     on_chunk: Callable[[str], None],
     *,
+    thinking_level: str | None = None,
     timeout_seconds: float = ANSWER_TIMEOUT_SECONDS,
 ) -> str:
     """답변을 스트리밍으로 받아 조각마다 on_chunk를 부르고, 전체 답변을 반환한다.
 
     timeout_seconds는 조각 사이에 기다리는 최대 시간이다. 그 안에 다음 조각이
     오지 않으면 GeminiTimeoutError를 낸다.
+    thinking_level을 모델이 거절하면, 아직 조각을 하나도 받지 않았을 때만
+    기본 설정으로 한 번 다시 호출한다.
     """
     clean_prompt = validate_prompt(prompt)
     client = load_gemini_client()
     pieces: list[str] = []
 
-    try:
+    def consume(level: str | None) -> None:
         stream = client.models.generate_content_stream(
             model=get_model_name(),
             contents=clean_prompt,
-            config=build_generate_config(None, timeout_seconds),
+            config=build_generate_config(level, timeout_seconds),
         )
         for response in stream:
             piece = response.text or ""
             if piece:
                 pieces.append(piece)
                 on_chunk(piece)
+
+    try:
+        try:
+            consume(thinking_level)
+        except Exception as error:
+            if (
+                thinking_level is None
+                or pieces
+                or not is_thinking_config_rejected(error)
+            ):
+                raise
+            consume(None)
     except TIMEOUT_EXCEPTIONS as error:
         raise GeminiTimeoutError(
             f"Gemini가 {timeout_seconds:g}초 안에 응답하지 않았습니다."

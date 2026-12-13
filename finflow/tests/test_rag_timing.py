@@ -38,6 +38,8 @@ def fake_pipeline(monkeypatch, slow_stage: str | None = None, fail_stage: str | 
     }))
     monkeypatch.setattr(rag, "search_financial_news", step("news_search", []))
     monkeypatch.setattr(rag, "generate_answer", step("answer_generation", "답변"))
+    # 재정렬 단계 시간도 재도록 정의형 재정렬 생략을 끈다.
+    monkeypatch.setattr(rag, "SKIP_RERANK_FOR_EXACT_DEFINITION", False)
 
 
 def test_ask_finflow_reports_every_stage_and_total(monkeypatch):
