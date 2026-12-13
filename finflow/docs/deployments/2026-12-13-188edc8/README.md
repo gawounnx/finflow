@@ -94,6 +94,23 @@ gcloud run jobs update finflow-news-job \
 - 정기 `finflow-news-job`: 새 이미지 반영, `finflow-news-daily`(`0 8,12,18 * * *`, `Asia/Seoul`, `ENABLED`) 유지
 - 임시 Job `finflow-news-job-rc` 삭제
 
+## 첫 정기 실행 확인 (2026-12-13 18:00 KST)
+
+새 이미지로 도는 정기 스케줄의 첫 실행을 확인했다.
+
+| 항목 | 결과 |
+| --- | --- |
+| 실행 ID | `finflow-news-job-ckkxq` |
+| 실행 이미지 | `news-job@sha256:2a272e75e6326654e9c0d54800fd31e0daf9bfccee16d9f909e11caf546c5863` (`188edc8`) |
+| 실행 결과 / 시각 | 성공 (`exit(0)`) · `09:00:08Z → 09:01:58Z` (18:00:08 → 18:01:58 KST, 1m 50s) |
+| 뉴스 반영 | 새 청크 73/73건 ChromaDB 저장 |
+| 예시 답변 번들 | **6/6개 저장** |
+| Cloud Logging `WARNING` / `ERROR` | **0건** |
+| 업로드 스냅샷 | 세대 `1797152512401184` · `18,948,372 bytes` · `financial_terms` 1,121건 · `financial_news` 2,163건 |
+| 번들 교차 검증 | `chroma_content_digest()` 일치 (`bundle:3d0a6768a635c587f0375de625e685152413600d4c53792252c8b5b34bd702ee`), `pipeline_version`이 `188edc8` 앱 코드와 일치 (`4f12fa9aefd8…`), `lookup_answer()` 6/6 적중 |
+| 운영 URL 확인 | 예시 6개 모두 `precomputed` (서버 34.8~69.0 ms, 브라우저 클릭→캡션 0.18~0.35초), 콘솔 오류 0건 |
+| 앱 `ERROR` 로그 (전환 후 ~ 18:0x KST) | **0건** |
+
 ## 영향 구간
 
 새 스냅샷 업로드(16:12 KST)부터 트래픽 전환(16:16:49 KST)까지 약 4.5분 동안, 기존 앱 `f64db30`은 `pipeline_version` 불일치로 예시 질문을 실시간 생성으로 답했다.
@@ -101,5 +118,4 @@ gcloud run jobs update finflow-news-job \
 ## 미검증 사항
 
 - 태그·운영 검증은 문항당 1회 측정이다(반복 분포 없음).
-- 새 이미지로 도는 정기 스케줄(`finflow-news-daily`)의 첫 실행(2026-12-13 18:00 KST)은 아직 확인하지 않았다. 같은 이미지·설정의 임시 실행 `finflow-news-job-rc-vxw5l`로 미리 검증했다.
 - 롤백 명령은 실행해 보지 않았다.
