@@ -48,7 +48,8 @@ def test_long_stock_question_adds_retention_and_holding_rules(monkeypatch):
 
     assert '첫 문장은 "FinFlow의 뉴스 검색 범위는 최근 7일입니다."' in prompt
     assert "가격 변동 구간과 폭, 같은 기간 공시·실적·수주 변화" in prompt
-    assert "질문과 무관한 기사나 그 주제는 답변과 목록 모두에서 빼세요" in prompt
+    assert "①을 만족하지 않는 기사나 그 주제는 답변과 목록 모두에서 빼세요" in prompt
+    assert "질문 방향: 하락" in prompt
     assert "[뉴스 자료 2]\n제목: 예시조선 수주 소식" in prompt
     assert "원인 근거 뉴스: [N], [N] 또는 없음" in prompt
     assert "최근 관련 동향: [N], [N] 또는 없음" in prompt

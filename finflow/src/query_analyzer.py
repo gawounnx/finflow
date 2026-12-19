@@ -48,6 +48,11 @@ def build_query_analysis_prompt(query: str) -> str:
 5. keywords
 - 질문의 핵심 키워드를 3개 이상 6개 이하로 작성합니다.
 
+6. companies
+- 사용자 질문에 직접 적힌 기업명·종목명만 질문에 쓰인 표기 그대로 배열로 작성합니다.
+- 지수(코스피 등), 기관(한국은행 등), 업종·테마(반도체, 은행주, 조선주 등)는 넣지 않습니다.
+- 질문에 없는 대표 기업을 추론해 넣지 않습니다. 없으면 빈 배열 []로 작성합니다.
+
 예시 1:
 사용자 질문: 최근 반도체 주가가 떨어진 이유가 뭐야?
 
@@ -78,7 +83,8 @@ financial_term_queries:
     "금융 개념 3"
   ],
   "news_query": "뉴스 검색용 질의",
-  "keywords": ["키워드1", "키워드2", "키워드3"]
+  "keywords": ["키워드1", "키워드2", "키워드3"],
+  "companies": []
 }}
 
 사용자 질문:
@@ -173,6 +179,7 @@ def create_fallback_analysis(query: str) -> dict[str, Any]:
         "financial_term_queries": [query],
         "news_query": query,
         "keywords": [],
+        "companies": [],
         "used_fallback": True,
     }
 
@@ -218,6 +225,8 @@ def analyze_user_query(query: str) -> dict[str, Any]:
             ),
             "news_query": news_query or clean_query,
             "keywords": keywords,
+            # 질문 원문 포함 여부와 지수·업종 제외는 rag에서 stock_entities.verify_companies로 확인한다.
+            "companies": normalize_keywords(parsed.get("companies", [])),
             "used_fallback": False,
         }
 

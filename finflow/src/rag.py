@@ -19,6 +19,7 @@ from .prompt import build_rag_prompt
 from .query_analyzer import analyze_user_query
 from .reranker import rerank_financial_terms
 from .retriever import create_term_variants, normalize_match_text, search_financial_terms
+from .stock_entities import verify_companies
 from .timing import StageTimer
 
 # (금융용어 출처, 뉴스 출처)를 받는 콜백.
@@ -315,6 +316,9 @@ def _run_pipeline(
     news_query = query_analysis[
         "news_query"
     ]
+    # 질문 분석이 제안한 종목명 중 질문 원문에 있고 지수·기관·업종이 아닌 것만 쓴다(#126).
+    companies = verify_companies(clean_query, query_analysis.get("companies") or [])
+    query_analysis = {**query_analysis, "companies": companies}
 
     candidate_queries: list[str] = [
         clean_query,
@@ -386,6 +390,7 @@ def _run_pipeline(
             query=news_query,
             top_k=news_top_k,
             original_query=clean_query,
+            companies=companies,
             prefer_recent=(
                 has_recency_intent(clean_query)
                 or has_recency_intent(news_query)
@@ -409,6 +414,7 @@ def _run_pipeline(
             query=clean_query,
             search_results=search_results,
             news_results=news_results,
+            companies=companies,
         )
 
         answer_thinking_level = (

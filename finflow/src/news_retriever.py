@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import chromadb
 
 from .static_embedding import StaticEmbeddingModel, load_static_embedding
+from .stock_entities import article_company_match
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -1013,11 +1014,14 @@ def search_financial_news(
     prefer_recent: bool | None = None,
     *,
     original_query: str | None = None,
+    companies: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """금융뉴스를 하이브리드 방식으로 검색한다.
 
     prefer_recent가 None이면 query의 표현(최근·오늘 등)으로 판단한다.
     original_query가 주어지면 사용자가 명시한 사건과 날짜를 근거 선택에 사용한다.
+    companies(질문 원문에서 확인한 종목명)가 있으면 그 종목이 언급된 기사만 돌려준다.
+    종목 기사가 없으면 다른 기사로 채우지 않고 빈 목록을 돌려준다(#126).
     """
     clean_query = query.strip()
 
@@ -1075,6 +1079,14 @@ def search_financial_news(
             candidate_count=VECTOR_CANDIDATE_COUNT,
             newest_first=True,
         )
+
+    if companies:
+        # 점수 순 후보에 종목 기사가 빠지지 않도록, 종목명이 든 기사를 모두 후보에 넣는다.
+        keyword_candidates = keyword_candidates + [
+            {"article": article, "keyword_score": calculate_keyword_score(article=article, keywords=keywords)}
+            for article in articles
+            if article_company_match(article, companies)[0]
+        ]
 
     scored_articles: list[dict[str, Any]] = []
     seen_article_ids: set[str] = set()
@@ -1340,6 +1352,9 @@ def search_financial_news(
         reverse=True,
     )
 
+    if companies:
+        scored_articles = order_company_articles(scored_articles, companies)
+
     # 직접 근거 두 건까지 먼저 보여주고, 나머지는 기존 점수순을 유지한다.
     evidence = [
         article for article in scored_articles
@@ -1353,6 +1368,38 @@ def search_financial_news(
     if relation_subjects and not evidence:
         remaining = rerank_relation_articles(remaining, str(original_query), relation_subjects)
     return (evidence + remaining)[:top_k]
+
+
+def order_company_articles(
+    articles: list[dict[str, Any]],
+    companies: list[str],
+) -> list[dict[str, Any]]:
+    """종목명이 언급된 기사만 남기고, 제목 언급 → 본문 언급 순으로 정렬한다.
+
+    같은 그룹 안에서는 기존 점수 순서를 유지한다. 종목이 여러 개면 종목마다
+    가장 앞선 기사 한 건씩을 먼저 놓아, 한 종목 기사만으로 후보가 채워지지 않게 한다.
+    """
+    matched: list[dict[str, Any]] = []
+    for article in articles:
+        level, names = article_company_match(article, companies)
+        if level:
+            matched.append({**article, "company_match": level, "matched_companies": sorted(names)})
+    matched.sort(key=lambda article: -article["company_match"])
+
+    if len(companies) < 2:
+        return matched
+    leaders: list[dict[str, Any]] = []
+    for name in companies:
+        leader = next(
+            (
+                article for article in matched
+                if name in article["matched_companies"] and all(article is not other for other in leaders)
+            ),
+            None,
+        )
+        if leader is not None:
+            leaders.append(leader)
+    return leaders + [article for article in matched if all(article is not leader for leader in leaders)]
 
 
 def format_news_context(

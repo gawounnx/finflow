@@ -29,6 +29,7 @@ PIPELINE_SOURCE_FILES: tuple[str, ...] = (
     "src/rag.py",
     "src/reranker.py",
     "src/retriever.py",
+    "src/stock_entities.py",
 )
 
 
