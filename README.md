@@ -35,6 +35,7 @@ FinFlow는 검색 범위를 **한국은행 경제금융용어 770개(색인 청�
 | 예시 질문 응답 속도 ([#91](https://github.com/gawounnx/finflow/issues/91)) | 예시 6개의 서버 평균 **24.79초 → 46.6ms**, 개선 후 브라우저 클릭부터 답변 표시까지 평균 **0.61초** | 뉴스 Job이 답변을 ChromaDB 스냅샷에 함께 올립니다. 색인 식별자와 `pipeline_version` 해시가 일치할 때 저장된 답변을 사용합니다. [PR #118](https://github.com/gawounnx/finflow/pull/118) · [배포·실측 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md) |
 | 자유 질문 응답 속도 ([PR #124](https://github.com/gawounnx/finflow/pull/124)) | 로컬 반복 실험(질문 3개 × 3회 평균)에서 첫 답변 조각 **15.62초 → 6.04초**, 완료 **18.86초 → 9.19초**. 운영 0% 태그에서 직접 입력 1건은 첫 답변 조각 11.2초, 완료 **15.5초**(단건 측정) | 답변 생성의 사고 수준을 LOW로 낮추고, 용어 하나의 뜻만 묻는 질문은 Gemini 재정렬을 건너뜁니다. E2E 근거 없는 단정 1/21과 은행주 한계 고지 3/3을 유지했습니다. [실험 리포트](finflow/scripts/rag/evaluation_results/2026-12-13-free-query-latency/report.md) · [배포 기록](finflow/docs/deployments/2026-12-13-188edc8/README.md) |
 | 뉴스 검색과 답변 신뢰도 | 직접 근거가 있는 Holdout 6문항의 **MRR@3 1.000 → 0.472 → 1.000**. 근거 없는 단정으로 채점된 답변 **4/21 → 1/21**, `rate-and-bank-stocks`의 직접 근거 한계 고지 **0/3 → 3/3** | `8acec77 → ef1e67d → 1dff9d5` 순으로 비교했습니다. 개발셋의 개선이 Holdout에서 뒤집힌 원인을 찾아 기존 검색어의 확장어를 보존하도록 고쳤습니다. [#86](https://github.com/gawounnx/finflow/issues/86) · [PR #119](https://github.com/gawounnx/finflow/pull/119) · [평가 리포트](finflow/scripts/rag/evaluation_results/2026-12-11-market-cause-holdout-e2e/report.md) |
+| 종목 질문의 근거 표시 ([#126](https://github.com/gawounnx/finflow/issues/126)) | 원인 근거로 분류한 기사 **24건(맞음 20·경계 3·틀림 1) → 17건(맞음 17)**, 조건부 전망·반대 방향 기사를 원인으로 쓴 경우 **4건 → 0건**. Holdout MRR@3 1.000과 근거 없는 단정 1/21은 유지 | 질문에 실제로 나온 종목명만 인정해 그 종목을 언급한 기사만 후보로 쓰고, 원인 근거와 최근 관련 동향을 나눠 보여 줍니다. 질문 방향(상승·하락)과 반대인 기사는 원인에서 뺍니다. 21개 답변의 분류를 기사 원문과 사람이 대조했습니다. [PR #127](https://github.com/gawounnx/finflow/pull/127) · [PR #128](https://github.com/gawounnx/finflow/pull/128) · [평가 리포트](finflow/scripts/rag/evaluation_results/2026-12-13-stock-entity-search/report.md) · [배포 기록](finflow/docs/deployments/2026-12-19-2fb8835/README.md) |
 | 금융 대시보드 UI | 데스크톱·모바일 반응형 화면과 4단 답변 구조. 대표 질문 카드의 태그와 텍스트 간격 **−3px → +12px**, 전체 테스트 **399개 통과** | 화면 요소의 위치와 Streamlit 래퍼의 계산된 스타일을 측정해 카드 범위의 음수 마진을 보정했습니다. [PR #120](https://github.com/gawounnx/finflow/pull/120) · [PR #121](https://github.com/gawounnx/finflow/pull/121) |
 
 속도는 모바일 뷰포트 `390×844`에서 예시마다 한 번씩 측정한 결과입니다. 서버 비교는 `46e55be`의 실시간 RAG 처리 시간과 `ead4341`의 클릭 콜백부터 결과 구성까지의 시간입니다. 자유 입력 질문은 실시간 분석으로 처리합니다. [측정 조건과 문항별 결과](finflow/docs/deployments/2026-12-11-ead4341/README.md)
@@ -61,7 +62,7 @@ flowchart TD
 
 앱은 요청이 들어올 때 직전 확인 후 5분이 지났으면 GCS의 최신 세대를 확인합니다. 새 색인이 검증을 통과하면 색인과 답변 번들이 함께 바뀝니다. 답변의 색인 식별자, 질문 목록 또는 검색·생성 코드와 설정의 `pipeline_version`이 일치하지 않으면 실시간으로 처리합니다. [아키텍처](docs/architecture.md) · [번들 검증 코드](finflow/src/suggestion_answers.py)
 
-12월 13일 확인 기준으로 운영 리비전 `finflow-app-188edc8`이 일반 트래픽 100%를 처리합니다. 직전 리비전 `finflow-app-f64db30`은 0% 태그로 남아 있습니다. 뉴스 Job도 같은 커밋의 이미지로 실행됩니다. 배포할 때는 0% 태그에서 헬스 체크와 예시 질문·자유 입력 경로를 확인한 뒤 트래픽을 전환합니다. [배포 기록](finflow/docs/deployments/2026-12-13-188edc8/README.md) · [예시 답변 도입 배포 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md)
+12월 19일 확인 기준으로 운영 리비전 `finflow-app-2fb8835`가 일반 트래픽 100%를 처리합니다. 직전 리비전 `finflow-app-188edc8`은 0% 태그로 남아 있습니다. 뉴스 Job도 같은 커밋의 이미지로 실행됩니다. 배포할 때는 0% 태그에서 헬스 체크와 예시 질문·자유 입력 경로를 확인한 뒤 트래픽을 전환합니다. [배포 기록](finflow/docs/deployments/2026-12-19-2fb8835/README.md) · [예시 답변 도입 배포 기록](finflow/docs/deployments/2026-12-11-ead4341/README.md)
 
 ## 로컬 실행과 테스트
 
@@ -88,7 +89,8 @@ python -m pytest tests -q -rs
 
 - [포트폴리오](docs/portfolio.md) · 캐시 정합성, 검색 과적합, 데이터 운영, 화면 문제를 해결한 과정
 - [Holdout·E2E 평가 리포트](finflow/scripts/rag/evaluation_results/2026-12-11-market-cause-holdout-e2e/report.md) · 고정 스냅샷에서의 3단 비교와 원본 산출물
-- [Cloud Run 배포 기록 (188edc8)](finflow/docs/deployments/2026-12-13-188edc8/README.md) · 현재 운영 리비전, 앱·Job 동시 배포 절차, 롤백 대상
+- [Cloud Run 배포 기록 (2fb8835)](finflow/docs/deployments/2026-12-19-2fb8835/README.md) · 현재 운영 리비전, 앱·Job 동시 배포 절차, 롤백 대상
+- [Cloud Run 배포 기록 (188edc8)](finflow/docs/deployments/2026-12-13-188edc8/README.md) · 자유 질문 응답 속도 개선 배포와 운영 실측
 - [Cloud Run 배포 기록 (ead4341)](finflow/docs/deployments/2026-12-11-ead4341/README.md) · 사전 생성 도입 당시의 리비전, 실측, 롤백 절차
 - [앱·파이프라인 상세](finflow/README.md) · 환경 변수, 데이터 준비와 실행 절차
 - [개인 기여와 로드맵](docs/contribution-and-roadmap.md) · 차가원([@gawounnx](https://github.com/gawounnx))의 개발 범위와 후속 과제
