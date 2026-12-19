@@ -26,7 +26,7 @@
 
 - 앱 롤백 대상: `finflow-app-f64db30` (트래픽 0%, 태그 `rc-f64db30` 보존)
 - 뉴스 Job 직전 이미지: `asia-northeast3-docker.pkg.dev/melodic-furnace-501500-g4/finflow/news-job@sha256:7295213e9eba2a771442ea1e6863dc9210d34532cffba6d1977efb980f05c88f`
-- 배포 전 스냅샷 사본: `gs://dbai-2026-project/finflow/vectorstore/chroma/backups/latest-1797130969058204-before-188edc8.tar.gz` (원본 세대 `1797130969058204`, `16,103,755 bytes`)
+- 배포 전 스냅샷 사본: `gs://dbai-2026-project/finflow/vectorstore/chroma/backups/latest-1797130969058204-before-188edc8.tar.gz` (원본 세대 `1797130969058204`, `16,103,755 bytes`). 2026-12-19 `2fb8835` 배포 후 삭제했다
 
 ```bash
 # 운영 앱을 f64db30으로 즉시 복귀
